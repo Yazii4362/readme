@@ -2,264 +2,103 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>임예지 · UI/UX Designer Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="임예지 — UI/UX Designer Portfolio">
+  <title>임예지 · PORTFOLIO</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
-  
-  <!-- Navigation -->
-  <nav class="main-nav">
-    <a href="#" class="logo">
-      <span class="logo-text">L.Y.</span>
-      <!-- SVG logo will be added here later -->
-    </a>
-    
-    <!-- Desktop Menu -->
-    <div class="desktop-menu">
-      <a href="#" class="nav-link">Home</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#works" class="nav-link">Projects</a>
-      <a href="#reviews" class="nav-link">Reviews</a>
-      <a href="#contact" class="nav-link-arrow">Contact →</a>
-    </div>
-    
-    <!-- Mobile Hamburger / Close Icon -->
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </nav>
+<body class="page-folder">
+  <div class="desk">
+    <article class="folder" data-open="main">
+      <div class="folder-tabs" role="tablist" aria-label="챕터">
+        <button class="folder-tab" type="button" role="tab" id="tab-contact" data-chapter="contact" aria-controls="sheet-contact" aria-selected="false">CONTACT</button>
+        <button class="folder-tab" type="button" role="tab" id="tab-about" data-chapter="about" aria-controls="sheet-about" aria-selected="false">ABOUT</button>
+        <button class="folder-tab" type="button" role="tab" id="tab-works" data-chapter="works" aria-controls="sheet-works" aria-selected="false">WORKS</button>
+        <button class="folder-tab" type="button" role="tab" id="tab-main" data-chapter="main" aria-controls="sheet-main" aria-selected="true">MAIN</button>
+      </div>
 
-  <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#" class="mobile-nav-link">Home</a>
-    <a href="#about" class="mobile-nav-link">About</a>
-    <a href="#works" class="mobile-nav-link">Projects</a>
-    <a href="#reviews" class="mobile-nav-link">Reviews</a>
-    <a href="#contact" class="mobile-nav-link">Contact</a>
+      <div class="folder-sheet">
+        <section class="sheet" id="sheet-main" role="tabpanel" aria-labelledby="tab-main" data-sheet="main">
+          <p class="sheet-kicker">MAIN</p>
+          <h1 class="sheet-title">임예지</h1>
+          <p class="sheet-lead">아이디어를 문제로 정의하고, 시스템으로 구조화해 사람들이 경험할 수 있는 인터페이스로 만듭니다.</p>
+          <p class="sheet-meta">UI/UX Designer · Seoul</p>
+        </section>
+
+        <section class="sheet" id="sheet-works" role="tabpanel" aria-labelledby="tab-works" data-sheet="works" hidden>
+          <p class="sheet-kicker">WORKS</p>
+          <h1 class="sheet-title">Selected Work</h1>
+          <ul class="work-list">
+            <li><a href="./work/bradingo.html"><span>01</span> BRADINGO <small>Interactive Web</small></a></li>
+            <li><a href="./work/danggo.html"><span>02</span> DANGGO <small>Product · Brand</small></a></li>
+            <li><a href="./work/poppi.html"><span>03</span> POPPI DONUT <small>Branding · Web</small></a></li>
+            <li><a href="./work/pairchive.html"><span>04</span> PAIRCHIVE <small>Product · UX</small></a></li>
+          </ul>
+        </section>
+
+        <section class="sheet" id="sheet-about" role="tabpanel" aria-labelledby="tab-about" data-sheet="about" hidden>
+          <p class="sheet-kicker">ABOUT</p>
+          <h1 class="sheet-title">화면보다 맥락</h1>
+          <p class="sheet-lead">예쁜 화면보다, 왜 이 버튼이 여기 있는지 설명할 수 있는 구조를 먼저 봅니다. Idea → Problem → System → Experience.</p>
+        </section>
+
+        <section class="sheet" id="sheet-contact" role="tabpanel" aria-labelledby="tab-contact" data-sheet="contact" hidden>
+          <p class="sheet-kicker">CONTACT</p>
+          <h1 class="sheet-title">연락</h1>
+          <ul class="contact-list">
+            <li><a href="mailto:image4362@gmail.com">image4362@gmail.com</a></li>
+            <li><a href="https://github.com/Yazii4362" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
   </div>
 
-  <!-- Hero Section -->
-  <section class="hero-section">
-    <!-- Background Overlay -->
-    <div class="hero-overlay"></div>
-    
-    <!-- Content -->
-    <div class="hero-content">
-      <!-- ID Card Image Only -->
-      <img src="./images/사원증.png" alt="임예지 ID Card" class="id-card-image">
-      
-      <!-- Tagline -->
-      <div class="hero-tagline">
-        <p class="tagline-mobile">Design for<br>People & Experience</p>
-        <p class="tagline-desktop">Design for People & Experience</p>
-      </div>
-      
-      <!-- Scroll Indicator -->
-      <div class="scroll-indicator">Scroll ↓</div>
-    </div>
-  </section>
-
-  <!-- Works Section -->
-  <section id="works" class="section section-works">
-    <div class="container">
-      <h2 class="projects-title">Projects</h2>
-      
-      <!-- Featured Project Banner (initially hidden) -->
-      <div class="featured-banner" id="featuredBanner">
-        <button class="close-banner" id="closeBanner">✕</button>
-        <div class="featured-visual"></div>
-        <div class="featured-info">
-          <h3 class="featured-name"></h3>
-          <p class="featured-category"></p>
-          <div class="featured-actions">
-            <a href="#" class="action-btn btn-primary" id="liveBtn">Live Site →</a>
-            <a href="#" class="action-btn btn-secondary" id="caseStudyBtn">Case Study →</a>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Project Grid -->
-      <div class="work-grid">
-        <!-- Work Item: BRADINGO -->
-        <div class="work-card work-card-large" data-project="bradingo" data-live="" data-casestudy="./work/bradingo.html" data-gradient="linear-gradient(135deg, #1a2332, #2a3f5f)">
-          <div class="work-visual" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);">
-            <span class="work-icon">🎮</span>
-            <div class="work-info-overlay">
-              <h3 class="work-name">BRADINGO</h3>
-              <p class="work-category">Interactive Web · UX/UI</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Work Item: DANGGO -->
-        <div class="work-card work-card-small" data-project="danggo" data-live="" data-casestudy="./work/danggo.html" data-gradient="linear-gradient(135deg, #8B7355, #A0866F)">
-          <div class="work-visual" style="background: linear-gradient(135deg, #8B7355, #A0866F);">
-            <span class="work-icon">🐕</span>
-            <div class="work-info-overlay">
-              <h3 class="work-name">DANGGO</h3>
-              <p class="work-category">Product Design · Branding</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Work Item: POPPI DONUT -->
-        <div class="work-card work-card-small" data-project="poppi" data-live="" data-casestudy="./work/poppi.html" data-gradient="linear-gradient(135deg, #FFB6C1, #FFC0CB)">
-          <div class="work-visual" style="background: linear-gradient(135deg, #FFB6C1, #FFC0CB);">
-            <span class="work-icon">🍩</span>
-            <div class="work-info-overlay">
-              <h3 class="work-name">POPPI DONUT</h3>
-              <p class="work-category">Branding · Web · Team</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Work Item: PAIRCHIVE -->
-        <div class="work-card work-card-small" data-project="pairchive" data-live="" data-casestudy="./work/pairchive.html" data-gradient="linear-gradient(135deg, #667B9E, #8B9DC3)">
-          <div class="work-visual" style="background: linear-gradient(135deg, #667B9E, #8B9DC3);">
-            <span class="work-icon">👥</span>
-            <div class="work-info-overlay">
-              <h3 class="work-name">PAIRCHIVE</h3>
-              <p class="work-category">Product Design · UX/UI</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title">About</h2>
-      
-      <div class="about-card">
-        <div class="about-intro">
-          <p>안녕하세요! 화면보다 맥락을 먼저 보고, 논리로 설계하는 UI/UX 디자이너 임예지입니다.</p>
-          <p>예쁜 디자인을 만드는 것도 좋지만, 왜 이 버튼이 여기 있어야 하는지 설명할 수 있는 디자인을 하고 싶어요.</p>
-        </div>
-
-        <div class="info-section">
-          <h3 class="info-title">Education</h3>
-          <div class="info-item">
-            <span class="info-period">2026.02 - 2026.07</span>
-            <div class="info-details">
-              <h4>SEO 최적화 디지털 브랜딩 UI/UX 웹서비스 구현</h4>
-              <p>이젠아카데미컴퓨터학원</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="section section-contact">
-    <div class="container">
-      <h2 class="section-title">Contact</h2>
-      <p class="contact-message">새로운 프로젝트를 찾고 있어요. 편하게 연락주세요.</p>
-      
-      <div class="contact-buttons">
-        <a href="mailto:image4362@gmail.com" class="contact-btn">Email</a>
-        <a href="https://github.com/Yazii4362" target="_blank" class="contact-btn">GitHub</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <p>© 2026 임예지 · L.Y. All rights reserved.</p>
-  </footer>
+  <div class="intro-cover" id="introCover">
+    <p class="intro-title" id="introTitle">PORTFOLIO</p>
+  </div>
 
   <script>
-    // Mobile Menu Toggle
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      mobileMenu.classList.toggle('active');
-      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
-    });
-    
-    // Close menu when clicking on a link
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileMenu.classList.remove('active');
-        document.body.style.overflow = '';
+    const folder = document.querySelector('.folder');
+    const tabs = document.querySelectorAll('.folder-tab');
+    const sheets = document.querySelectorAll('.sheet');
+
+    function openChapter(name) {
+      folder.dataset.open = name;
+      tabs.forEach((tab) => {
+        const selected = tab.dataset.chapter === name;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
       });
-    });
-
-    // Project Banner Interaction
-    const workCards = document.querySelectorAll('.work-card');
-    const featuredBanner = document.getElementById('featuredBanner');
-    const closeBanner = document.getElementById('closeBanner');
-    const featuredVisual = featuredBanner.querySelector('.featured-visual');
-    const featuredName = featuredBanner.querySelector('.featured-name');
-    const featuredCategory = featuredBanner.querySelector('.featured-category');
-    const liveBtn = document.getElementById('liveBtn');
-    const caseStudyBtn = document.getElementById('caseStudyBtn');
-
-    workCards.forEach(card => {
-      card.addEventListener('click', () => {
-        const projectName = card.querySelector('.work-name').textContent;
-        const projectCategory = card.querySelector('.work-category').textContent;
-        const projectIcon = card.querySelector('.work-icon').textContent;
-        const projectGradient = card.dataset.gradient;
-        const liveUrl = card.dataset.live;
-        const caseStudyUrl = card.dataset.casestudy;
-
-        // Update banner content
-        featuredVisual.style.background = projectGradient;
-        featuredVisual.innerHTML = `<span class="featured-icon">${projectIcon}</span>`;
-        featuredName.textContent = projectName;
-        featuredCategory.textContent = projectCategory;
-
-        // Update button links
-        if (liveUrl) {
-          liveBtn.href = liveUrl;
-          liveBtn.style.display = 'inline-block';
-        } else {
-          liveBtn.style.display = 'none';
-        }
-        
-        if (caseStudyUrl) {
-          caseStudyBtn.href = caseStudyUrl;
-          caseStudyBtn.style.display = 'inline-block';
-        } else {
-          caseStudyBtn.style.display = 'none';
-        }
-
-        // Show banner with animation
-        featuredBanner.classList.add('active');
-        
-        // Smooth scroll to banner
-        setTimeout(() => {
-          featuredBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 100);
+      sheets.forEach((sheet) => {
+        sheet.hidden = sheet.dataset.sheet !== name;
       });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => openChapter(tab.dataset.chapter));
     });
 
-    // Close banner
-    closeBanner.addEventListener('click', () => {
-      featuredBanner.classList.remove('active');
-    });
+    const cover = document.getElementById('introCover');
+    const title = document.getElementById('introTitle');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Close on outside click
-    featuredBanner.addEventListener('click', (e) => {
-      if (e.target === featuredBanner) {
-        featuredBanner.classList.remove('active');
-      }
-    });
+    if (reduceMotion) {
+      cover.hidden = true;
+    } else {
+      document.body.classList.add('is-intro');
+      window.setTimeout(() => title.classList.add('is-in'), 180);
+      window.setTimeout(() => {
+        cover.classList.add('is-lift');
+        cover.setAttribute('aria-hidden', 'true');
+      }, 1500);
+      cover.addEventListener('transitionend', (event) => {
+        if (event.propertyName !== 'transform') return;
+        if (!cover.classList.contains('is-lift')) return;
+        cover.hidden = true;
+        document.body.classList.remove('is-intro');
+      });
+    }
   </script>
-
 </body>
 </html>

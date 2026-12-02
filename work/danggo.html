@@ -1,130 +1,139 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="DANGGO — 반려견과 함께 갈 수 있는 곳의 범위를 넓히는 펫 모빌리티 서비스. 임예지 포트폴리오." />
-  <title>DANGGO — 임예지</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="../styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>DANGGO · 임예지 Portfolio</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../works.css">
+  <link rel="stylesheet" href="../project-detail.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 </head>
-<body class="case-page">
+<body>
+  
+  <nav class="main-nav">
+    <a href="../index.html" class="logo">
+      <span class="logo-text">L.Y.</span>
+    </a>
+    
+    <div class="desktop-menu">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="../index.html#about" class="nav-link">About</a>
+      <a href="../works.html" class="nav-link active">Works</a>
+      <a href="../index.html#contact" class="nav-link-arrow">Contact →</a>
+    </div>
+    
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
 
-  <header class="case-bar">
-    <a href="../index.html#work" class="case-back">← Works</a>
-    <a href="../index.html" class="case-brand">임예지 · YAZII</a>
-  </header>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html" class="mobile-nav-link">Home</a>
+    <a href="../index.html#about" class="mobile-nav-link">About</a>
+    <a href="../works.html" class="mobile-nav-link">Works</a>
+    <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+  </div>
 
-  <div class="case-page-inner">
+  <div class="folder-layout">
+    <div class="folder-tab" style="background-color: #DB492C;">
+      <a href="../works.html" class="back-link">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>All Works</span>
+      </a>
+    </div>
 
-    <!-- 01 OVERVIEW -->
-    <section class="case-overview">
-      <div class="case-overview-left">
-        <p class="case-section-label">01 Overview</p>
+    <div class="folder-content detail-layout" id="folderContent">
+      <aside class="detail-toc" id="detailToc">
+        <h3 class="toc-title">Contents</h3>
+        <nav class="toc-nav">
+          <a href="#overview" class="toc-link active" data-section="overview">Overview</a>
+          <a href="#problem" class="toc-link" data-section="problem">Problem</a>
+          <a href="#solution" class="toc-link" data-section="solution">Solution</a>
+          <a href="#result" class="toc-link" data-section="result">Result</a>
+        </nav>
+      </aside>
 
-        <div class="case-overview-title">
-          <h1>DANGGO</h1>
-          <p class="case-subtitle">강아지와 함께라면 탈 수 없는 택시, 들어갈 수 없는 카페가 너무 많아요. 그 불편함을 서비스로 풀었습니다.</p>
-        </div>
-
-        <dl class="case-meta-table">
-          <div class="case-meta-row">
-            <dt>Type</dt>
-            <dd>Individual Project</dd>
+      <main class="detail-main">
+        <header class="project-header" id="overview">
+          <div class="project-meta-row">
+            <span class="project-number">02</span>
+            <span class="project-year">2026</span>
           </div>
-          <div class="case-meta-row">
-            <dt>Period</dt>
-            <dd>2026.08</dd>
+          <h1 class="detail-title">DANGGO</h1>
+          <p class="detail-subtitle">Product Design · Branding</p>
+          
+          <div class="project-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Role</span>
+              <span class="meta-value">Product Design, Branding</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Duration</span>
+              <span class="meta-value">6 Weeks</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Tools</span>
+              <span class="meta-value">Figma, Adobe Illustrator</span>
+            </div>
           </div>
-          <div class="case-meta-row">
-            <dt>Role</dt>
-            <dd>UX 리서치 · 서비스 포지셔닝 · 브랜드 전략 · 로고 · 디자인 시스템 · 랜딩페이지 UX/UI</dd>
+        </header>
+
+        <figure class="project-hero">
+          <div class="hero-placeholder" style="background: linear-gradient(135deg, #8B7355, #A0866F);">
+            <div class="placeholder-emoji">🐕</div>
+            <div class="placeholder-text">Hero Image</div>
           </div>
-          <div class="case-meta-row">
-            <dt>Tools</dt>
-            <dd>Figma · HTML · CSS · JS · GitHub Pages</dd>
+        </figure>
+
+        <section class="detail-section" id="problem">
+          <h2 class="section-title">Problem</h2>
+          <div class="section-content">
+            <p class="section-text">
+              <!-- TEMPORARY PLACEHOLDER - 실제 프로젝트 내용으로 교체 필요 -->
+              반려견 산책 서비스 시장의 문제점을 분석하고 해결 방안을 모색했습니다.
+            </p>
           </div>
-        </dl>
+        </section>
 
-        <div class="case-overview-actions">
-          <a class="case-link" href="https://yazii4362.github.io/DangGO-responsive/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
-          <a class="case-link" href="https://github.com/Yazii4362/DangGO-responsive" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="case-overview-right">
-        <div class="case-hero-placeholder">🐕</div>
-      </div>
-    </section>
-
-    <div class="case-body">
-
-      <!-- 02 PROBLEM -->
-      <section class="case-section">
-        <div class="case-section-header">
-          <span class="case-section-num">02 Problem</span>
-          <h2>이동 수단이 아니라, 함께 갈 수 없다는 제약</h2>
-        </div>
-        <div class="case-split">
-          <div class="case-split-text">
-            <p>기존 펫택시는 기능적으로 '반려동물을 태워주는 택시'에 머물러 있었어요. 하지만 리서치에서 드러난 보호자의 실제 문제는 이동 수단의 부재가 아니라 반려견과 함께 원하는 곳에 갈 수 없다는 제약 그 자체였어요.</p>
-            <p>콜밴 호출 실패와 일반 택시 승차 거부를 반복적으로 경험하고 있었고, 기존 서비스들은 이 경험을 브랜드 차원에서 다루지 못했어요.</p>
+        <section class="detail-section" id="solution">
+          <h2 class="section-title">Solution</h2>
+          <div class="section-content">
+            <p class="section-text">
+              <!-- TEMPORARY PLACEHOLDER - 실제 프로젝트 내용으로 교체 필요 -->
+              사용자 경험을 개선한 디자인 솔루션을 제시했습니다.
+            </p>
           </div>
-          <div class="case-split-img">
-            <div class="case-content-placeholder">🚗</div>
+        </section>
+
+        <section class="detail-section" id="result">
+          <h2 class="section-title">Result</h2>
+          <div class="section-content">
+            <p class="section-text">
+              <!-- TEMPORARY PLACEHOLDER - 실제 프로젝트 내용으로 교체 필요 -->
+              프로젝트의 성과와 결과입니다.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 03 SOLUTION -->
-      <section class="case-section">
-        <div class="case-section-header">
-          <span class="case-section-num">03 Solution</span>
-          <h2>펫택시가 아니라 이동권을 확장하는 브랜드</h2>
-        </div>
-        <div class="case-prose">
-          <p>서비스를 '펫택시'가 아니라 반려인의 이동권을 확장하는 브랜드로 재정의했어요.</p>
-          <p>예약 · 배차 · 안전 이동 같은 기능 설명에 앞서, 병원 · 공원 · 카페 · 여행처럼 댕고를 통해 넓어지는 반려생활의 반경을 먼저 보여주도록 랜딩페이지 정보 구조를 개편했어요. 로고는 '이동 경로 · 목적지 · 보호'를 핵심 모티프로 확장했어요.</p>
-          <div class="case-flow">
-            <span>Research</span>
-            <span>Positioning</span>
-            <span>Brand</span>
-            <span>Landing</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="case-full-img" style="margin-top:64px;">
-        <div class="case-content-placeholder">🗺️</div>
-      </div>
-
-      <!-- 04 OUTCOME -->
-      <section class="case-section">
-        <div class="case-section-header">
-          <span class="case-section-num">04 Outcome</span>
-          <h2>하나의 논리로 연결된 브랜드 경험</h2>
-        </div>
-        <div class="case-callout">
-          <p>UX 리서치에서 출발해 서비스 포지셔닝 → 브랜드 아이덴티티 → 디자인 시스템 → 랜딩페이지까지 하나의 논리로 연결된 펫 모빌리티 브랜드 경험을 구축했어요.</p>
-        </div>
-      </section>
-
-      <nav class="case-pager">
-        <a href="./bradingo.html">
-          <span>← Previous</span>
-          <strong>BRADINGO</strong>
-        </a>
-        <a href="./poppi.html">
-          <span>Next →</span>
-          <strong>POPPI DONUT</strong>
-        </a>
-      </nav>
-
+        <footer class="project-footer">
+          <a href="./poppi.html" class="next-project">
+            <span class="next-label">Next Project</span>
+            <span class="next-title">POPPI DONUT →</span>
+          </a>
+        </footer>
+      </main>
     </div>
   </div>
+
+  <script src="../project-detail.js"></script>
 
 </body>
 </html>

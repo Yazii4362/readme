@@ -1,140 +1,217 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="BRADINGO — 8년 6개월의 대학생활을 5개의 퀘스트로 다시 경험하는 인터랙티브 졸업 축하 웹. 임예지 포트폴리오." />
-  <title>BRADINGO — 임예지</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="../styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>BRADINGO · 임예지 Portfolio</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../works.css">
+  <link rel="stylesheet" href="../project-detail.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 </head>
-<body class="case-page">
+<body>
+  
+  <!-- Navigation -->
+  <nav class="main-nav">
+    <a href="../index.html" class="logo">
+      <span class="logo-text">L.Y.</span>
+    </a>
+    
+    <!-- Desktop Menu -->
+    <div class="desktop-menu">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="../index.html#about" class="nav-link">About</a>
+      <a href="../works.html" class="nav-link active">Works</a>
+      <a href="../index.html#contact" class="nav-link-arrow">Contact →</a>
+    </div>
+    
+    <!-- Mobile Hamburger -->
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
 
-  <!-- Top bar -->
-  <header class="case-bar">
-    <a href="../index.html#work" class="case-back">← Works</a>
-    <a href="../index.html" class="case-brand">임예지 · YAZII</a>
-  </header>
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html" class="mobile-nav-link">Home</a>
+    <a href="../index.html#about" class="mobile-nav-link">About</a>
+    <a href="../works.html" class="mobile-nav-link">Works</a>
+    <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+  </div>
 
-  <div class="case-page-inner">
+  <!-- Folder Layout for Detail -->
+  <div class="folder-layout">
+    <!-- Folder Tab -->
+    <div class="folder-tab" style="background-color: #DB492C;">
+      <a href="../works.html" class="back-link">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>All Works</span>
+      </a>
+    </div>
 
-    <!-- 01 OVERVIEW -->
-    <section class="case-overview">
-      <div class="case-overview-left">
-        <p class="case-section-label">01 Overview</p>
+    <!-- Folder Content with Sidebar -->
+    <div class="folder-content detail-layout" id="folderContent">
+      <!-- Desktop Table of Contents -->
+      <aside class="detail-toc" id="detailToc">
+        <h3 class="toc-title">Contents</h3>
+        <nav class="toc-nav">
+          <a href="#overview" class="toc-link active" data-section="overview">Overview</a>
+          <a href="#problem" class="toc-link" data-section="problem">Problem</a>
+          <a href="#solution" class="toc-link" data-section="solution">Solution</a>
+          <a href="#result" class="toc-link" data-section="result">Result</a>
+        </nav>
+      </aside>
 
-        <div class="case-overview-title">
-          <h1>BRADINGO</h1>
-          <p class="case-subtitle">졸업을 앞둔 친구에게 "수고했어"를 어떻게 전할까, 라는 질문에서 시작한 인터랙티브 졸업 축하 웹</p>
-        </div>
-
-        <dl class="case-meta-table">
-          <div class="case-meta-row">
-            <dt>Type</dt>
-            <dd>Individual Project</dd>
+      <!-- Main Content -->
+      <main class="detail-main">
+        <!-- Project Header -->
+        <header class="project-header" id="overview">
+          <div class="project-meta-row">
+            <span class="project-number">01</span>
+            <span class="project-year">2026</span>
           </div>
-          <div class="case-meta-row">
-            <dt>Period</dt>
-            <dd>약 2주</dd>
-          </div>
-          <div class="case-meta-row">
-            <dt>Role</dt>
-            <dd>기획 · UX · UI · 캐릭터 디자인 · 프론트엔드 · 배포</dd>
-          </div>
-          <div class="case-meta-row">
-            <dt>Tools</dt>
-            <dd>Figma · HTML · CSS · Vanilla JS · GitHub Pages</dd>
-          </div>
-        </dl>
-
-        <div class="case-overview-actions">
-          <a class="case-link" href="https://yazii4362.github.io/BRADINGO-2026/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
-          <a class="case-link" href="https://github.com/Yazii4362/BRADINGO-2026" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="case-overview-right">
-        <img src="../images/bradingo/bradingo-hero.jpg" alt="브래딩고 - 브랜디를 위한 깜짝 졸업 경험" class="case-hero-img" />
-      </div>
-    </section>
-
-    <!-- Body -->
-    <div class="case-body">
-
-      <!-- 02 BACKGROUND -->
-      <section class="case-section">
-        <div class="case-section-header">
-          <span class="case-section-num">02 Background</span>
-          <h2>읽는 축하로는 기억이 전달되지 않았다</h2>
-        </div>
-        <div class="case-split">
-          <div class="case-split-text">
-            <p>일반적인 롤링페이퍼나 사진 모음은 축하 메시지를 수동적으로 읽고 끝나는 경험이에요. 한 사람의 8년 6개월이라는 긴 대학 생활과 친구들 사이에 쌓인 기억을 그 형식에 담기엔 전달력이 부족했어요.</p>
-            <p>더 오래 기억에 남으려면 받는 사람이 직접 참여하고, 완료하는 경험이 필요했어요.</p>
-            <div class="case-flow">
-              <span>롤링페이퍼의 한계</span>
-              <span>수동 소비 → 능동 경험</span>
-              <span>개인화</span>
+          <h1 class="detail-title">BRADINGO</h1>
+          <p class="detail-subtitle">Interactive Web · UX/UI Design</p>
+          
+          <div class="project-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Role</span>
+              <span class="meta-value">UI/UX Design, Interaction Design</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Duration</span>
+              <span class="meta-value">4 Weeks</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Tools</span>
+              <span class="meta-value">Figma, Adobe XD, HTML/CSS/JS</span>
             </div>
           </div>
-          <div class="case-split-img">
-            <img src="../images/bradingo/bradingo-principles.jpg" alt="브래딩고 경험 설계 원칙" class="case-content-img" />
+        </header>
+
+        <!-- Hero Image -->
+        <figure class="project-hero">
+          <div class="hero-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);">
+            <div class="placeholder-emoji">🎮</div>
+            <div class="placeholder-text">Hero Image</div>
           </div>
-        </div>
-      </section>
+        </figure>
 
-      <!-- 03 SOLUTION -->
-      <section class="case-section">
-        <div class="case-section-header">
-          <span class="case-section-num">03 Solution</span>
-          <h2>5개 노드의 Graduation Quest</h2>
-        </div>
-        <div class="case-prose">
-          <p>졸업까지의 경험을 5개 노드의 퀘스트 구조로 재설계했어요. 듀오링고의 학습 코스 구조를 차용해, 코스 맵을 중심 허브로 두고 퀴즈 · 추억 콘텐츠 · 축하 메시지 · 엔딩이 순차 해금되도록 설계했어요.</p>
-          <p>병건이와 이루매 두 캐릭터를 직접 디자인하고, UOS Blue를 기반으로 독자적인 디자인 시스템을 만들었어요. 노드의 완료 · 활성 · 잠금 세 가지 상태를 색과 형태로 구분해 진행 상황을 한눈에 파악할 수 있게 했어요.</p>
-          <div class="case-flow">
-            <span>Course map</span>
-            <span>Quiz</span>
-            <span>Memory</span>
-            <span>Message</span>
-            <span>Ending</span>
+        <!-- Problem Section -->
+        <section class="detail-section" id="problem">
+          <h2 class="section-title">Problem</h2>
+          <div class="section-content">
+            <p class="section-text">
+              <!-- TEMPORARY PLACEHOLDER CONTENT -->
+              기존 게임 플랫폼들은 복잡한 인터페이스와 과도한 정보로 인해 사용자가 원하는 콘텐츠를 찾기 어려웠습니다. 
+              특히 모바일 환경에서의 사용성이 떨어지고, 개인화된 추천 시스템이 부족했습니다.
+            </p>
+            <ul class="section-list">
+              <li>복잡한 네비게이션 구조로 인한 낮은 사용성</li>
+              <li>모바일 최적화 부족</li>
+              <li>개인화된 게임 추천 기능 부재</li>
+              <li>일관성 없는 UI 컴포넌트</li>
+            </ul>
           </div>
-        </div>
-      </section>
+          
+          <figure class="section-image">
+            <div class="image-placeholder" style="background: linear-gradient(135deg, #2a2f3f, #3a4f6f);">
+              <div class="placeholder-text">Problem Analysis Image</div>
+            </div>
+            <figcaption>기존 플랫폼의 문제점 분석</figcaption>
+          </figure>
+        </section>
 
-      <!-- Full image -->
-      <div class="case-full-img" style="margin-top:64px;">
-        <img src="../images/bradingo/bradingo-workflow.jpg" alt="브래딩고 디자인 & AI 워크플로우" class="case-full-image" />
-      </div>
+        <!-- Solution Section -->
+        <section class="detail-section" id="solution">
+          <h2 class="section-title">Solution</h2>
+          <div class="section-content">
+            <p class="section-text">
+              <!-- TEMPORARY PLACEHOLDER CONTENT -->
+              사용자 중심의 직관적인 인터페이스를 설계하고, AI 기반 추천 시스템을 통해 개인화된 경험을 제공했습니다.
+              모바일 퍼스트 접근으로 모든 디바이스에서 최적화된 경험을 구현했습니다.
+            </p>
+            
+            <h3 class="subsection-title">01. 간소화된 네비게이션</h3>
+            <p class="section-text">
+              3단계 이상 깊어지지 않는 정보 구조를 설계하고, 주요 기능을 하단 탭바에 배치하여 모바일에서 쉽게 접근할 수 있도록 했습니다.
+            </p>
 
-      <!-- 04 OUTCOME -->
-      <section class="case-section">
-        <div class="case-section-header">
-          <span class="case-section-num">04 Outcome</span>
-          <h2>단순한 축하 페이지가 아닌, 직접 완료하는 경험</h2>
-        </div>
-        <div class="case-callout">
-          <p>게임형 인터랙션 시스템을 기획부터 구현까지 혼자 설계한 프로젝트예요. 한국어 · 영어 · 일본어 · 스페인어 4개 언어를 지원하고, 모바일 우선으로 설계해 GitHub Pages에 배포했어요.</p>
-        </div>
-      </section>
+            <h3 class="subsection-title">02. AI 기반 개인화 추천</h3>
+            <p class="section-text">
+              사용자의 플레이 히스토리와 선호도를 분석하여 맞춤형 게임을 추천하는 알고리즘을 적용했습니다.
+            </p>
 
-      <!-- Pager -->
-      <nav class="case-pager">
-        <a href="./pairchive.html">
-          <span>← Previous</span>
-          <strong>PAIRCHIVE</strong>
-        </a>
-        <a href="./danggo.html">
-          <span>Next →</span>
-          <strong>DANGGO</strong>
-        </a>
-      </nav>
+            <h3 class="subsection-title">03. 반응형 디자인 시스템</h3>
+            <p class="section-text">
+              모든 디바이스에서 일관된 경험을 제공하는 디자인 시스템을 구축했습니다.
+            </p>
+          </div>
 
-    </div><!-- /case-body -->
-  </div><!-- /case-page-inner -->
+          <figure class="section-image-row">
+            <div class="image-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);">
+              <div class="placeholder-text">Solution 1</div>
+            </div>
+            <div class="image-placeholder" style="background: linear-gradient(135deg, #2a3f5f, #3a5f8f);">
+              <div class="placeholder-text">Solution 2</div>
+            </div>
+          </figure>
+        </section>
+
+        <!-- Result Section -->
+        <section class="detail-section" id="result">
+          <h2 class="section-title">Result</h2>
+          <div class="section-content">
+            <p class="section-text">
+              <!-- TEMPORARY PLACEHOLDER CONTENT -->
+              새로운 디자인 시스템을 적용한 결과, 사용자 만족도가 크게 향상되었고 체류 시간이 증가했습니다.
+            </p>
+
+            <div class="result-stats">
+              <div class="stat-item">
+                <span class="stat-value">45%</span>
+                <span class="stat-label">사용자 만족도 증가</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">2.3x</span>
+                <span class="stat-label">평균 체류 시간</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">78%</span>
+                <span class="stat-label">추천 클릭률</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="section-image">
+            <div class="image-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);">
+              <div class="placeholder-text">Final Design / Results Image</div>
+            </div>
+            <figcaption>최종 디자인 화면</figcaption>
+          </figure>
+        </section>
+
+        <!-- Next Project -->
+        <footer class="project-footer">
+          <a href="./danggo.html" class="next-project">
+            <span class="next-label">Next Project</span>
+            <span class="next-title">DANGGO →</span>
+          </a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../project-detail.js"></script>
 
 </body>
 </html>
