@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "bradingo",
+    "title": "BRADINGO",
+    "category": "Interactive Web · UX/UI Design",
+    "number": "01"
+  },
+  {
+    "slug": "danggo",
+    "title": "DANGGO",
+    "category": "Product Design · Branding",
+    "number": "02"
+  },
+  {
+    "slug": "poppi",
+    "title": "POPPI DONUT",
+    "category": "Branding · Web Design · Team Project",
+    "number": "03"
+  },
+  {
+    "slug": "pairchive",
+    "title": "PAIRCHIVE",
+    "category": "Product Design · UX/UI",
+    "number": "04"
+  }
+]

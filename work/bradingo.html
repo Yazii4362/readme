@@ -1,79 +1,35 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="ko" data-page="works">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="임예지 · UI/UX Designer Portfolio">
   <title>BRADINGO · 임예지 Portfolio</title>
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../works.css">
-  <link rel="stylesheet" href="../project-detail.css">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <script src="../assets/intro.js"></script>
+  <script src="../assets/portfolio.js" defer></script>
 </head>
 <body>
-  
-  <!-- Navigation -->
-  <nav class="main-nav">
-    <a href="../index.html" class="logo">
-      <span class="logo-text">L.Y.</span>
-    </a>
-    
-    <!-- Desktop Menu -->
-    <div class="desktop-menu">
-      <a href="../index.html" class="nav-link">Home</a>
-      <a href="../index.html#about" class="nav-link">About</a>
-      <a href="../works.html" class="nav-link active">Works</a>
-      <a href="../index.html#contact" class="nav-link-arrow">Contact →</a>
-    </div>
-    
-    <!-- Mobile Hamburger -->
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </nav>
-
-  <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="../index.html" class="mobile-nav-link">Home</a>
-    <a href="../index.html#about" class="mobile-nav-link">About</a>
-    <a href="../works.html" class="mobile-nav-link">Works</a>
-    <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
-  </div>
-
-  <!-- Folder Layout for Detail -->
-  <div class="folder-layout">
-    <!-- Folder Tab -->
-    <div class="folder-tab" style="background-color: #DB492C;">
-      <a href="../works.html" class="back-link">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>All Works</span>
-      </a>
-    </div>
-
-    <!-- Folder Content with Sidebar -->
-    <div class="folder-content detail-layout" id="folderContent">
-      <!-- Desktop Table of Contents -->
-      <aside class="detail-toc" id="detailToc">
-        <h3 class="toc-title">Contents</h3>
-        <nav class="toc-nav">
-          <a href="#overview" class="toc-link active" data-section="overview">Overview</a>
-          <a href="#problem" class="toc-link" data-section="problem">Problem</a>
-          <a href="#solution" class="toc-link" data-section="solution">Solution</a>
-          <a href="#result" class="toc-link" data-section="result">Result</a>
-        </nav>
-      </aside>
-
-      <!-- Main Content -->
-      <main class="detail-main">
-        <!-- Project Header -->
+  <div class="folder-stage">
+    <div class="folder-frame">
+      <nav class="folder-nav folder-nav--desktop" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="main" href="../index.html"><span>MAIN</span></a>
+        <a class="folder-tab" data-chapter="about" href="../about.html"><span>ABOUT</span></a>
+        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>WORKS</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>PEER REVIEW</span></a>
+        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>CONTACT</span></a>
+      </nav>
+      <nav class="folder-nav folder-nav--mobile" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>CONTACT</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>PEER REVIEW</span></a>
+        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>WORKS</span></a>
+        <a class="folder-tab" data-chapter="about" href="../about.html"><span>ABOUT</span></a>
+        <a class="folder-tab" data-chapter="main" href="../index.html"><span>MAIN</span></a>
+      </nav>
+      <main class="folder-paper" id="content">
+        <header class="folder-header"><a class="return-link" href="../works.html">← All Works</a></header>
+        <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="BRADINGO 본문">
+          <article class="case-study detail-main">
         <header class="project-header" id="overview">
           <div class="project-meta-row">
             <span class="project-number">01</span>
@@ -98,23 +54,18 @@
           </div>
         </header>
 
-        <!-- Hero Image -->
         <figure class="project-hero">
-          <div class="hero-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);">
-            <div class="placeholder-emoji">🎮</div>
-            <div class="placeholder-text">Hero Image</div>
+          <div class="hero-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);" aria-hidden="true">
+            <div class="placeholder-emoji" aria-hidden="true">🎮</div>
+            <div class="placeholder-text" aria-hidden="true">Hero Image</div>
           </div>
         </figure>
 
-        <!-- Problem Section -->
         <section class="detail-section" id="problem">
           <h2 class="section-title">Problem</h2>
           <div class="section-content">
             <p class="section-text">
-              <!-- TEMPORARY PLACEHOLDER CONTENT -->
-              기존 게임 플랫폼들은 복잡한 인터페이스와 과도한 정보로 인해 사용자가 원하는 콘텐츠를 찾기 어려웠습니다. 
-              특히 모바일 환경에서의 사용성이 떨어지고, 개인화된 추천 시스템이 부족했습니다.
-            </p>
+              </p>
             <ul class="section-list">
               <li>복잡한 네비게이션 구조로 인한 낮은 사용성</li>
               <li>모바일 최적화 부족</li>
@@ -124,22 +75,18 @@
           </div>
           
           <figure class="section-image">
-            <div class="image-placeholder" style="background: linear-gradient(135deg, #2a2f3f, #3a4f6f);">
-              <div class="placeholder-text">Problem Analysis Image</div>
+            <div class="image-placeholder" style="background: linear-gradient(135deg, #2a2f3f, #3a4f6f);" aria-hidden="true">
+              <div class="placeholder-text" aria-hidden="true">Problem Analysis Image</div>
             </div>
             <figcaption>기존 플랫폼의 문제점 분석</figcaption>
           </figure>
         </section>
 
-        <!-- Solution Section -->
         <section class="detail-section" id="solution">
           <h2 class="section-title">Solution</h2>
           <div class="section-content">
             <p class="section-text">
-              <!-- TEMPORARY PLACEHOLDER CONTENT -->
-              사용자 중심의 직관적인 인터페이스를 설계하고, AI 기반 추천 시스템을 통해 개인화된 경험을 제공했습니다.
-              모바일 퍼스트 접근으로 모든 디바이스에서 최적화된 경험을 구현했습니다.
-            </p>
+              </p>
             
             <h3 class="subsection-title">01. 간소화된 네비게이션</h3>
             <p class="section-text">
@@ -158,23 +105,20 @@
           </div>
 
           <figure class="section-image-row">
-            <div class="image-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);">
-              <div class="placeholder-text">Solution 1</div>
+            <div class="image-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);" aria-hidden="true">
+              <div class="placeholder-text" aria-hidden="true">Solution 1</div>
             </div>
-            <div class="image-placeholder" style="background: linear-gradient(135deg, #2a3f5f, #3a5f8f);">
-              <div class="placeholder-text">Solution 2</div>
+            <div class="image-placeholder" style="background: linear-gradient(135deg, #2a3f5f, #3a5f8f);" aria-hidden="true">
+              <div class="placeholder-text" aria-hidden="true">Solution 2</div>
             </div>
           </figure>
         </section>
 
-        <!-- Result Section -->
         <section class="detail-section" id="result">
           <h2 class="section-title">Result</h2>
           <div class="section-content">
             <p class="section-text">
-              <!-- TEMPORARY PLACEHOLDER CONTENT -->
-              새로운 디자인 시스템을 적용한 결과, 사용자 만족도가 크게 향상되었고 체류 시간이 증가했습니다.
-            </p>
+              </p>
 
             <div class="result-stats">
               <div class="stat-item">
@@ -193,25 +137,26 @@
           </div>
 
           <figure class="section-image">
-            <div class="image-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);">
-              <div class="placeholder-text">Final Design / Results Image</div>
+            <div class="image-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);" aria-hidden="true">
+              <div class="placeholder-text" aria-hidden="true">Final Design / Results Image</div>
             </div>
             <figcaption>최종 디자인 화면</figcaption>
           </figure>
         </section>
 
-        <!-- Next Project -->
         <footer class="project-footer">
           <a href="./danggo.html" class="next-project">
             <span class="next-label">Next Project</span>
             <span class="next-title">DANGGO →</span>
           </a>
         </footer>
+      </article>
+    
+
+        </div>
       </main>
     </div>
   </div>
-
-  <script src="../project-detail.js"></script>
-
+  
 </body>
 </html>

@@ -1,0 +1,19 @@
+/* MAIN 첫 방문 커버 */
+.intro {
+  --color-intro-transition: #c2b6c0;
+  display: none;
+}
+.intro-ready .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.intro-paper { position: absolute; inset: 0; background: var(--color-paper-light); animation: lift-paper 880ms 620ms cubic-bezier(.62,.02,.25,1) both; }
+.intro-title { position: relative; color: var(--color-ink); font: 24px/1 var(--font-mono); letter-spacing: .02em; animation: intro-word 920ms both; }
+@keyframes lift-paper {
+  0% { transform: translateY(0); background: var(--color-paper-light); }
+  30% { background: var(--color-intro-transition); }
+  100% { transform: translateY(-101%); background: var(--color-intro-transition); }
+}
+@keyframes intro-word {
+  0% { opacity: 0; transform: translateY(4px); }
+  26%, 64% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+@media (prefers-reduced-motion: reduce) { .intro-ready .intro { display: none; } }

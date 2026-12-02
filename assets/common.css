@@ -1,0 +1,236 @@
+/* 챕터 팔레트와 공통 글꼴 */
+:root {
+  --ink: #1c1c1c;
+  --main: #9fd2ff;
+  --about: #fff7b8;
+  --works: #db492c;
+  --peerreview: #b8e6d5;
+  --contact: #633311;
+  --intro-paper: #e6ebed;
+  --intro-transition: #c2b6c0;
+  --paper: var(--main);
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+}
+
+[data-page="about"] { --paper: var(--about); }
+[data-page="works"] { --paper: var(--works); }
+[data-page="peerreview"] { --paper: var(--peerreview); }
+[data-page="contact"] { --paper: var(--contact); }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #000; }
+a { color: inherit; }
+button { font: inherit; }
+
+a:focus-visible, button:focus-visible, .folder-scroll:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+/* Framer 배포 화면의 가운데 폴더 배치 */
+.folder-stage {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px 0;
+}
+
+.folder-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 52%;
+  height: 100%;
+  min-height: 0;
+}
+
+.folder-paper {
+  --dot: rgb(28 28 28 / 48%);
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  padding: 10px;
+  background: radial-gradient(circle, var(--dot) 0 1px, transparent 1.6px) 10px 10px / 16.25% 146px,
+    var(--paper);
+  background-position: calc(10px - 9.7%) -63px;
+}
+
+[data-page="contact"] .folder-paper { --dot: rgb(255 255 255 / 40%); }
+
+/* 공통 탭과 현재 페이지 표시 */
+.folder-nav {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  inset-inline-start: 100%;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.folder-nav--mobile { display: none; }
+
+.folder-tab {
+  --tab: var(--main);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 104px;
+  margin-block-end: -1px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 11px/1 var(--mono);
+  text-align: center;
+}
+
+.folder-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tab);
+  border-radius: 0 9px 9px 0;
+  clip-path: polygon(0 0, 6% 4%, 27% 8%, 87% 15%, 98% 19%, 100% 24%,
+    100% 76%, 98% 81%, 87% 85%, 27% 92%, 6% 96%, 0 100%);
+}
+
+.folder-tab span { writing-mode: vertical-rl; }
+.folder-tab[data-chapter="about"] { --tab: var(--about); }
+.folder-tab[data-chapter="works"] { --tab: var(--works); }
+.folder-tab[data-chapter="peerreview"] { --tab: var(--peerreview); }
+.folder-tab[data-chapter="contact"] { --tab: var(--contact); color: #fff; }
+.folder-tab[aria-current] { width: 39px; margin-inline-start: -1px; z-index: 1; }
+.folder-tab:hover span { text-decoration: underline; }
+
+/* 폴더 헤더와 내부 스크롤 */
+.folder-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: clamp(66px, 12vh, 128px);
+}
+
+.folder-header h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 4.6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -.085em;
+}
+
+[data-page="contact"] .folder-header { color: #fff; }
+
+.folder-scroll { 
+  min-height: 0; 
+  flex: 1; 
+  overflow: auto; 
+  overscroll-behavior: contain; 
+  scrollbar-width: thin; 
+}
+
+/* 공통 타이포그래피 */
+.section-label, .return-link, .text-link { 
+  font-family: var(--mono); 
+  font-size: .8rem; 
+}
+
+.section-label { 
+  align-self: start; 
+  width: fit-content; 
+  margin: 0; 
+  padding: 2px 4px; 
+  color: white; 
+  background: var(--ink); 
+}
+
+.text-link, .return-link { text-underline-offset: 4px; }
+.return-link { margin-inline-start: auto; padding: 7px 0; }
+.folder-header:has(.return-link) { min-height: 38px; }
+
+/* 첫 방문 커버 */
+.intro { display: none; }
+.intro-ready .intro { 
+  display: grid; 
+  place-items: center; 
+  position: fixed; 
+  inset: 0; 
+  z-index: 4; 
+  pointer-events: none; 
+}
+
+.intro-paper { 
+  position: absolute; 
+  inset: 0; 
+  background: var(--intro-paper); 
+  animation: lift-paper 880ms 620ms cubic-bezier(.62,.02,.25,1) both; 
+}
+
+.intro-title { 
+  position: relative; 
+  color: var(--ink); 
+  font: 24px/1 var(--mono); 
+  letter-spacing: .02em; 
+  animation: intro-word 920ms both; 
+}
+
+@keyframes lift-paper {
+  0% { transform: translateY(0); background: var(--intro-paper); }
+  30% { background: var(--intro-transition); }
+  100% { transform: translateY(-101%); background: var(--intro-transition); }
+}
+
+@keyframes intro-word {
+  0% { opacity: 0; transform: translateY(4px); }
+  26%, 64% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+
+/* 중간 화면 폭과 모바일 탭 배치 */
+@media (max-width: 1199px) {
+  .folder-stage { padding: 44px 100px 20px; }
+  .folder-frame { width: 100%; }
+}
+
+@media (max-width: 699px) {
+  .folder-stage { padding: 10px; }
+  .folder-nav--desktop { display: none; }
+  .folder-nav--mobile { 
+    display: flex; 
+    position: relative; 
+    inset: auto; 
+    flex-direction: row; 
+    width: min(100%, 360px); 
+    align-self: flex-start; 
+  }
+  
+  .folder-tab, .folder-tab[aria-current] {
+    width: 29.16667%;
+    height: 28px;
+    flex: 0 0 auto;
+    margin-block-end: 0;
+    margin-inline-start: -5.55556%;
+  }
+  
+  .folder-tab:first-child { margin-inline-start: 0; }
+  
+  .folder-tab::before {
+    border-radius: 0;
+    clip-path: polygon(0 100%, 5% 95%, 8% 84%, 12% 23%, 15% 7%, 19% 0%, 81% 0%,
+      85% 7%, 88% 23%, 92% 84%, 95% 95%, 100% 100%);
+  }
+  
+  .folder-tab span { writing-mode: horizontal-tb; }
+  .folder-header { align-items: baseline; min-height: 62px; }
+  .folder-header h1 { font-size: clamp(2rem, 8vw, 3.2rem); }
+}
+
+@media (prefers-reduced-motion: reduce) { 
+  .intro-ready .intro { display: none; } 
+}

@@ -1,106 +1,77 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="ko" data-page="main">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="임예지 — UI/UX Designer Portfolio">
-  <title>임예지 · PORTFOLIO</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="임예지 · UI/UX Designer Portfolio">
+  <title>MAIN · 임예지 Portfolio</title>
+  <link rel="stylesheet" href="./assets/portfolio.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./assets/intro.js"></script>
+  <script src="./assets/portfolio.js" defer></script>
+  <script src="./assets/animations.js" defer></script>
 </head>
-<body class="page-folder">
-  <div class="desk">
-    <article class="folder" data-open="main">
-      <div class="folder-tabs" role="tablist" aria-label="챕터">
-        <button class="folder-tab" type="button" role="tab" id="tab-contact" data-chapter="contact" aria-controls="sheet-contact" aria-selected="false">CONTACT</button>
-        <button class="folder-tab" type="button" role="tab" id="tab-works" data-chapter="works" aria-controls="sheet-works" aria-selected="false">WORKS</button>
-        <button class="folder-tab" type="button" role="tab" id="tab-about" data-chapter="about" aria-controls="sheet-about" aria-selected="false">ABOUT</button>
-        <button class="folder-tab" type="button" role="tab" id="tab-main" data-chapter="main" aria-controls="sheet-main" aria-selected="true">MAIN</button>
-      </div>
+<body>
+  <div class="folder-stage">
+    <div class="folder-frame">
+      <nav class="folder-nav folder-nav--desktop" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="main" href="./index.html" aria-current="page"><span>MAIN</span></a>
+        <a class="folder-tab" data-chapter="about" href="./about.html"><span>ABOUT</span></a>
+        <a class="folder-tab" data-chapter="works" href="./works.html"><span>WORKS</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="./peerreview.html"><span>PEER REVIEW</span></a>
+        <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>CONTACT</span></a>
+      </nav>
+      <nav class="folder-nav folder-nav--mobile" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>CONTACT</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="./peerreview.html"><span>PEER REVIEW</span></a>
+        <a class="folder-tab" data-chapter="works" href="./works.html"><span>WORKS</span></a>
+        <a class="folder-tab" data-chapter="about" href="./about.html"><span>ABOUT</span></a>
+        <a class="folder-tab" data-chapter="main" href="./index.html" aria-current="page"><span>MAIN</span></a>
+      </nav>
+      <main class="folder-paper" id="content">
+        <header class="folder-header"><h1>MAIN</h1></header>
+        <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="MAIN 본문">
+          <section class="main-hero">
+            <div class="hero-content">
+              <div class="hero-left">
+                <p class="section-label animate-fade-in">UI/UX DESIGNER · SEOUL</p>
+                <div class="hero-copy">
+                  <h2 class="hero-title animate-slide-up">
+                    <span class="title-line">아이디어를 문제로 정의하고,</span>
+                    <span class="title-line">시스템으로 구조화해</span>
+                    <span class="title-line">사람들이 경험할 수 있는</span>
+                    <span class="title-line highlight">인터페이스로 만듭니다.</span>
+                  </h2>
+                  <div class="hero-meta animate-slide-up">
+                    <p class="designer-name">임예지</p>
+                    <a class="text-link" href="./works.html">View All Works →</a>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="hero-right">
+                <div class="featured-project animate-project-card">
+                  <a href="./work/bradingo.html" class="project-preview">
+                    <div class="project-preview-img">
+                      <div class="project-cover project-cover--bradingo">BRADINGO</div>
+                    </div>
+                    <div class="project-preview-info">
+                      <span class="project-preview-label">FEATURED PROJECT</span>
+                      <h3 class="project-preview-title">BRADINGO</h3>
+                      <p class="project-preview-desc">Interactive Web · UX/UI Design</p>
+                      <span class="project-preview-year">2024</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
 
-      <div class="folder-sheet">
-        <section class="sheet" id="sheet-main" role="tabpanel" aria-labelledby="tab-main" data-sheet="main">
-          <p class="sheet-kicker">MAIN</p>
-          <h1 class="sheet-title">임예지</h1>
-          <p class="sheet-lead">아이디어를 문제로 정의하고, 시스템으로 구조화해 사람들이 경험할 수 있는 인터페이스로 만듭니다.</p>
-          <p class="sheet-meta">UI/UX Designer · Seoul</p>
-        </section>
-
-        <section class="sheet" id="sheet-works" role="tabpanel" aria-labelledby="tab-works" data-sheet="works" hidden>
-          <p class="sheet-kicker">WORKS</p>
-          <h1 class="sheet-title">Selected Work</h1>
-          <ul class="work-list">
-            <li><a href="./work/bradingo.html"><span>01</span> BRADINGO <small>Interactive Web</small></a></li>
-            <li><a href="./work/danggo.html"><span>02</span> DANGGO <small>Product · Brand</small></a></li>
-            <li><a href="./work/poppi.html"><span>03</span> POPPI DONUT <small>Branding · Web</small></a></li>
-            <li><a href="./work/pairchive.html"><span>04</span> PAIRCHIVE <small>Product · UX</small></a></li>
-          </ul>
-        </section>
-
-        <section class="sheet" id="sheet-about" role="tabpanel" aria-labelledby="tab-about" data-sheet="about" hidden>
-          <p class="sheet-kicker">ABOUT</p>
-          <h1 class="sheet-title">화면보다 맥락</h1>
-          <p class="sheet-lead">예쁜 화면보다, 왜 이 버튼이 여기 있는지 설명할 수 있는 구조를 먼저 봅니다. Idea → Problem → System → Experience.</p>
-        </section>
-
-        <section class="sheet" id="sheet-contact" role="tabpanel" aria-labelledby="tab-contact" data-sheet="contact" hidden>
-          <p class="sheet-kicker">CONTACT</p>
-          <h1 class="sheet-title">연락</h1>
-          <ul class="contact-list">
-            <li><a href="mailto:image4362@gmail.com">image4362@gmail.com</a></li>
-            <li><a href="https://github.com/Yazii4362" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          </ul>
-        </section>
-      </div>
-    </article>
+        </div>
+      </main>
+    </div>
   </div>
-
-  <div class="intro-cover" id="introCover">
-    <p class="intro-title" id="introTitle">PORTFOLIO</p>
-  </div>
-
-  <script>
-    const folder = document.querySelector('.folder');
-    const tabs = document.querySelectorAll('.folder-tab');
-    const sheets = document.querySelectorAll('.sheet');
-
-    function openChapter(name) {
-      folder.dataset.open = name;
-      tabs.forEach((tab) => {
-        const selected = tab.dataset.chapter === name;
-        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-      });
-      sheets.forEach((sheet) => {
-        sheet.hidden = sheet.dataset.sheet !== name;
-      });
-    }
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => openChapter(tab.dataset.chapter));
-    });
-
-    const cover = document.getElementById('introCover');
-    const title = document.getElementById('introTitle');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reduceMotion) {
-      cover.hidden = true;
-    } else {
-      document.body.classList.add('is-intro');
-      window.setTimeout(() => title.classList.add('is-in'), 180);
-      window.setTimeout(() => {
-        cover.classList.add('is-lift');
-        cover.setAttribute('aria-hidden', 'true');
-      }, 1500);
-      cover.addEventListener('transitionend', (event) => {
-        if (event.propertyName !== 'transform') return;
-        if (!cover.classList.contains('is-lift')) return;
-        cover.hidden = true;
-        document.body.classList.remove('is-intro');
-      });
-    }
-  </script>
+  <div class="intro" aria-hidden="true"><div class="intro-paper"></div><span class="intro-title">yazii</span></div>
 </body>
 </html>

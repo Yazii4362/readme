@@ -1,67 +1,35 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="ko" data-page="works">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="임예지 · UI/UX Designer Portfolio">
   <title>DANGGO · 임예지 Portfolio</title>
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../works.css">
-  <link rel="stylesheet" href="../project-detail.css">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <script src="../assets/intro.js"></script>
+  <script src="../assets/portfolio.js" defer></script>
 </head>
 <body>
-  
-  <nav class="main-nav">
-    <a href="../index.html" class="logo">
-      <span class="logo-text">L.Y.</span>
-    </a>
-    
-    <div class="desktop-menu">
-      <a href="../index.html" class="nav-link">Home</a>
-      <a href="../index.html#about" class="nav-link">About</a>
-      <a href="../works.html" class="nav-link active">Works</a>
-      <a href="../index.html#contact" class="nav-link-arrow">Contact →</a>
-    </div>
-    
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </nav>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="../index.html" class="mobile-nav-link">Home</a>
-    <a href="../index.html#about" class="mobile-nav-link">About</a>
-    <a href="../works.html" class="mobile-nav-link">Works</a>
-    <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
-  </div>
-
-  <div class="folder-layout">
-    <div class="folder-tab" style="background-color: #DB492C;">
-      <a href="../works.html" class="back-link">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>All Works</span>
-      </a>
-    </div>
-
-    <div class="folder-content detail-layout" id="folderContent">
-      <aside class="detail-toc" id="detailToc">
-        <h3 class="toc-title">Contents</h3>
-        <nav class="toc-nav">
-          <a href="#overview" class="toc-link active" data-section="overview">Overview</a>
-          <a href="#problem" class="toc-link" data-section="problem">Problem</a>
-          <a href="#solution" class="toc-link" data-section="solution">Solution</a>
-          <a href="#result" class="toc-link" data-section="result">Result</a>
-        </nav>
-      </aside>
-
-      <main class="detail-main">
+  <div class="folder-stage">
+    <div class="folder-frame">
+      <nav class="folder-nav folder-nav--desktop" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="main" href="../index.html"><span>MAIN</span></a>
+        <a class="folder-tab" data-chapter="about" href="../about.html"><span>ABOUT</span></a>
+        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>WORKS</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>PEER REVIEW</span></a>
+        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>CONTACT</span></a>
+      </nav>
+      <nav class="folder-nav folder-nav--mobile" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>CONTACT</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>PEER REVIEW</span></a>
+        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>WORKS</span></a>
+        <a class="folder-tab" data-chapter="about" href="../about.html"><span>ABOUT</span></a>
+        <a class="folder-tab" data-chapter="main" href="../index.html"><span>MAIN</span></a>
+      </nav>
+      <main class="folder-paper" id="content">
+        <header class="folder-header"><a class="return-link" href="../works.html">← All Works</a></header>
+        <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="DANGGO 본문">
+          <article class="case-study detail-main">
         <header class="project-header" id="overview">
           <div class="project-meta-row">
             <span class="project-number">02</span>
@@ -87,9 +55,9 @@
         </header>
 
         <figure class="project-hero">
-          <div class="hero-placeholder" style="background: linear-gradient(135deg, #8B7355, #A0866F);">
-            <div class="placeholder-emoji">🐕</div>
-            <div class="placeholder-text">Hero Image</div>
+          <div class="hero-placeholder" style="background: linear-gradient(135deg, #8B7355, #A0866F);" aria-hidden="true">
+            <div class="placeholder-emoji" aria-hidden="true">🐕</div>
+            <div class="placeholder-text" aria-hidden="true">Hero Image</div>
           </div>
         </figure>
 
@@ -97,9 +65,7 @@
           <h2 class="section-title">Problem</h2>
           <div class="section-content">
             <p class="section-text">
-              <!-- TEMPORARY PLACEHOLDER - 실제 프로젝트 내용으로 교체 필요 -->
-              반려견 산책 서비스 시장의 문제점을 분석하고 해결 방안을 모색했습니다.
-            </p>
+              </p>
           </div>
         </section>
 
@@ -107,9 +73,7 @@
           <h2 class="section-title">Solution</h2>
           <div class="section-content">
             <p class="section-text">
-              <!-- TEMPORARY PLACEHOLDER - 실제 프로젝트 내용으로 교체 필요 -->
-              사용자 경험을 개선한 디자인 솔루션을 제시했습니다.
-            </p>
+              </p>
           </div>
         </section>
 
@@ -117,9 +81,7 @@
           <h2 class="section-title">Result</h2>
           <div class="section-content">
             <p class="section-text">
-              <!-- TEMPORARY PLACEHOLDER - 실제 프로젝트 내용으로 교체 필요 -->
-              프로젝트의 성과와 결과입니다.
-            </p>
+              </p>
           </div>
         </section>
 
@@ -129,11 +91,13 @@
             <span class="next-title">POPPI DONUT →</span>
           </a>
         </footer>
+      </article>
+    
+
+        </div>
       </main>
     </div>
   </div>
-
-  <script src="../project-detail.js"></script>
-
+  
 </body>
 </html>

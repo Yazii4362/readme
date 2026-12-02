@@ -1,26 +1,36 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-page="works">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="PAIRCHIVE — 두 사람이 한 달간 링크를 모아 한 권의 책으로 완성하는 커플 링크 다이어리. 임예지 포트폴리오." />
-  <title>PAIRCHIVE — 임예지</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="../styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="임예지 · UI/UX Designer Portfolio">
+  <title>PAIRCHIVE · 임예지 Portfolio</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <script src="../assets/intro.js"></script>
+  <script src="../assets/portfolio.js" defer></script>
 </head>
-<body class="case-page">
+<body>
+  <div class="folder-stage">
+    <div class="folder-frame">
+      <nav class="folder-nav folder-nav--desktop" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="main" href="../index.html"><span>MAIN</span></a>
+        <a class="folder-tab" data-chapter="about" href="../about.html"><span>ABOUT</span></a>
+        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>WORKS</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>PEER REVIEW</span></a>
+        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>CONTACT</span></a>
+      </nav>
+      <nav class="folder-nav folder-nav--mobile" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>CONTACT</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>PEER REVIEW</span></a>
+        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>WORKS</span></a>
+        <a class="folder-tab" data-chapter="about" href="../about.html"><span>ABOUT</span></a>
+        <a class="folder-tab" data-chapter="main" href="../index.html"><span>MAIN</span></a>
+      </nav>
+      <main class="folder-paper" id="content">
+        <header class="folder-header"><a class="return-link" href="../works.html">← All Works</a></header>
+        <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="PAIRCHIVE 본문">
+          <article class="case-study case-page-inner">
 
-  <header class="case-bar">
-    <a href="../index.html#work" class="case-back">← Works</a>
-    <a href="../index.html" class="case-brand">임예지 · YAZII</a>
-  </header>
-
-  <div class="case-page-inner">
-
-    <!-- 01 OVERVIEW -->
     <section class="case-overview">
       <div class="case-overview-left">
         <p class="case-section-label">01 Overview</p>
@@ -63,18 +73,17 @@
 
         <div class="case-overview-actions">
           <a class="case-link" href="https://pairchive.vercel.app/intro" target="_blank" rel="noopener noreferrer">Prototype ↗</a>
-          <a class="case-link" href="https://www.figma.com/design/UdUXCHJfVsZUV5Jp0xFK3o/PAIRCHIVE?node-id=284-3696&t=P3hgTK4lEWVuBqRI-1" target="_blank" rel="noopener noreferrer">Figma ↗</a>
+          <a class="case-link" href="https://www.figma.com/design/UdUXCHJfVsZUV5Jp0xFK3o/PAIRCHIVE?node-id=284-3696&amp;t=P3hgTK4lEWVuBqRI-1" target="_blank" rel="noopener noreferrer">Figma ↗</a>
         </div>
       </div>
 
       <div class="case-overview-right">
-        <div class="case-hero-placeholder">👥</div>
+        <div class="case-hero-placeholder" aria-hidden="true">👥</div>
       </div>
     </section>
 
     <div class="case-body">
 
-      <!-- 02 PROBLEM -->
       <section class="case-section">
         <div class="case-section-header">
           <span class="case-section-num">02 Problem</span>
@@ -92,7 +101,7 @@
             <p>그런데 링크 저장 서비스는 이미 많았고, 그 방향으로는 "왜 커플이어야 하는가"에 답할 수 없었어요. 그래서 문제를 관계의 문제로 옮겼습니다. 사람들이 기록을 멈추는 이유는 정리가 어려워서가 아니라, 기록이 한 사람의 노동이 되기 때문이라는 쪽으로요.</p>
           </div>
           <div class="case-split-img">
-            <div class="case-content-placeholder">🔗</div>
+            <div class="case-content-placeholder" aria-hidden="true">🔗</div>
           </div>
         </div>
 
@@ -118,7 +127,6 @@
         </div>
       </section>
 
-      <!-- 03 SOLUTION -->
       <section class="case-section">
         <div class="case-section-header">
           <span class="case-section-num">03 Solution</span>
@@ -155,10 +163,9 @@
       </section>
 
       <div class="case-full-img" style="margin-top:64px;">
-        <div class="case-content-placeholder">📚</div>
+        <div class="case-content-placeholder" aria-hidden="true">📚</div>
       </div>
 
-      <!-- 04 OUTCOME -->
       <section class="case-section">
         <div class="case-section-header">
           <span class="case-section-num">04 Outcome</span>
@@ -181,7 +188,14 @@
       </nav>
 
     </div>
-  </div>
+  </article>
 
+
+
+        </div>
+      </main>
+    </div>
+  </div>
+  
 </body>
 </html>

@@ -1,26 +1,36 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-page="works">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="POPPI DONUT — 레트로 무드의 도넛 브랜드를 정의하고 웹사이트로 구현한 7인 팀 브랜딩 프로젝트. 임예지 포트폴리오." />
-  <title>POPPI DONUT — 임예지</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="../styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="임예지 · UI/UX Designer Portfolio">
+  <title>POPPI DONUT · 임예지 Portfolio</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <script src="../assets/intro.js"></script>
+  <script src="../assets/portfolio.js" defer></script>
 </head>
-<body class="case-page">
+<body>
+  <div class="folder-stage">
+    <div class="folder-frame">
+      <nav class="folder-nav folder-nav--desktop" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="main" href="../index.html"><span>MAIN</span></a>
+        <a class="folder-tab" data-chapter="about" href="../about.html"><span>ABOUT</span></a>
+        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>WORKS</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>PEER REVIEW</span></a>
+        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>CONTACT</span></a>
+      </nav>
+      <nav class="folder-nav folder-nav--mobile" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>CONTACT</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>PEER REVIEW</span></a>
+        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>WORKS</span></a>
+        <a class="folder-tab" data-chapter="about" href="../about.html"><span>ABOUT</span></a>
+        <a class="folder-tab" data-chapter="main" href="../index.html"><span>MAIN</span></a>
+      </nav>
+      <main class="folder-paper" id="content">
+        <header class="folder-header"><a class="return-link" href="../works.html">← All Works</a></header>
+        <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="POPPI DONUT 본문">
+          <article class="case-study case-page-inner">
 
-  <header class="case-bar">
-    <a href="../index.html#work" class="case-back">← Works</a>
-    <a href="../index.html" class="case-brand">임예지 · YAZII</a>
-  </header>
-
-  <div class="case-page-inner">
-
-    <!-- 01 OVERVIEW -->
     <section class="case-overview">
       <div class="case-overview-left">
         <p class="case-section-label">01 Overview</p>
@@ -51,18 +61,17 @@
 
         <div class="case-overview-actions">
           <a class="case-link" href="https://poppidonuts.netlify.app/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
-          <a class="case-link" href="https://www.figma.com/design/Ko38FoHslzYMuqKtEKm2ir/Project.Donut?node-id=145-407&t=RSYBeSXD2oyo8UDw-1" target="_blank" rel="noopener noreferrer">Figma ↗</a>
+          <a class="case-link" href="https://www.figma.com/design/Ko38FoHslzYMuqKtEKm2ir/Project.Donut?node-id=145-407&amp;t=RSYBeSXD2oyo8UDw-1" target="_blank" rel="noopener noreferrer">Figma ↗</a>
         </div>
       </div>
 
       <div class="case-overview-right">
-        <div class="case-hero-placeholder">🍩</div>
+        <div class="case-hero-placeholder" aria-hidden="true">🍩</div>
       </div>
     </section>
 
     <div class="case-body">
 
-      <!-- 02 PROBLEM -->
       <section class="case-section">
         <div class="case-section-header">
           <span class="case-section-num">02 Problem</span>
@@ -74,12 +83,11 @@
             <p>데스크톱 기준으로만 그려진 화면이 많아 폭이 좁아지면 레이아웃이 무너지는 문제도 함께 있었어요. 로고와 팔레트는 유지가 조건이었기 때문에, 톤을 새로 만드는 대신 이미 있는 자산 안에서 규칙을 세워야 했어요.</p>
           </div>
           <div class="case-split-img">
-            <div class="case-content-placeholder">🎨</div>
+            <div class="case-content-placeholder" aria-hidden="true">🎨</div>
           </div>
         </div>
       </section>
 
-      <!-- 03 SOLUTION -->
       <section class="case-section">
         <div class="case-section-header">
           <span class="case-section-num">03 Solution</span>
@@ -98,10 +106,9 @@
       </section>
 
       <div class="case-full-img" style="margin-top:64px;">
-        <div class="case-content-placeholder">🖼️</div>
+        <div class="case-content-placeholder" aria-hidden="true">🖼️</div>
       </div>
 
-      <!-- 04 OUTCOME -->
       <section class="case-section">
         <div class="case-section-header">
           <span class="case-section-num">04 Outcome</span>
@@ -124,7 +131,14 @@
       </nav>
 
     </div>
-  </div>
+  </article>
 
+
+
+        </div>
+      </main>
+    </div>
+  </div>
+  
 </body>
 </html>
