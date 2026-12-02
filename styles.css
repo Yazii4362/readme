@@ -10,11 +10,15 @@
 }
 
 :root {
-  /* Chapter Colors from Figma */
-  --chapter-main: #9FD2FF;
-  --chapter-about: #F6C98B;
+  /* Chapter Colors from Figma - EXACT VALUES */
+  --chapter-contact: #633311;
   --chapter-works: #DB492C;
-  --chapter-contact: #9B5B55;
+  --chapter-about: #FFF7B8;
+  --chapter-main: #9FD2FF;
+  
+  /* Text colors */
+  --tab-text-dark: #1C1C1C;
+  --tab-text-light: #FFFFFF;
   
   /* Background & Text */
   --desk-bg: #E6EBED;
@@ -23,7 +27,9 @@
   --text-primary: #1C1C1C;
   --text-secondary: #666;
   
-  /* Tab Dimensions from Figma */
+  /* Tab Dimensions from Figma Nav-Phone-Works.svg */
+  /* Total tab bar: 360 × 24 */
+  /* Each tab: 105 × 24, overlap: 20px */
   --tab-width: 105px;
   --tab-height: 24px;
   --tab-overlap: 20px;
@@ -82,9 +88,10 @@ body.page-folder {
 
 /* ===========================================
    Folder Tabs - Based on Nav-Phone-Works.svg
-   Tab order: CONTACT → ABOUT → WORKS → MAIN (left to right)
-   Original size: 105 × 24, overlap: 20px
-   Curved shape using border-radius for smoother corners
+   Total bar: 360 × 24
+   Each tab: 105 × 24, overlap: 20px
+   Tab order: CONTACT → WORKS → ABOUT → MAIN (left to right)
+   SVG Path from Figma: M 19.423 0 L 85.577 0 A 8 8 0 0 1 93.186 5.528 L 97.392 18.472 A 8 8 0 0 0 105 24 L 0 24 A 8 8 0 0 0 7.608 18.472 L 11.814 5.528 A 8 8 0 0 1 19.423 0 Z
 =========================================== */
 
 .folder-tabs {
@@ -98,13 +105,14 @@ body.page-folder {
   margin: 0;
   z-index: 10;
   overflow: visible;
+  max-width: 360px;
 }
 
 .folder-tab {
   position: relative;
-  min-width: 85px;
+  width: var(--tab-width);
   height: var(--tab-height);
-  padding: 0 14px;
+  padding: 0 16px;
   border: none;
   background: transparent;
   cursor: pointer;
@@ -113,7 +121,6 @@ body.page-folder {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -121,8 +128,8 @@ body.page-folder {
   flex-shrink: 0;
   outline: none;
   
-  /* Smooth rounded top corners matching Figma SVG */
-  border-radius: 8px 8px 0 0;
+  /* Curved tab shape using clip-path from Figma SVG path */
+  clip-path: path("M 19.423 0 L 85.577 0 A 8 8 0 0 1 93.186 5.528 L 97.392 18.472 A 8 8 0 0 0 105 24 L 0 24 A 8 8 0 0 0 7.608 18.472 L 11.814 5.528 A 8 8 0 0 1 19.423 0 Z");
 }
 
 /* Tab overlap - each tab shifts left to overlap previous */
@@ -130,21 +137,25 @@ body.page-folder {
   margin-left: calc(var(--tab-overlap) * -1);
 }
 
-/* Tab colors by chapter */
+/* Tab colors and text colors by chapter */
 .folder-tab[data-chapter="contact"] {
   background: var(--chapter-contact);
-}
-
-.folder-tab[data-chapter="about"] {
-  background: var(--chapter-about);
+  color: var(--tab-text-light);
 }
 
 .folder-tab[data-chapter="works"] {
   background: var(--chapter-works);
+  color: var(--tab-text-dark);
+}
+
+.folder-tab[data-chapter="about"] {
+  background: var(--chapter-about);
+  color: var(--tab-text-dark);
 }
 
 .folder-tab[data-chapter="main"] {
   background: var(--chapter-main);
+  color: var(--tab-text-dark);
 }
 
 /* Active tab styling */
@@ -168,41 +179,42 @@ body.page-folder {
   outline-offset: 2px;
 }
 
-/* Mobile responsiveness for different screen widths */
-@media (max-width: 402px) {
-  .folder-tab {
-    min-width: 78px;
-    font-size: 9.5px;
-    padding: 0 12px;
-  }
-  
+/* Mobile responsiveness for narrow screens */
+/* Scale down proportionally from 360px base */
+@media (max-width: 390px) {
   :root {
+    --tab-width: 95px;
     --tab-overlap: 18px;
   }
-}
-
-@media (max-width: 390px) {
+  
   .folder-tab {
-    min-width: 74px;
-    font-size: 9px;
-    padding: 0 11px;
+    font-size: 9.5px;
+    padding: 0 14px;
+    /* Scaled clip-path for 95px width */
+    clip-path: path("M 17.6 0 L 77.4 0 A 7.2 7.2 0 0 1 84.3 5 L 88.1 16.7 A 7.2 7.2 0 0 0 95 21.7 L 0 21.7 A 7.2 7.2 0 0 0 6.9 16.7 L 10.7 5 A 7.2 7.2 0 0 1 17.6 0 Z");
   }
   
-  :root {
-    --tab-overlap: 17px;
+  .folder-tabs {
+    max-width: 340px;
   }
 }
 
 @media (max-width: 360px) {
-  .folder-tab {
-    min-width: 68px;
-    font-size: 8.5px;
-    padding: 0 10px;
-    letter-spacing: 0.03em;
+  :root {
+    --tab-width: 88px;
+    --tab-overlap: 17px;
   }
   
-  :root {
-    --tab-overlap: 15px;
+  .folder-tab {
+    font-size: 9px;
+    padding: 0 12px;
+    letter-spacing: 0.03em;
+    /* Scaled clip-path for 88px width */
+    clip-path: path("M 16.3 0 L 71.7 0 A 6.7 6.7 0 0 1 78.1 4.6 L 81.6 15.4 A 6.7 6.7 0 0 0 88 20.1 L 0 20.1 A 6.7 6.7 0 0 0 6.4 15.4 L 9.9 4.6 A 6.7 6.7 0 0 1 16.3 0 Z");
+  }
+  
+  .folder-tabs {
+    max-width: 318px;
   }
 }
 
