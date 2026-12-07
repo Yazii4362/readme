@@ -1,150 +1,118 @@
 (() => {
   // GSAP 초기화 대기
-  if (typeof gsap === 'undefined') return;
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   gsap.registerPlugin(ScrollTrigger);
 
+  // 실제 스크롤은 .folder-scroll 내부에서 일어나므로 기본 scroller를 지정
+  ScrollTrigger.defaults({ scroller: '#folder-scroll' });
+
   const page = document.documentElement.dataset.page;
-
-  // 공통: 탭 호버 애니메이션
-  const tabs = document.querySelectorAll('.folder-tab');
-  tabs.forEach(tab => {
-    const tabSpan = tab.querySelector('span');
-    
-    tab.addEventListener('mouseenter', () => {
-      if (tab.getAttribute('aria-current') !== 'page') {
-        gsap.to(tab, {
-          width: '36px',
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-        gsap.to(tabSpan, {
-          scale: 1.05,
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-      }
-    });
-
-    tab.addEventListener('mouseleave', () => {
-      if (tab.getAttribute('aria-current') !== 'page') {
-        gsap.to(tab, {
-          width: '32px',
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-        gsap.to(tabSpan, {
-          scale: 1,
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-      }
-    });
-  });
 
   // MAIN 페이지 애니메이션
   if (page === 'main') {
     const hero = document.querySelector('.main-hero');
-    if (!hero) return;
+    if (hero) {
+      // 라벨 애니메이션
+      const label = hero.querySelector('.hero-label');
+      if (label) {
+        gsap.from(label, {
+          opacity: 0,
+          y: -20,
+          duration: 0.8,
+          delay: 0.2,
+          ease: 'power3.out'
+        });
+      }
 
-    // 라벨 페이드인
-    const label = hero.querySelector('.section-label');
-    if (label) {
-      gsap.from(label, {
-        opacity: 0,
-        y: -20,
-        duration: 0.8,
-        delay: 0.2,
-        ease: 'power3.out'
+      // 슬로건 라인별 애니메이션
+      const sloganLines = hero.querySelectorAll('.slogan-line');
+      sloganLines.forEach((line, index) => {
+        gsap.from(line, {
+          opacity: 0,
+          x: -60,
+          duration: 1,
+          delay: 0.4 + (index * 0.15),
+          ease: 'power3.out'
+        });
       });
+
+      // 소개 애니메이션
+      const intro = hero.querySelector('.hero-intro');
+      if (intro) {
+        gsap.from(intro, {
+          opacity: 0,
+          y: 30,
+          duration: 0.9,
+          delay: 0.8,
+          ease: 'power3.out'
+        });
+      }
     }
 
-    // 타이틀 라인별 순차 애니메이션
-    const titleLines = hero.querySelectorAll('.title-line');
-    titleLines.forEach((line, index) => {
-      gsap.from(line, {
+    // Featured 프로젝트 애니메이션
+    const featured = document.querySelector('.main-featured');
+    if (featured) {
+      gsap.from(featured, {
         opacity: 0,
-        y: 30,
-        duration: 0.9,
-        delay: 0.4 + (index * 0.1),
-        ease: 'power3.out'
-      });
-    });
-
-    // 디자이너 이름 애니메이션
-    const designerName = hero.querySelector('.designer-name');
-    if (designerName) {
-      gsap.from(designerName, {
-        opacity: 0,
-        x: -40,
-        duration: 1,
+        y: 60,
+        duration: 1.2,
         delay: 1,
         ease: 'power3.out'
       });
     }
 
-    // 링크 애니메이션
-    const textLink = hero.querySelector('.text-link');
-    if (textLink) {
-      gsap.from(textLink, {
+    // 인덱스 링크 애니메이션
+    const indexLinks = document.querySelectorAll('.index-link');
+    indexLinks.forEach((link, index) => {
+      gsap.from(link, {
+        opacity: 0,
+        x: -30,
+        duration: 0.7,
+        delay: 1.3 + (index * 0.1),
+        ease: 'power3.out'
+      });
+    });
+
+    // 프로필 섹션 애니메이션
+    const profile = document.querySelector('.main-profile');
+    if (profile) {
+      gsap.from('.profile-title', {
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        scrollTrigger: {
+          trigger: '.profile-title',
+          start: 'top 85%',
+          once: true
+        },
+        ease: 'power3.out'
+      });
+
+      gsap.from('.profile-description p', {
         opacity: 0,
         y: 20,
-        duration: 0.8,
-        delay: 1.1,
+        duration: 0.7,
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: '.profile-description',
+          start: 'top 85%',
+          once: true
+        },
         ease: 'power3.out'
       });
 
-      // 링크 호버
-      textLink.addEventListener('mouseenter', () => {
-        gsap.to(textLink, {
-          x: 8,
-          duration: 0.4,
-          ease: 'power2.out'
-        });
-      });
-
-      textLink.addEventListener('mouseleave', () => {
-        gsap.to(textLink, {
-          x: 0,
-          duration: 0.4,
-          ease: 'power2.out'
-        });
-      });
-    }
-
-    // Featured 프로젝트 애니메이션
-    const featuredProject = hero.querySelector('.featured-project');
-    if (featuredProject) {
-      gsap.from(featuredProject, {
+      gsap.from('.profile-photo-wrapper', {
         opacity: 0,
-        y: 60,
-        duration: 1.2,
-        delay: 0.6,
+        scale: 0.95,
+        duration: 0.9,
+        scrollTrigger: {
+          trigger: '.profile-photo-wrapper',
+          start: 'top 85%',
+          once: true
+        },
         ease: 'power3.out'
       });
-
-      // 프로젝트 카드 호버 애니메이션
-      const projectLink = featuredProject.querySelector('.project-preview');
-      const projectImg = featuredProject.querySelector('.project-preview-img');
-      const projectTitle = featuredProject.querySelector('.project-preview-title');
-
-      if (projectLink && projectImg) {
-        projectLink.addEventListener('mouseenter', () => {
-          gsap.to(featuredProject, {
-            y: -8,
-            duration: 0.5,
-            ease: 'power2.out'
-          });
-        });
-
-        projectLink.addEventListener('mouseleave', () => {
-          gsap.to(featuredProject, {
-            y: 0,
-            duration: 0.5,
-            ease: 'power2.out'
-          });
-        });
-      }
     }
   }
 
@@ -171,6 +139,7 @@
       const name = project.querySelector('.project-name');
       const number = project.querySelector('.project-number');
 
+      return;   // Works 카드 호버 효과는 쓰지 않는다
       if (!link || !cover) return;
 
       let hoverTl = null;
@@ -258,12 +227,13 @@
       // CONTACT 페이지 카드 애니메이션
       const contactCard = document.querySelector('.contact-card');
       if (contactCard) {
-        gsap.to(contactCard, {
-          opacity: 1,
-          y: 0,
+        gsap.from(contactCard, {
+          opacity: 0,
+          y: 30,
           duration: 1,
           delay: 0.3,
-          ease: 'power3.out'
+          ease: 'power3.out',
+          clearProps: 'all'
         });
 
         // 제목 애니메이션

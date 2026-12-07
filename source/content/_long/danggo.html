@@ -1,0 +1,148 @@
+<article class="case-study detail-main">
+  <header class="project-header" id="overview">
+    <h2 class="section-label project-overview-label">ABOUT</h2>
+    <div class="project-overview">
+    <div class="project-links">
+    </div>
+    <div class="project-meta-row">
+      <span class="project-number">02</span>
+      <span class="project-year">2024</span>
+    </div>
+    <h1 class="detail-title">DANGGO</h1>
+    <p class="detail-subtitle">펫택시 랜딩페이지 · Product Design · Branding</p>
+    
+    <div class="project-meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">UI/UX Design, 디자인 시스템, 퍼블리싱</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Duration</span>
+        <span class="meta-value">6주</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">AI 활용</span>
+        <span class="meta-value">브랜드 컨셉 발상, 비주얼 테스트</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tech Stack</span>
+        <span class="meta-value">HTML5, CSS3, Vanilla JS</span>
+      </div>
+    </div>
+    </div>
+  </header>
+
+  <section class="detail-section" id="overview-section">
+    <h2 class="section-title">프로젝트 개요</h2>
+    <div class="section-content">
+      <p class="section-text">
+        반려동물 전용 택시 서비스 DangGO의 반응형 랜딩 페이지입니다. 실제 서비스가 아닌 포트폴리오 작업이며, UI/UX 설계와 퍼블리싱을 직접 했습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="detail-section" id="design-system">
+    <h2 class="section-title">디자인 시스템</h2>
+    <div class="section-content">
+      <h3 class="subsection-title">타이포그래피</h3>
+      <p class="section-text">
+        제목은 TmoneyRoundWind, 본문은 Pretendard를 썼습니다.
+      </p>
+      <ul class="section-list">
+        <li><strong>Headline:</strong> TmoneyRoundWind - 섹션 타이틀, KV 제목, 카드 제목</li>
+        <li><strong>Body:</strong> Pretendard - 본문, 설명, 배지, 버튼</li>
+      </ul>
+
+      <h3 class="subsection-title">컬러 시스템</h3>
+      <ul class="section-list">
+        <li><strong>Primary:</strong> #F5F278 - 브랜드 옐로우</li>
+        <li><strong>Point:</strong> #FF99B0 - 포인트 핑크</li>
+        <li><strong>Dark:</strong> #302F32 - 다크 섹션 배경</li>
+        <li><strong>Text:</strong> #F9F4EE - 따뜻한 화이트</li>
+      </ul>
+      <p class="section-text">
+        어두운 섹션과 밝은 섹션을 번갈아 배치했습니다.
+      </p>
+
+      <h3 class="subsection-title">스페이싱 & 그리드</h3>
+      <p class="section-text">
+        모든 gap, margin, padding을 4px 배수로 맞췄습니다. 1440px / 12 column / 24px gutter 그리드 시스템을 적용했습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="detail-section" id="components">
+    <h2 class="section-title">컴포넌트 설계</h2>
+    <div class="section-content">
+      <h3 class="subsection-title">Pill Badge</h3>
+      <p class="section-text">
+        CSS 변수로 색상을 주입해 하나의 컴포넌트로 7가지 컬러 변형을 지원합니다. border + ::after inset border 이중 구조로 입체감을 표현했습니다.
+      </p>
+
+      <h3 class="subsection-title">Button</h3>
+      <ul class="section-list">
+        <li>Primary: 옐로우 CTA 버튼</li>
+        <li>App: 헤더 예약 버튼</li>
+        <li>Store: 앱 다운로드 버튼</li>
+      </ul>
+      <p class="section-text">
+        모든 버튼에 translateY(-2px) 호버 인터랙션을 적용했습니다.
+      </p>
+
+      <h3 class="subsection-title">Card</h3>
+      <p class="section-text">
+        #F5F278 배경, border-radius: 20px, 호버 시 translateY(-4px) 적용.
+      </p>
+    </div>
+  </section>
+
+  <section class="detail-section" id="ux-points">
+    <h2 class="section-title">UX/UI 기획 포인트</h2>
+    <div class="section-content">
+      <h3 class="subsection-title">01. 헤더 스크롤 전환</h3>
+      <p class="section-text">
+        스크롤 80px 이상이면 헤더가 옐로우에서 다크 반투명(rgba(30,30,30,0.92)) + blur로 바뀝니다.
+      </p>
+
+      <h3 class="subsection-title">02. KV 플로팅 배지</h3>
+      <p class="section-text">
+        4개 배지가 각각 다른 주기(2.8s ~ 3.6s)와 딜레이(0s ~ 1.2s)로 떠다닙니다.
+      </p>
+
+      <h3 class="subsection-title">03. How it works 탭</h3>
+      <p class="section-text">
+        탭이 sticky로 고정되고, 스크롤 위치에 따라 active 상태가 자동으로 바뀝니다.
+      </p>
+
+      <h3 class="subsection-title">04. Driver 카드 슬라이더</h3>
+      <ul class="section-list">
+        <li>3.5초 자동 슬라이드 + dot 네비게이션</li>
+        <li>frosted glass 패널(backdrop-filter: blur)</li>
+        <li>aspect-ratio: 480/620으로 반응형 크기 유지</li>
+      </ul>
+
+      <h3 class="subsection-title">05. Review 마퀴</h3>
+      <p class="section-text">
+        카드 4장을 복제해 끊김 없는 무한 루프를 만들었습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="detail-section" id="responsive">
+    <h2 class="section-title">반응형 전략</h2>
+    <div class="section-content">
+      <ul class="section-list">
+        <li><strong>Desktop (1025px~):</strong> 기본 레이아웃 (1440px 기준)</li>
+        <li><strong>Tablet (768~1024px):</strong> 2컬럼 → 1컬럼</li>
+        <li><strong>Mobile (390~767px):</strong> 단일 컬럼, 네비 숨김</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="project-footer">
+    <a href="./poppi.html" class="next-project">
+      <span class="next-label">Next Project</span>
+      <span class="next-title">POPPI DONUT →</span>
+    </a>
+  </footer>
+</article>

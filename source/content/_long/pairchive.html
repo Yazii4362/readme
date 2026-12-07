@@ -1,0 +1,157 @@
+<article class="case-study detail-main">
+
+  <!-- ── 헤더 ── -->
+  <header class="project-header">
+    <h2 class="section-label project-overview-label">ABOUT</h2>
+    <div class="project-overview">
+    <div class="project-links">
+      <a class="project-link-badge project-link-badge--primary" href="https://pairchive.vercel.app/intro" target="_blank" rel="noopener">▶ Prototype ↗</a>
+      <a class="project-link-badge project-link-badge--secondary" href="https://www.figma.com/design/UdUXCHJfVsZUV5Jp0xFK3o/PAIRCHIVE?node-id=284-3696" target="_blank" rel="noopener">Figma ↗</a>
+    </div>
+    <div class="project-meta-row">
+      <span class="project-number">04</span>
+      <span class="project-year">2026</span>
+    </div>
+    <h1 class="detail-title">PAIRCHIVE</h1>
+    <p class="detail-subtitle">커플의 관심사를 함께 쌓는 링크 아카이빙 서비스</p>
+    <p class="project-desc">링크를 공유하고 반응을 남기면 기록이 쌓이도록 설계했습니다.<br>글을 쓰지 않아도 기록이 쌓이는 구조로, 한쪽만 기록하게 되는 문제를 풀었습니다.</p>
+
+    <div class="project-meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">PO · UX/UI Designer (서비스 기획, 핵심 경험과 기능 범위 설계, UX/UI 디자인, BI 디자인)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Period</span>
+        <span class="meta-value">2026.06.18 – 07.03 (약 2주)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Team</span>
+        <span class="meta-value">4명 (PM·UI 1, UX·UI 1, PO·BI 1, Tech Lead 1)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Form</span>
+        <span class="meta-value">반응형 웹앱 (PC · 태블릿 · 모바일)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tools</span>
+        <span class="meta-value">Figma · Illustrator · Photoshop · Claude · ChatGPT</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tech Stack</span>
+        <span class="meta-value">React · TypeScript · Supabase</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-value">프로토타입 완성, 미출시</span>
+      </div>
+    </div>
+
+    <div class="tag-row">
+      <span class="tag">Product Design</span>
+      <span class="tag">UX/UI</span>
+      <span class="tag">BI</span>
+    </div>
+    </div>
+  </header>
+
+  <!-- ── Problem ── -->
+  <section class="detail-section" id="problem">
+    <h2 class="section-title">Problem — 커플 기록 서비스는 결국 한 사람만 기록하게 된다</h2>
+    <div class="section-content">
+      <p class="section-text">
+        한 사람만 기록하고 다른 사람은 보기만 하다가 기록이 멈추는 것이 문제였습니다.
+      </p>
+
+      <div class="focus-block">
+        <h3 class="subsection-title">문제를 다시 정의한 과정</h3>
+        <p class="section-text">
+          처음에는 정보의 문제로 봤습니다. 카톡과 인스타그램 DM으로 주고받은 링크가 대화에 묻혀 다시 찾기 어렵다는 가설이었고, 중간 발표도 "왜 공유한 링크를 다시 찾지 못할까"로 시작했습니다.
+        </p>
+        <p class="section-text">
+          그런데 링크 저장 서비스는 이미 많았고, 그 방향으로는 "왜 커플이어야 하는가"에 답할 수 없었습니다. 그래서 문제를 바꿨습니다. 기록이 멈추는 이유는 정리가 어려워서가 아니라, 기록이 한 사람의 일이 되기 때문이라고 봤습니다.
+        </p>
+      </div>
+
+      <h3 class="subsection-title">경쟁 서비스 분석</h3>
+      <table class="meta-table">
+        <thead>
+          <tr><th>Service</th><th>Record</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>비트윈</td>
+            <td>일기, 사진, 기념일 → 기록 부담, 기능 과다</td>
+          </tr>
+          <tr>
+            <td>썸원</td>
+            <td>질문 카드, 일기 → 꾸준한 작성 필요</td>
+          </tr>
+          <tr>
+            <td>로켓</td>
+            <td>실시간 사진 공유 → 사진 외 기록 부족</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <blockquote class="case-quote">
+        작성은 멈춰도 공유는 멈추지 않았습니다. 경쟁 서비스는 새로운 기록 행동을 요구했지만, 커플은 이미 매일 링크를 주고받고 있었습니다. 그래서 이미 하고 있는 공유와 반응을 기록으로 바꾸기로 했습니다.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ── Solution ── -->
+  <section class="detail-section" id="solution">
+    <h2 class="section-title">Solution — "쓰기 없이, 공유와 반응만으로" 기록이 완성된다</h2>
+    <div class="section-content">
+      <p class="section-text">
+        <strong>가설:</strong> 이미 주고받는 링크에 한 번 눌러 반응만 남겨도 기록이 쌓인다면, 주로 반응만 하던 사람도 기록에서 빠지지 않을 것이다.
+      </p>
+
+      <h3 class="subsection-title">핵심 가치</h3>
+      <ul class="section-list">
+        <li><strong>함께, 균형있게</strong> — 기록의 책임을 나눠 관계의 비대칭을 줄인다</li>
+        <li><strong>부담 없이</strong> — 공유와 반응만으로 기록을 완성한다</li>
+        <li><strong>한 곳에</strong> — 흩어진 정보를 한 곳에 정리한다</li>
+      </ul>
+
+      <h3 class="subsection-title">MVP 기능 범위</h3>
+      <p class="section-text">
+        MVP에서는 글쓰기 없이 공유와 반응만으로 기록이 쌓이는지 확인하려 했습니다. 그래서 글쓰기 기능을 빼고, 링크 공유와 원터치 반응만 남겼습니다.
+      </p>
+      <ol class="flow-list">
+        <li>링크 공유</li>
+        <li>반응 이모지 8종</li>
+        <li>자동 아카이빙</li>
+        <li>카테고리·태그</li>
+        <li>활성 책 3권 제한</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Outcome ── -->
+  <section class="detail-section" id="outcome">
+    <h2 class="section-title">Outcome — 왜 필요한가를 먼저 다룬 프로젝트</h2>
+    <div class="section-content">
+      <p class="section-text">
+        서비스 철학 정의와 피치덱 작성을 맡았습니다. "왜 이 서비스가 필요한가"를 문제 정의 단계에서 다뤘습니다.
+      </p>
+      <div class="case-cta">
+        <a class="case-link case-link--primary" href="https://pairchive.vercel.app/intro" target="_blank" rel="noopener">Prototype ↗</a>
+        <a class="case-link" href="https://www.figma.com/design/UdUXCHJfVsZUV5Jp0xFK3o/PAIRCHIVE?node-id=284-3696" target="_blank" rel="noopener">Figma ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="project-footer">
+    <a href="./poppi.html" class="next-project">
+      <span class="next-label">Previous Project</span>
+      <span class="next-title">← POPPI DONUT</span>
+    </a>
+    <a href="./bradingo.html" class="next-project">
+      <span class="next-label">Next Project</span>
+      <span class="next-title">BRADINGO →</span>
+    </a>
+  </footer>
+
+</article>

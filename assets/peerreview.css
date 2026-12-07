@@ -1,0 +1,193 @@
+/* PEER REVIEW 페이지 전용 스타일 */
+
+.editorial-intro { 
+  display: grid; 
+  grid-template-columns: 1fr 2fr; 
+  gap: 18px; 
+  padding: 10px 0 40px; 
+}
+
+.editorial-copy h2 { 
+  margin: 0 0 .5em; 
+  font-size: clamp(2.25rem, 5vw, 4.7rem); 
+  letter-spacing: -.07em; 
+  line-height: 1.05; 
+}
+
+.editorial-copy p { 
+  max-width: 34ch; 
+  margin: 0 0 20px; 
+  font-size: clamp(1rem, 1.65vw, 1.4rem); 
+  line-height: 1.55; 
+  word-break: keep-all; 
+  overflow-wrap: anywhere; 
+}
+
+/* Peer Review 스타일 */
+.peer-review-list {
+  display: grid;
+  gap: 32px;
+  padding: 20px 0 40px;
+}
+
+.review-item {
+  padding: 24px;
+  /* [4] 종이 질감 슬립 */
+  background-color: var(--paper-2);
+  background-image: none;
+  background-size: 256px, 256px;
+  background-blend-mode: multiply, multiply;
+  border-left: 0;
+  border-radius: 2px;
+  box-shadow: var(--shadow-slip);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-slip), -4px 4px 12px rgb(61 30 38 / .08);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.review-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.review-date {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: rgba(28, 28, 28, 0.6);
+  white-space: nowrap;
+}
+
+.review-content {
+  display: grid;
+  gap: 10px;
+}
+
+.review-author {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: rgba(28, 28, 28, 0.7);
+}
+
+.review-quote {
+  margin: 0;
+  padding: 16px 0 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  line-height: 1.65;
+  /* 한글 서체에는 이탤릭이 없다 — 브라우저가 억지로 눕히지 않게 */
+  font-style: normal;
+  color: var(--ink);
+  border-top: 2px dotted rgba(28, 28, 28, 0.15);
+}
+
+/* 따옴표는 본문 텍스트에 직접 적혀 있으므로 CSS가 또 붙이지 않는다 */
+
+@media (max-width: 699px) {
+  .editorial-intro { 
+    grid-template-columns: minmax(0, 1fr); 
+  }
+  
+  .review-item { 
+    padding: 18px; 
+  }
+  
+  .review-header { 
+    flex-direction: column; 
+    gap: 8px; 
+  }
+  
+  .review-title { 
+    font-size: 1.2rem; 
+  }
+}
+
+/* Playground의 가로 전시 배치를 동료 리뷰에 적용합니다. */
+.peer-review-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(70%, 365px);
+  align-items: start;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 14px 4px 30px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.review-item { scroll-snap-align: start; }
+.review-item:nth-child(even) { margin-top: 65px; }
+
+@media (max-width: 809px) {
+  .peer-review-list { grid-auto-columns: min(88%, 350px); gap: 16px; }
+  .review-item:nth-child(even) { margin-top: 28px; }
+}
+
+
+/* ── 리스트형 레이아웃 (가로 전시 배치를 대체) ─────────────────────────────
+   한 줄 = 왼쪽 이미지 + 오른쪽 점선 둥근 상자.
+   이미지: images/reviews/review-01~04.png 를 같은 이름으로 덮어쓰면 교체
+   (지금 들어 있는 건 자리 표시용). HTML은 그대로 둔다.                      */
+.peer-review-list {
+  display: grid; grid-auto-flow: row; grid-auto-columns: auto;
+  gap: clamp(18px, 3cqi, 30px);
+  overflow: visible; scroll-snap-type: none;
+  padding: 6px 4px 48px;
+  max-width: 760px; margin-inline: auto;
+}
+.review-item, .review-item:nth-child(even) { margin-top: 0; }
+.review-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(84px, 22cqi, 168px) minmax(0, 1fr);
+  column-gap: clamp(14px, 3.5cqi, 34px);
+  align-content: center;
+  padding: 0; background: none; box-shadow: none; border-radius: 0;
+  transition: none;
+}
+.review-item:hover { transform: none; box-shadow: none; }
+/* 왼쪽 이미지 */
+.review-item::before {
+  content: ''; grid-column: 1; grid-row: 1 / span 2; align-self: center;
+  aspect-ratio: 1; background: var(--thumb) center / contain no-repeat;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.review-item:nth-child(1) { --thumb: url(../images/reviews/review-01.png); }
+.review-item:nth-child(2) { --thumb: url(../images/reviews/review-02.png); }
+.review-item:nth-child(3) { --thumb: url(../images/reviews/review-03.png); }
+.review-item:nth-child(4) { --thumb: url(../images/reviews/review-04.png); }
+.review-item:hover::before { transform: rotate(-6deg) scale(1.05); }
+/* 오른쪽 점선 상자 */
+.review-item::after {
+  content: ''; grid-column: 2; grid-row: 1 / span 2; z-index: 0;
+  background: var(--paper-2);
+  border: 2px dotted rgb(61 30 38 / .55); border-radius: 16px;
+  box-shadow: 0 0 0 4px var(--paper-2);   /* 점선 바깥으로 종이색이 살짝 번지게 */
+}
+.review-header, .review-content { grid-column: 2; position: relative; z-index: 1; padding-inline: clamp(16px, 3.4cqi, 28px); }
+.review-header  { grid-row: 1; margin: 0; padding-top: clamp(16px, 3cqi, 24px); padding-bottom: 8px; }
+.review-content { grid-row: 2; padding-bottom: clamp(16px, 3cqi, 24px); gap: 6px; }
+.review-title { font-size: clamp(1.05rem, 2.6cqi, 1.35rem); }
+.review-quote { padding-top: 10px; font-size: clamp(.92rem, 2.1cqi, 1.02rem); }
+.editorial-intro { padding-bottom: 22px; }
+
+@media (max-width: 699px) {
+  .peer-review-list { grid-auto-columns: auto; gap: 16px; }
+  .review-item { grid-template-columns: 64px minmax(0, 1fr); column-gap: 10px; padding: 0; }
+  .review-item::before { align-self: start; margin-top: 14px; }
+}
+.review-item:nth-child(5) { --thumb: url(../images/reviews/review-05.png); }

@@ -1,26 +1,197 @@
 [
   {
-    "slug": "bradingo",
-    "title": "BRADINGO",
-    "category": "Interactive Web · UX/UI Design",
-    "number": "01"
+    "slug": "pairchive",
+    "title": "PAIRCHIVE",
+    "number": "01",
+    "category": "Couple Diary · UX/UI Design",
+    "role": "PO, 서비스 기획, 브랜딩(로고 디자인), UX/UI 디자인",
+    "rows": [
+      [
+        "핵심",
+        "커플 간 기록 참여의 비대칭 문제를 해결하는 링크 기반 다이어리"
+      ],
+      [
+        "성과",
+        "프로토타입 제작, 학원 은상"
+      ]
+    ],
+    "links": [
+      [
+        "▶ Prototype ↗",
+        "https://pairchive.vercel.app/intro"
+      ],
+      [
+        "Figma ↗",
+        "https://www.figma.com/design/UdUXCHJfVsZUV5Jp0xFK3o/PAIRCHIVE?node-id=284-3696"
+      ]
+    ],
+    "images": 12,
+    "image_ext": "webp",
+    "thumb": "thumb.webp",
+    "summary": "PO·UX/UI 디자인. 커플 링크 다이어리 기획, 프로토타입 제작. 학원 은상",
+    "headline": "학원 은상",
+    "points": [
+      "커플 간 기록 참여의 비대칭 문제에 주목",
+      "링크 공유와 리액션 기반의 기록 서비스",
+      "PO 및 UX/UI 디자인, 서비스 기획, 브랜딩(로고 디자인)",
+      "프로토타입 제작"
+    ]
   },
   {
     "slug": "danggo",
     "title": "DANGGO",
-    "category": "Product Design · Branding",
-    "number": "02"
+    "number": "02",
+    "category": "Pet Mobility · UX/UI · Brand Experience",
+    "role": "서비스 기획, 브랜드 디자인, UX/UI, 퍼블리싱",
+    "rows": [
+      [
+        "핵심",
+        "반려가족을 위한 이동 인프라 서비스"
+      ],
+      [
+        "결과물",
+        "모바일 앱 UI, 지도 기반 탐색 화면, 랜딩페이지"
+      ]
+    ],
+    "links": [],
+    "summary": "반려동물 이동 서비스 UX/UI 및 랜딩페이지 디자인. 경쟁사 분석, 포지셔닝, HTML/CSS 구현",
+    "headline": "",
+    "points": [
+      "반려가족 이동 인프라 서비스",
+      "경쟁사 분석 및 서비스 포지셔닝",
+      "지도 기반 장소 탐색 UX/UI",
+      "모바일 UI 및 랜딩페이지 제작",
+      "HTML/CSS 구현 경험"
+    ]
   },
   {
     "slug": "poppi",
     "title": "POPPI DONUT",
-    "category": "Branding · Web Design · Team Project",
-    "number": "03"
+    "number": "03",
+    "category": "Brand Website · Design System",
+    "role": "UI 디자인, 디자인 시스템 구축",
+    "rows": [
+      [
+        "핵심",
+        "브랜드 홈페이지의 컬러·타이포그래피·스페이싱 시스템 설계"
+      ],
+      [
+        "성과",
+        "학원 최우수상"
+      ]
+    ],
+    "links": [
+      [
+        "▶ Live Site ↗",
+        "https://poppidonuts.netlify.app/"
+      ],
+      [
+        "Figma ↗",
+        "https://www.figma.com/design/Ko38FoHslzYMuqKtEKm2ir/Project.Donut?node-id=145-407"
+      ]
+    ],
+    "thumb": "thumb.webp",
+    "images": 7,
+    "image_ext": "webp",
+    "summary": "브랜드 홈페이지 및 디자인 시스템 구축. 학원 최우수상",
+    "headline": "학원 최우수상",
+    "points": [
+      "브랜드 홈페이지 디자인",
+      "컬러, 타이포그래피, 스페이싱 등 디자인 시스템 구축",
+      "브랜드 아이덴티티의 디지털 경험 전환"
+    ]
   },
   {
-    "slug": "pairchive",
-    "title": "PAIRCHIVE",
-    "category": "Product Design · UX/UI",
-    "number": "04"
+    "slug": "muda",
+    "title": "MUDA",
+    "number": "04",
+    "category": "AI Music · Product Planning · Branding",
+    "role": "서비스 기획, 브랜딩, 마케팅 PM",
+    "rows": [
+      [
+        "성과",
+        "크라우드펀딩 목표 대비 266%, 후원자 62명, 130만 원 이상 달성"
+      ],
+      [
+        "기타",
+        "성신여대 창업지원사업 선정"
+      ]
+    ],
+    "links": [],
+    "images": 2,
+    "image_ext": "webp",
+    "thumb": "thumb.webp",
+    "summary": "서비스 기획·마케팅 PM. 크라우드펀딩 266%, 후원자 62명, 130만 원 이상 달성. 성신여대 창업지원사업 선정",
+    "headline": "266% 펀딩 달성",
+    "points": [
+      "감정 기반 AI 음악 추천 서비스",
+      "서비스 기획, 브랜딩, 마케팅 PM",
+      "펀딩 운영 및 사용자 커뮤니케이션",
+      "성신여대 창업지원사업 선정"
+    ]
+  },
+  {
+    "slug": "swell",
+    "title": "SWELL",
+    "number": "05",
+    "category": "Local Craft Beer · Detail Page Design",
+    "role": "페르소나 작성, 시장조사, 디자인",
+    "rows": [
+      [
+        "핵심",
+        "양양 로컬 맥주 SWELL 상세페이지 디자인"
+      ],
+      [
+        "결과물",
+        "상세페이지 디자인"
+      ],
+      [
+        "기간",
+        "2주"
+      ]
+    ],
+    "links": [],
+    "images": 4,
+    "image_ext": "webp",
+    "thumb": "thumb.webp",
+    "seamless": true,
+    "summary": "양양 로컬 맥주 상세페이지 디자인. 페르소나 작성, 시장조사, 디자인. 2주",
+    "headline": "",
+    "points": [
+      "양양 로컬 맥주 SWELL 상세페이지 디자인",
+      "페르소나 작성, 시장조사, 디자인",
+      "제작 기간 2주"
+    ]
+  },
+  {
+    "slug": "bradingo",
+    "title": "BRADINGO",
+    "number": "06",
+    "category": "Web Product · AI-assisted Development",
+    "role": "1인 기획·디자인·개발",
+    "rows": [
+      [
+        "핵심",
+        "AI 도구를 활용한 반응형 웹 제작"
+      ],
+      [
+        "성과",
+        "5일간 제작 및 웹 배포"
+      ]
+    ],
+    "links": [
+      [
+        "▶ Play BRADINGO ↗",
+        "https://yazii4362.github.io/BRADINGO-2026/"
+      ]
+    ],
+    "summary": "1인 토이 프로젝트. 5일간 AI 활용 기획·디자인·개발 및 반응형 웹 배포",
+    "headline": "",
+    "points": [
+      "1인 기획·디자인·개발 프로젝트",
+      "Figma Community UI 활용",
+      "Cursor AI를 통한 웹 구현",
+      "5일 만에 반응형 웹 배포"
+    ]
   }
 ]

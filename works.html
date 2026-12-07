@@ -1,74 +1,165 @@
 <!doctype html>
-<html lang="ko" data-page="works">
+<html lang="ko" data-page="works" data-layout="works">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="임예지 · UI/UX Designer Portfolio">
-  <title>WORKS · 임예지 Portfolio</title>
-  <link rel="stylesheet" href="./assets/portfolio.css">
+  <meta name="description" content="UIUX 디자이너 임예지 포트폴리오">
+  <title>UIUX 디자이너 임예지</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Switzer:wght@600&display=swap">
+  <link rel="stylesheet" href="./assets/common.css">
+  <link rel="stylesheet" href="./assets/works.css">
+  <link rel="stylesheet" href="./assets/case-study.css">
+  <link rel="stylesheet" href="./assets/fit.css">
+  <link rel="stylesheet" href="./assets/doodles.css">
+  <link rel="stylesheet" href="./assets/home.css">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="./assets/intro.js"></script>
   <script src="./assets/portfolio.js" defer></script>
   <script src="./assets/animations.js" defer></script>
+  <script src="./assets/main-memo.js" defer></script>
+  <script src="./assets/liquid-melt.js" defer></script>
 </head>
 <body>
+  <!-- SVG Liquid Melt 필터 — 화면에 보이지 않음 -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <!-- PC hover: blur 최소, 겹치는 획만 살짝 붙음 -->
+      <filter id="lm-filter" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
+        <feColorMatrix in="blur" type="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 22 -7"
+          result="sharp"/>
+      </filter>
+      <!-- 작은 화면 / 터치: 약한 blur, 획이 살짝만 붙음 -->
+      <filter id="lm-filter-always" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.3" result="blur"/>
+        <feColorMatrix in="blur" type="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 18 -6"
+          result="sharp"/>
+      </filter>
+      <!-- Title FX: 흐린 글자 × 무늬 마스크의 알파를 잘라 망점으로 만든다 -->
+      <filter id="tfx-cut" color-interpolation-filters="sRGB" x="-5%" y="-25%" width="110%" height="150%">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 12 -3.6" result="cut"/>
+        <!-- 잉크 번짐: 넓고 옅은 번짐 + 살짝 흐린 본체, 전체를 연하게 -->
+        <feGaussianBlur in="cut" stdDeviation="3.2" result="halo"/>
+        <feComponentTransfer in="halo" result="haloSoft"><feFuncA type="linear" slope=".42"/></feComponentTransfer>
+        <feGaussianBlur in="cut" stdDeviation=".7" result="body"/>
+        <feMerge result="ink"><feMergeNode in="haloSoft"/><feMergeNode in="body"/></feMerge>
+        <feComponentTransfer in="ink"><feFuncA type="linear" slope=".74"/></feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
   <div class="folder-stage">
     <div class="folder-frame">
+      <div class="star-deco" aria-hidden="true"><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><span class="star s4"></span></div>
       <nav class="folder-nav folder-nav--desktop" aria-label="포트폴리오">
-        <a class="folder-tab" data-chapter="main" href="./index.html"><span>MAIN</span></a>
-        <a class="folder-tab" data-chapter="about" href="./about.html"><span>ABOUT</span></a>
-        <a class="folder-tab" data-chapter="works" href="./works.html" aria-current="page"><span>WORKS</span></a>
-        <a class="folder-tab" data-chapter="peerreview" href="./peerreview.html"><span>PEER REVIEW</span></a>
-        <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>CONTACT</span></a>
+        <a class="folder-tab" data-chapter="about" href="./about.html"><span>About</span></a>
+        <a class="folder-tab" data-chapter="works" href="./works.html" aria-current="page"><span>Works</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="./peerreview.html"><span>Reviews</span></a>
+        <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>Contact</span></a>
       </nav>
       <nav class="folder-nav folder-nav--mobile" aria-label="포트폴리오">
-        <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>CONTACT</span></a>
-        <a class="folder-tab" data-chapter="peerreview" href="./peerreview.html"><span>PEER REVIEW</span></a>
-        <a class="folder-tab" data-chapter="works" href="./works.html" aria-current="page"><span>WORKS</span></a>
-        <a class="folder-tab" data-chapter="about" href="./about.html"><span>ABOUT</span></a>
-        <a class="folder-tab" data-chapter="main" href="./index.html"><span>MAIN</span></a>
+        <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>Contact</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="./peerreview.html"><span>Reviews</span></a>
+        <a class="folder-tab" data-chapter="works" href="./works.html" aria-current="page"><span>Works</span></a>
+        <a class="folder-tab" data-chapter="about" href="./about.html"><span>About</span></a>
       </nav>
+      
       <main class="folder-paper" id="content">
-        <header class="folder-header"><h1>WORKS</h1><div class="view-switch" role="group" aria-label="프로젝트 보기"><button type="button" data-project-view="grid" aria-pressed="true">Grid</button><button type="button" data-project-view="list" aria-pressed="false">List</button></div></header>
+        <div class="paper-deco" aria-hidden="true"><span class="flower f1"></span><span class="flower f2"></span><span class="ostars"></span><span class="script"></span></div>
+        
+        <header class="folder-header"><h1 class="lm-title" aria-label="WORKS"><span class="lm-char" aria-hidden="true">W</span><span class="lm-char" aria-hidden="true">O</span><span class="lm-char" aria-hidden="true">R</span><span class="lm-char" aria-hidden="true">K</span><span class="lm-char" aria-hidden="true">S</span></h1><div class="view-switch" role="group" aria-label="보기"><button type="button" data-works-view="projects" aria-pressed="true">Projects</button><button type="button" data-works-view="awards" aria-pressed="false">Awards</button></div></header>
         <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="WORKS 본문">
           <ul class="project-directory" id="project-directory" data-view="grid">
-          <li class="project animate-project">
-            <a class="project-link" href="./work/bradingo.html">
+          <li class="project">
+            <div class="project-link">
               <span class="project-number">(01)</span>
-              <span class="project-cover project-cover--bradingo" aria-hidden="true">BRADINGO</span>
-              <strong class="project-name">BRADINGO</strong>
-              <span class="project-category">Interactive Web · UX/UI Design</span>
-            </a>
+              <div class="project-cover project-cover--pairchive has-site"><span class="cover-name" aria-hidden="true">PAIRCHIVE</span><img class="project-thumb" src="./images/projects/pairchive/thumb.webp" alt="" loading="lazy" onerror="this.remove()">
+                <div class="cover-acts"><a class="cover-act cover-act--detail" href="./work/pairchive.html" aria-label="PAIRCHIVE 프로젝트 보기"><span>프로젝트 보기</span><i aria-hidden="true">›</i></a><a class="cover-act cover-act--site" href="https://pairchive.vercel.app/intro" target="_blank" rel="noopener"><span>사이트 바로가기</span><i aria-hidden="true">↗</i></a></div>
+              </div>
+              <a class="project-caption" href="./work/pairchive.html" tabindex="-1">
+                <strong class="project-name">PAIRCHIVE</strong>
+                <span class="project-summary">PO·UX/UI 디자인. 커플 링크 다이어리 기획, 프로토타입 제작. 학원 은상</span>
+              </a>
+            </div>
           </li>
-          <li class="project animate-project">
-            <a class="project-link" href="./work/danggo.html">
+          <li class="project">
+            <div class="project-link">
               <span class="project-number">(02)</span>
-              <span class="project-cover project-cover--danggo" aria-hidden="true">DANGGO</span>
-              <strong class="project-name">DANGGO</strong>
-              <span class="project-category">Product Design · Branding</span>
-            </a>
+              <div class="project-cover project-cover--danggo"><span class="cover-name" aria-hidden="true">DANGGO</span><img class="project-thumb" src="./images/projects/danggo/thumb.png" alt="" loading="lazy" onerror="this.remove()">
+                <div class="cover-acts"><a class="cover-act cover-act--detail" href="./work/danggo.html" aria-label="DANGGO 프로젝트 보기"><span>프로젝트 보기</span><i aria-hidden="true">›</i></a></div>
+              </div>
+              <a class="project-caption" href="./work/danggo.html" tabindex="-1">
+                <strong class="project-name">DANGGO</strong>
+                <span class="project-summary">반려동물 이동 서비스 UX/UI 및 랜딩페이지 디자인. 경쟁사 분석, 포지셔닝, HTML/CSS 구현</span>
+              </a>
+            </div>
           </li>
-          <li class="project animate-project">
-            <a class="project-link" href="./work/poppi.html">
+          <li class="project">
+            <div class="project-link">
               <span class="project-number">(03)</span>
-              <span class="project-cover project-cover--poppi" aria-hidden="true">POPPI DONUT</span>
-              <strong class="project-name">POPPI DONUT</strong>
-              <span class="project-category">Branding · Web Design · Team Project</span>
-            </a>
+              <div class="project-cover project-cover--poppi has-site"><span class="cover-name" aria-hidden="true">POPPI DONUT</span><img class="project-thumb" src="./images/projects/poppi/thumb.webp" alt="" loading="lazy" onerror="this.remove()">
+                <div class="cover-acts"><a class="cover-act cover-act--detail" href="./work/poppi.html" aria-label="POPPI DONUT 프로젝트 보기"><span>프로젝트 보기</span><i aria-hidden="true">›</i></a><a class="cover-act cover-act--site" href="https://poppidonuts.netlify.app/" target="_blank" rel="noopener"><span>사이트 바로가기</span><i aria-hidden="true">↗</i></a></div>
+              </div>
+              <a class="project-caption" href="./work/poppi.html" tabindex="-1">
+                <strong class="project-name">POPPI DONUT</strong>
+                <span class="project-summary">브랜드 홈페이지 및 디자인 시스템 구축. 학원 최우수상</span>
+              </a>
+            </div>
           </li>
-          <li class="project animate-project">
-            <a class="project-link" href="./work/pairchive.html">
+          <li class="project">
+            <div class="project-link">
               <span class="project-number">(04)</span>
-              <span class="project-cover project-cover--pairchive" aria-hidden="true">PAIRCHIVE</span>
-              <strong class="project-name">PAIRCHIVE</strong>
-              <span class="project-category">Product Design · UX/UI</span>
-            </a>
-          </li></ul>
+              <div class="project-cover project-cover--muda"><span class="cover-name" aria-hidden="true">MUDA</span><img class="project-thumb" src="./images/projects/muda/thumb.webp" alt="" loading="lazy" onerror="this.remove()">
+                <div class="cover-acts"><a class="cover-act cover-act--detail" href="./work/muda.html" aria-label="MUDA 프로젝트 보기"><span>프로젝트 보기</span><i aria-hidden="true">›</i></a></div>
+              </div>
+              <a class="project-caption" href="./work/muda.html" tabindex="-1">
+                <strong class="project-name">MUDA</strong>
+                <span class="project-summary">서비스 기획·마케팅 PM. 크라우드펀딩 266%, 후원자 62명, 130만 원 이상 달성. 성신여대 창업지원사업 선정</span>
+              </a>
+            </div>
+          </li>
+          <li class="project">
+            <div class="project-link">
+              <span class="project-number">(05)</span>
+              <div class="project-cover project-cover--swell"><span class="cover-name" aria-hidden="true">SWELL</span><img class="project-thumb" src="./images/projects/swell/thumb.webp" alt="" loading="lazy" onerror="this.remove()">
+                <div class="cover-acts"><a class="cover-act cover-act--detail" href="./work/swell.html" aria-label="SWELL 프로젝트 보기"><span>프로젝트 보기</span><i aria-hidden="true">›</i></a></div>
+              </div>
+              <a class="project-caption" href="./work/swell.html" tabindex="-1">
+                <strong class="project-name">SWELL</strong>
+                <span class="project-summary">양양 로컬 맥주 상세페이지 디자인. 페르소나 작성, 시장조사, 디자인. 2주</span>
+              </a>
+            </div>
+          </li>
+          <li class="project">
+            <div class="project-link">
+              <span class="project-number">(06)</span>
+              <div class="project-cover project-cover--bradingo has-site"><span class="cover-name" aria-hidden="true">BRADINGO</span><img class="project-thumb" src="./images/projects/bradingo/thumb.png" alt="" loading="lazy" onerror="this.remove()">
+                <div class="cover-acts"><a class="cover-act cover-act--detail" href="./work/bradingo.html" aria-label="BRADINGO 프로젝트 보기"><span>프로젝트 보기</span><i aria-hidden="true">›</i></a><a class="cover-act cover-act--site" href="https://yazii4362.github.io/BRADINGO-2026/" target="_blank" rel="noopener"><span>사이트 바로가기</span><i aria-hidden="true">↗</i></a></div>
+              </div>
+              <a class="project-caption" href="./work/bradingo.html" tabindex="-1">
+                <strong class="project-name">BRADINGO</strong>
+                <span class="project-summary">1인 토이 프로젝트. 5일간 AI 활용 기획·디자인·개발 및 반응형 웹 배포</span>
+              </a>
+            </div>
+          </li></ul><div class="mini-gallery"><section class="mini-group mini-group--awards"><h2 class="mini-title">Awards</h2><ul class="mini-list"><li class="mini"><span class="mini-thumb"><img src="./images/awards/pairchive.png" alt="" loading="lazy" onerror="this.remove()"></span><strong class="mini-name">PAIRCHIVE</strong><span class="mini-note">학원 은상</span></li><li class="mini"><span class="mini-thumb"><img src="./images/awards/poppi.png" alt="" loading="lazy" onerror="this.remove()"></span><strong class="mini-name">POPPI DONUT</strong><span class="mini-note">학원 최우수상</span></li><li class="mini"><span class="mini-thumb"><img src="./images/awards/plogging.png" alt="" loading="lazy" onerror="this.remove()"></span><strong class="mini-name">플로깅 공모전</strong><span class="mini-note">수상</span></li><li class="mini"><span class="mini-thumb"><img src="./images/awards/conference.png" alt="" loading="lazy" onerror="this.remove()"></span><strong class="mini-name">교내 학술대회</strong><span class="mini-note">학술 연구 및 발표 참여</span></li></ul></section><section class="mini-group mini-group--local"><h2 class="mini-title">Activities</h2><ul class="mini-list"><li class="mini"><span class="mini-thumb"><img src="./images/local/strawberry-fields.png" alt="" loading="lazy" onerror="this.remove()"></span><strong class="mini-name">Strawberry Fields</strong><span class="mini-note">8개 팀, 10명 관련 인터뷰 및 현장 관찰</span></li><li class="mini"><span class="mini-thumb"><img src="./images/local/stack-up.png" alt="" loading="lazy" onerror="this.remove()"></span><strong class="mini-name">STACK UP</strong><span class="mini-note">8명 인터뷰, 플리마켓 실험</span></li><li class="mini"><span class="mini-thumb"><img src="./images/local/bapsang.png" alt="" loading="lazy" onerror="this.remove()"></span><strong class="mini-name">로컬 밥상머리</strong><span class="mini-note">약 300명 모집, 만족도 4.8/5.0</span></li><li class="mini"><span class="mini-thumb"><img src="./images/local/subuk.png" alt="" loading="lazy" onerror="this.remove()"></span><strong class="mini-name">수북수북</strong><span class="mini-note">3개 기관 협력, 98명 참여</span></li><li class="mini"><span class="mini-thumb"><img src="./images/local/sillarian.png" alt="" loading="lazy" onerror="this.remove()"></span><strong class="mini-name">실라리안이 사라졌다</strong><span class="mini-note">QR 스탬프 투어, 만족도 4.8/5.0</span></li></ul></section></div>
         </div>
+        <a class="page-turn" data-next="peerreview" href="./peerreview.html" aria-label="다음 장: Reviews"><span class="page-turn-label">Reviews →</span></a>
       </main>
     </div>
   </div>
+  
   
 </body>
 </html>

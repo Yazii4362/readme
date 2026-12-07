@@ -1,0 +1,859 @@
+/* 홈: 상단 소개, 가운데 사진, 하단 프로젝트 인덱스 */
+.main-layout {
+  --intro-column: 33%;
+  display: grid;
+  grid-template-rows: minmax(min-content, 33%) minmax(min-content, 49%) auto;
+  min-height: 100%;
+  gap: 4px;
+}
+
+.main-hero {
+  display: grid;
+  grid-template-columns: minmax(0, var(--intro-column)) minmax(0, 1fr);
+  align-items: start;
+  padding: 4px 4px 22px;
+}
+
+.hero-label {
+  width: fit-content;
+  margin: 3px 8px 0 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 2px 4px;
+  font: .7rem/1.25 var(--mono);
+}
+
+.hero-copy { min-width: 0; }
+
+.hero-slogan {
+  margin: 0 0 clamp(16px, 3.9cqi, 52px);
+  font-size: clamp(2rem, 8.6cqi, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.075em;
+}
+
+.slogan-line { display: block; }
+
+.hero-intro {
+  max-width: 36ch;
+  margin: 0 0 12px;
+  font-size: clamp(.94rem, 2cqi, 1.22rem);
+  line-height: 1.45;
+}
+
+.hero-link { margin: 0; font: .74rem/1.5 var(--mono); }
+.hero-link a,
+.memo-trigger,
+.index-link { text-underline-offset: 4px; }
+
+.main-profile {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: 6px 0 14px;
+}
+
+.profile-photo-wrapper { display: grid; justify-items: center; gap: 9px; }
+.profile-photo {
+  display: block;
+  width: min(35cqi, 220px);
+  min-width: 112px;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center 28%;
+  box-shadow: var(--shadow-photo);
+}
+
+.memo-trigger {
+  border: 0;
+  padding: 5px;
+  background: transparent;
+  color: inherit;
+  font: .74rem/1.4 var(--mono);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ── ABOUT ME 클립 버튼 ───────────────────────────────────── */
+.about-clip-btn {
+  position: absolute;
+  top: -4px;          /* 종이 상단에서 살짝 튀어나옴 */
+  left: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.clip-icon {
+  display: flex;
+  color: rgba(61, 30, 38, 0.5);
+  margin-bottom: -4px;
+  /* 클립이 종이 위로 살짝 걸친 느낌 */
+  filter: drop-shadow(0 1px 2px rgb(61 30 38 / .18));
+  transition: color 0.2s, transform 0.2s;
+}
+
+.about-clip-btn:hover .clip-icon {
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.clip-label {
+  display: block;
+  padding: 9px 18px 10px;
+  background-color: var(--paper-2);
+  background-image: none;
+  background-size: 256px, 256px;
+  background-blend-mode: multiply, multiply;
+  border: 2.5px solid var(--ink);
+  box-shadow: var(--shadow-slip);
+  font: 800 .82rem/1 var(--mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: box-shadow 0.2s;
+}
+
+.about-clip-btn:hover .clip-label {
+  box-shadow: var(--shadow-sheet);
+}
+
+.about-clip-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.main-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 24px;
+  align-content: start;
+  padding: 15px 4px 12px 17%;
+}
+
+.index-link { font: .72rem/1.45 var(--mono); }
+
+@media (max-width: 1199px) {
+  .main-layout { grid-template-rows: minmax(min-content, 39%) minmax(min-content, 39%) auto; }
+  [data-page="main"] .folder-paper { padding-block-start: 20px; }
+}
+
+@media (max-width: 809px) {
+  .main-layout { grid-template-rows: minmax(min-content, 39%) minmax(min-content, 40%) auto; }
+  .hero-slogan { font-size: clamp(1.45rem, 8.8cqi, 3.3rem); }
+  .profile-photo-btn { width: min(45cqi, 200px); }
+  .main-index { padding-inline-start: 12%; gap: 8px 14px; }
+}
+
+.memo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.memo-overlay.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.memo-paper {
+  position: relative;
+  width: 90%;
+  max-width: 560px;
+  padding: 48px 40px;
+  /* [4] 종이 질감 슬립 */
+  background-color: var(--paper-2);
+  background-image: none;
+  background-size: 256px, 256px;
+  background-blend-mode: multiply, multiply;
+  border-left: 0;
+  border-radius: 2px;
+  box-shadow: var(--shadow-slip);
+  transform: scale(0.95) translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+/* 블루 리본은 삭제 — [7] */
+
+.memo-overlay.is-open .memo-paper {
+  transform: scale(1) translateY(0);
+}
+
+.memo-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink);
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.memo-close:hover {
+  opacity: 1;
+}
+
+.memo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.memo-title {
+  margin: 0 0 2px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* About 헤더: 사진 + 소개 나란히 */
+.memo-about-header {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.memo-about-photo-wrap {
+  flex-shrink: 0;
+}
+
+.memo-about-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center 28%;
+  padding: 4px;
+  background: var(--paper-2);
+  border: 2px dotted var(--rule);
+  box-shadow: var(--shadow-photo);
+}
+
+.memo-about-role {
+  margin: 0 0 8px;
+  font: 700 .65rem/1 var(--mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(61, 30, 38, .5);
+}
+
+.memo-about-desc {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.65;
+  color: rgba(61, 30, 38, .8);
+}
+
+/* 섹션 */
+.memo-section {
+  border-top: 2px dotted var(--rule);
+  padding-top: 20px;
+}
+
+.memo-section-title {
+  margin: 0 0 14px;
+  font: 700 .65rem/1 var(--mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(61, 30, 38, .5);
+}
+
+/* 프로세스 */
+.memo-process {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.step-number {
+  font: 700 .62rem/1.6 var(--mono);
+  color: rgba(61, 30, 38, 0.4);
+  padding-top: 1px;
+}
+
+.step-title {
+  margin: 0 0 4px;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.step-desc {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.6;
+  color: rgba(61, 30, 38, 0.75);
+}
+
+/* Skills */
+.memo-skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 20px;
+}
+
+@media (max-width: 540px) {
+  .memo-skills { grid-template-columns: 1fr 1fr; }
+}
+
+.skill-group-label {
+  margin: 0 0 8px;
+  font: 700 .62rem/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(61, 30, 38, .45);
+}
+
+.skill-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: .84rem/1.4 var(--mono);
+  color: var(--ink);
+  padding: 5px 8px;
+  border: 2px dotted var(--rule);
+  background: rgba(255,255,255,.35);
+}
+
+.skill-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 3px;
+}
+
+
+@media (max-width: 699px) {
+  .memo-paper { width: min(92vw, 580px); }
+  .memo-about-header { grid-template-columns: 80px 1fr; gap: 14px; }
+  .memo-skills { grid-template-columns: 1fr; gap: 14px; }
+}
+
+
+/* ───────── 점으로 찍은 장식 (자수·천공 느낌). 레이아웃에는 영향 없음 ───────── */
+.main-layout { position: relative; }
+.main-layout::before, .main-layout::after, .main-profile::before { content: ''; position: absolute; pointer-events: none; background: center / contain no-repeat; }
+.main-layout::before  { display: none; right: 4%; top: 8px; width: 72px; height: 72px; background-image: url(./dots/star.svg); transform: rotate(12deg); opacity: .5; }
+.main-profile { position: relative; }
+.main-profile::before { display: none; left: 9%; top: 34%; width: 60px; height: 60px; background-image: url(./dots/heart.svg); transform: rotate(-10deg); opacity: .45; }
+.main-layout::after   { display: none; right: 10%; bottom: 96px; width: 46px; height: 46px; background-image: url(./dots/sparkle.svg); opacity: .5; }
+.profile-photo { outline: 2px dotted rgb(61 30 38 / .45); outline-offset: 7px; }
+.memo-paper { outline: 2px dotted rgb(61 30 38 / .3); outline-offset: -12px; }
+@media (max-width: 809px) { .main-profile::before { left: 2%; width: 44px; height: 44px; } .main-layout::before { width: 48px; height: 48px; } }
+
+/* ABOUT ME 클립 라벨과 UI/UX DESIGNER 라벨이 겹치지 않게 */
+.hero-label { margin-top: 68px; }
+@media (max-width: 600px) {
+  .clip-label { padding: 8px 11px 9px; font-size: .7rem; letter-spacing: .14em; }
+}
+
+/* ── About me: 반투명 종이(트레이싱지) + 같은 색 종이테이프 ─────────────────
+   종이 뒤의 페이지가 흐릿하게 비친다. 테이프는 위쪽 두 모서리에 비스듬히.   */
+.memo-overlay { background: rgb(0 0 0 / .34); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html .memo-paper {
+  --vellum: 240 235 220;
+  overflow: visible;
+  background-color: rgb(var(--vellum) / .62);
+  background-image:
+    linear-gradient(115deg, rgb(255 255 255 / .28), transparent 38%, rgb(255 255 255 / .12) 70%, transparent),
+    url(./paper/speckle.svg), url(./paper/grain.svg);
+  background-size: auto, 360px, 256px;
+  background-blend-mode: normal, normal, multiply;
+  -webkit-backdrop-filter: blur(9px) saturate(.85); backdrop-filter: blur(9px) saturate(.85);
+  border-radius: 1px;
+  outline: 0;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / .35),
+    inset 0 0 40px rgb(255 255 255 / .12),
+    0 1px 1px rgb(0 0 0 / .18), 0 18px 40px -12px rgb(0 0 0 / .45);
+}
+.memo-content { max-height: min(78dvh, 720px); overflow: auto; scrollbar-width: thin; }
+.memo-paper::before, .memo-paper::after {
+  content: ''; position: absolute; top: -15px; z-index: 2;
+  width: clamp(84px, 22%, 128px); height: 32px;
+  background-color: rgb(var(--vellum) / .8);
+  background-image: linear-gradient(90deg, rgb(255 255 255 / .3), transparent 30%, rgb(0 0 0 / .04) 60%, rgb(255 255 255 / .22)), url(./paper/grain.svg);
+  background-size: auto, 256px; background-blend-mode: normal, multiply;
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .22);
+  /* 손으로 뜯은 듯한 양 끝 */
+  clip-path: polygon(0 8%, 2% 0, 4% 10%, 6% 2%, 94% 0, 96% 9%, 98% 1%, 100% 10%, 99% 50%, 100% 92%, 98% 100%, 96% 90%, 94% 100%, 6% 98%, 4% 90%, 2% 100%, 0 90%, 1% 50%);
+}
+.memo-paper::before { left: -26px;  transform: rotate(-34deg); top: 4px; }
+.memo-paper::after  { right: -26px; transform: rotate(31deg);  top: 2px; }
+
+html .memo-close { top: 14px; right: 46px; font-size: 1.05rem; opacity: .7; }
+html .memo-section { border-top: 1px solid rgb(61 30 38 / .28); }
+html .memo-about-photo { padding: 0; background: none; border: 0; box-shadow: none; outline: 1.5px solid var(--ink); outline-offset: 4px; filter: saturate(.85); }
+html .skill-item { border: 1.5px solid rgb(61 30 38 / .7); border-radius: 999px; background: transparent; padding: 4px 10px; font-size: .78rem; }
+html .memo-about-role, html .memo-section-title, html .skill-group-label, html .step-number { color: rgb(61 30 38 / .7); }
+html .memo-about-desc, html .step-desc { color: rgb(61 30 38 / .92); }
+@media (max-width: 699px) {
+  .memo-paper::before { left: -18px; } .memo-paper::after { right: -18px; }
+  html .memo-close { right: 34px; }
+}
+
+/* About me: 오른쪽 위 테이프 제거, 툴은 로고(파비콘)만 */
+.memo-paper::after { content: none; }
+html .memo-close { right: 16px; }
+html .skill-list { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+html .skill-item {
+  width: 40px; height: 40px; padding: 0; justify-content: center;
+  border: 1.5px solid rgb(61 30 38 / .7); border-radius: 50%; background: rgb(255 255 255 / .35);
+}
+html .skill-icon { width: 22px; height: 22px; border-radius: 4px; }
+/* 이름은 화면에서 숨기고 스크린리더용으로만 남긴다 */
+html .skill-item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 699px) { html .memo-skills { grid-template-columns: repeat(3, 1fr); } }
+
+/* About me: 테이프 대신 왁스 실, 툴은 누끼 딴 로고를 테두리 없이 */
+.memo-paper::before {
+  left: -34px; top: -38px; width: clamp(84px, 20%, 108px); height: auto; aspect-ratio: 1;
+  background: url(./dots/seal.webp) center / contain no-repeat;
+  -webkit-backdrop-filter: none; backdrop-filter: none; clip-path: none; box-shadow: none;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / .4));
+}
+html .memo-skills { display: block; }
+html .skill-list { gap: 14px 22px; align-items: center; }
+html .skill-item { width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; }
+html .skill-icon { width: auto; height: 38px; border-radius: 0; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .18)); }
+@media (max-width: 699px) {
+  .memo-paper::before { left: -14px; top: -30px; width: 78px; }
+  html .memo-skills { grid-template-columns: none; }
+  html .skill-icon { height: 32px; }
+}
+
+/* About me: 실 대신, 종이에 눌러 찍은 압인(블라인드 엠보싱) 한 점 */
+.memo-paper::before { content: none; }
+.memo-paper::after {
+  content: ''; position: absolute; z-index: 0; pointer-events: none;
+  right: 3%; bottom: 5%; width: min(52%, 300px); aspect-ratio: 1044 / 1126;
+  background: url(./dots/emboss.webp) center / contain no-repeat;
+  transform: rotate(4deg);
+}
+.memo-content, .memo-close { position: relative; z-index: 1; }
+html .memo-close { position: absolute; }
+@media (max-width: 699px) { .memo-paper::after { width: 62%; right: 2%; bottom: 3%; } }
+.memo-paper::after {
+  top: auto; left: auto; height: auto; clip-path: none; box-shadow: none;
+  background-color: transparent; background-blend-mode: normal; background-size: contain;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+@media (max-width: 699px) { .memo-paper::after { left: auto; } }
+
+/* ── ABOUT ME 꼬리표: 글리터 종이 + 잉크가 번진 타자기체, 가운데 정렬 ─────── */
+@font-face { font-family: 'DM Mono'; src: url(./fonts/dm-mono-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+html .clip-label {
+  width: min-content; min-width: 104px;
+  padding: 20px 16px 22px;
+  border: 0; border-radius: 1px;
+  background-color: #E4E2DE;
+  background-image: url(./paper/glitter.svg), linear-gradient(120deg, rgb(255 255 255 / .55), transparent 45%, rgb(0 0 0 / .05));
+  background-size: 220px, auto; background-blend-mode: normal;
+  box-shadow: 1.4px 1.4px 0 #fff, 0 6px 14px -6px rgb(0 0 0 / .45);
+  font: 400 1.18rem/1.08 'DM Mono', var(--mono);
+  letter-spacing: -.01em; text-transform: none; text-align: center; white-space: normal;
+  color: #141212;
+  transform: rotate(-3deg);
+}
+/* 글자에만 잉크 번짐(획 끝이 뭉툭하게) */
+html .clip-label { text-shadow: 0 0 .6px #141212, 0 0 .6px #141212; }
+.about-clip-btn:hover .clip-label { box-shadow: 1.4px 1.4px 0 #fff, 0 10px 18px -6px rgb(0 0 0 / .5); }
+html .hero-label { margin-top: 112px; }
+@media (max-width: 809px) {
+  html .clip-label { min-width: 0; padding: 13px 10px 14px; font-size: .9rem; }
+  html .hero-label { margin-top: 96px; }
+}
+html .clip-label { overflow-wrap: normal; word-break: normal; }
+@media (max-width: 809px) { html .clip-label { min-width: 70px; } html .hero-label { margin-top: 84px; } }
+
+/* ── About me(열린 종이): 글리터 종이 + 번진 타자기체, 전부 가운데 정렬 ───── */
+html .clip-icon { display: none; }
+html .about-clip-btn { top: 22px; }
+html .memo-paper {
+  background-color: #E4E2DE;
+  background-image: url(./paper/glitter.svg), linear-gradient(120deg, rgb(255 255 255 / .5), transparent 45%, rgb(0 0 0 / .06));
+  background-size: 220px, auto; background-blend-mode: normal;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: 1.6px 1.6px 0 #fff, 0 22px 44px -14px rgb(0 0 0 / .6);
+  color: #141212; text-align: center;
+  font-family: 'DM Mono', var(--mono);
+  padding: 56px 44px 52px;
+}
+html .memo-paper :is(h4, h5, p, span, li) {
+  font-family: 'DM Mono', var(--mono); color: #141212;
+  text-shadow: 0 0 .5px #141212;
+}
+html .memo-about-header { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+html .memo-about-photo-wrap { width: 96px; }
+html .memo-title { font-size: 1.7rem; font-weight: 400; letter-spacing: -.02em; margin-bottom: 6px; }
+html .memo-about-role, html .memo-section-title, html .skill-group-label { font-weight: 400; font-size: .72rem; letter-spacing: .12em; }
+html .memo-about-desc { font-size: .88rem; line-height: 1.75; max-width: 34ch; margin-inline: auto; }
+html .memo-section { border-top: 1px solid rgb(20 18 18 / .35); padding-top: 22px; }
+html .memo-process { align-items: center; gap: 18px; }
+html .process-step { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+html .step-number { font-weight: 400; font-size: .7rem; }
+html .step-title { font-weight: 400; font-size: 1rem; }
+html .step-desc { font-size: .82rem; max-width: 34ch; }
+html .skill-list { justify-content: center; }
+html .memo-close { color: #141212; }
+@media (max-width: 699px) { html .memo-paper { padding: 46px 22px 40px; } }
+
+/* About me: 툴 로고를 소개 바로 아래로 올리고, 프로세스는 가로 3칸으로 */
+html .memo-content { gap: 22px; }
+html .memo-content > .memo-about-header { order: 0; }
+html .memo-content > .memo-section:last-child { order: 1; }   /* Skills & Tools */
+html .memo-content > .memo-section { order: 2; }               /* 프로세스 */
+html .memo-content > .memo-section:last-child { order: 1; }
+html .memo-paper { max-width: 620px; padding: 44px 40px 40px; }
+html .memo-about-header { gap: 14px; }
+html .memo-section { padding-top: 18px; }
+html .memo-section-title { margin-bottom: 12px; }
+html .memo-process { flex-direction: row; align-items: flex-start; gap: 18px; }
+html .process-step { flex: 1 1 0; }
+html .step-desc { font-size: .76rem; line-height: 1.6; }
+@media (max-width: 699px) {
+  html .memo-paper { padding: 40px 20px 30px; }
+  html .memo-process { flex-direction: column; align-items: center; gap: 14px; }
+}
+
+/* ── 메인: 두 쪽 펼침 ──────────────────────────────────────────────────────
+   넓은 화면에서는 왼쪽 장(사진·Skills)과 오른쪽 장(About me)이 펼쳐져 있다.
+   좁은 화면에서는 왼쪽 장을 접고, 꼬리표를 누르면 About me 종이가 뜬다.     */
+.spread-left { display: none; }
+.hero-about { max-width: 46ch; margin: 0 0 14px; }
+.about-heading { margin: 0 0 .5em; font: 400 clamp(1.3rem, 3.4cqi, 1.9rem)/1.1 'DM Mono', var(--mono); letter-spacing: -.02em; }
+.hero-about p { margin: 0 0 .85em; font-size: clamp(.9rem, 1.9cqi, 1.06rem); line-height: 1.65; }
+/* 형광펜 */
+mark.hl {
+  background: linear-gradient(transparent 12%, rgb(244 128 176 / .5) 12% 92%, transparent 92%);
+  color: inherit; padding: 0 .12em; border-radius: 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+@media (min-width: 1200px) {
+  [data-page="main"] .folder-frame { width: 41%; margin-left: 41%; }
+  [data-page="main"] .star-deco { left: -100%; }
+  [data-page="main"] .about-clip-btn,
+  [data-page="main"] .main-profile { display: none; }
+  html[data-page="main"] .hero-label { margin-top: 6px; }
+  [data-page="main"] .main-layout { grid-template-rows: 1fr auto; }
+  [data-page="main"] .main-hero { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  [data-page="main"] .f2 { display: none; }
+
+  .spread-left {
+    display: block; position: absolute; top: 0; bottom: 0; right: 100%; width: 100%;
+    background-color: #E4E2DE;
+    background-image: url(./paper/glitter.svg), linear-gradient(120deg, rgb(255 255 255 / .5), transparent 45%, rgb(0 0 0 / .06));
+    background-size: 220px, auto;
+    box-shadow: -1.6px 1.6px 0 #fff, var(--shadow-sheet);
+    border-radius: 3px 0 0 3px;
+    container-type: inline-size;
+  }
+  /* 가운데 접힌 자리의 그늘 */
+  .spread-left::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 34px; pointer-events: none;
+    background: linear-gradient(to right, transparent, rgb(0 0 0 / .16)); }
+  [data-page="main"] .folder-paper { border-radius: 0 3px 3px 0; }
+  [data-page="main"] .folder-paper::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 30px; z-index: 5; pointer-events: none;
+    background: linear-gradient(to left, transparent, rgb(0 0 0 / .13)); }
+
+  .spread-photo { position: absolute; left: 30%; top: 9%; width: 46%; margin: 0;
+    padding: 9px 9px 12px; background: #fff; transform: rotate(3deg);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .25), 0 14px 26px -12px rgb(0 0 0 / .5); }
+  .spread-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 22%; }
+  .spread-script { position: absolute; left: 3%; top: 8%; margin: 0;
+    font: 400 clamp(4.4rem, 26cqi, 8.5rem)/1 'Pinyon Script', cursive; color: #141212;
+    writing-mode: vertical-rl; transform: rotate(180deg); }
+  .spread-tools { position: absolute; left: 12%; right: 12%; bottom: 8%; margin: 0; padding: 0; list-style: none;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7cqi 6cqi; justify-items: center; align-items: center; }
+  .spread-tools img { display: block; height: clamp(40px, 13cqi, 68px); width: auto; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .22)); }
+  .spread-tools li:nth-child(odd)  { transform: rotate(-7deg); }
+  .spread-tools li:nth-child(even) { transform: rotate(6deg) translateY(8px); }
+}
+@media (min-width: 1200px) {
+  [data-page="main"] .main-hero { align-content: start; padding-top: 10px; }
+  .spread-script { left: 7%; }
+}
+
+/* ── 펼침 2차: 왼쪽 = 사진 + 자기소개 + 툴(작게, 영역별) / 오른쪽 아래 = 이력사항 ── */
+.resume { padding: 0 4px 16px; }
+.resume-heading { margin: 0 0 10px; font: 400 clamp(1.1rem, 3cqi, 1.5rem)/1.1 'DM Mono', var(--mono); letter-spacing: -.02em; }
+.resume-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgb(61 30 38 / .45); }
+.resume-list li { display: grid; grid-template-columns: minmax(9.5em, 30%) 1fr; column-gap: 14px; padding: 9px 0 8px; border-bottom: 1px dotted rgb(61 30 38 / .5); }
+.resume-when { grid-row: span 2; font: .72rem/1.5 var(--mono); letter-spacing: .02em; }
+.resume-what { font-size: .95rem; font-weight: 600; line-height: 1.35; }
+.resume-note { font-size: .8rem; line-height: 1.45; opacity: .78; }
+.main-layout { grid-template-rows: auto auto auto auto; align-content: space-between; }
+@media (max-width: 1199px) { .resume { padding-top: 18px; } .resume-list li { grid-template-columns: 1fr; } .resume-when { grid-row: auto; } }
+
+@media (min-width: 1200px) {
+  [data-page="main"] .main-layout { grid-template-rows: 1fr auto auto; align-content: stretch; }
+  .spread-left { display: flex; flex-direction: column; padding: 7% 8% 6% 8%; color: #141212; }
+  .spread-script { display: none; }
+  .spread-head { display: flex; align-items: flex-end; gap: 6cqi; margin-bottom: 6cqi; }
+  .spread-photo { position: static; width: 30%; flex: none; padding: 6px 6px 8px; transform: rotate(-3deg); }
+  .spread-id .about-heading { font-size: clamp(1.8rem, 8cqi, 2.8rem); margin: 0 0 .25em; }
+  .spread-name { margin: 0; font: .74rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .spread-about p { margin: 0 0 1em; font-size: clamp(.92rem, 3.1cqi, 1.08rem); line-height: 1.75; max-width: 40ch; }
+  .spread-tools { position: static; display: flex; gap: 7cqi; margin-top: auto; padding-top: 4cqi; border-top: 1px solid rgb(20 18 18 / .35); justify-items: start; }
+  .tool-group-label { margin: 0 0 8px; font: .62rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .tool-group ul { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; align-items: center; }
+  .spread-tools img { height: 26px; }
+  .spread-tools li:nth-child(odd), .spread-tools li:nth-child(even) { transform: none; }
+}
+
+/* 사진 위에 흩뿌린 단어들 — 코발트 블루, 필기체와 타자기체를 섞어서 */
+.spread-words { display: none; }
+@media (min-width: 1200px) {
+  .spread-head { position: relative; }
+  .spread-words { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; color: #1E3FAE; mix-blend-mode: multiply; }
+  .spread-words .w { position: absolute; white-space: nowrap; line-height: 1; }
+  .w-s { font-family: 'Pinyon Script', cursive; }
+  .w-m { font-family: 'DM Mono', var(--mono); text-transform: uppercase; letter-spacing: .32em; font-size: clamp(.6rem, 2.1cqi, .78rem); }
+  .w1 { left: 36%; top: -4%;  font-size: clamp(2rem, 9.5cqi, 3.2rem); transform: rotate(-5deg); }   /* music */
+  .w2 { left: 64%; top: 30%;  transform: rotate(3deg); }                                            /* nature */
+  .w3 { left: 14%; top: 30%;  font-size: clamp(1.9rem, 9cqi, 3rem); transform: rotate(-9deg); }     /* love */
+  .w4 { left: 80%; top: 6%;   transform: rotate(-4deg); }                                           /* BOOK */
+  .w5 { left: 40%; top: 40%;  font-size: clamp(1.4rem, 6.4cqi, 2.1rem); transform: rotate(4deg); }  /* coffee */
+  .w6 { left: -5%; top: 66%;  font-size: clamp(2.4rem, 12cqi, 4rem); transform: rotate(-6deg); }    /* art */
+  .w7 { left: 3%;  top: 4%;   transform: rotate(-12deg); }                                          /* relax */
+  .w8 { left: 62%; top: -22%; font-size: clamp(1.4rem, 6.2cqi, 2rem); transform: rotate(5deg); }    /* Your smile */
+}
+@media (min-width: 1200px) {
+  .w3 { left: 25%; top: 60%; }    /* love: 얼굴을 가리지 않게 어깨 쪽으로 */
+  .w8 { top: -13%; left: 58%; }
+  .w5 { top: 34%; left: 46%; }
+}
+@media (min-width: 1200px) { .w3 { left: 17%; top: 50%; } }
+
+/* 단어들 → 코발트 종이테이프 조각 + 은백색 타자기 글자 */
+@media (min-width: 1200px) {
+  .spread-words { mix-blend-mode: normal; color: #F1F2F4; }
+  .spread-words .w, .spread-words .w-s, .spread-words .w-m {
+    font: 400 clamp(.68rem, 2.5cqi, .86rem)/1 'DM Mono', var(--mono);
+    letter-spacing: .1em; text-transform: none;
+    padding: .5em 1.1em .48em;
+    background-color: #1F3FB0;
+    background-image: linear-gradient(90deg, rgb(255 255 255 / .16), transparent 28%, rgb(0 0 0 / .1) 62%, rgb(255 255 255 / .12)), url(./paper/grain.svg);
+    background-size: auto, 256px; background-blend-mode: normal, multiply;
+    text-shadow: 0 0 .5px #fff, 0 1px 0 rgb(0 0 30 / .35);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 10px -6px rgb(0 0 0 / .45);
+    /* 손으로 뜯은 양 끝 */
+    clip-path: polygon(0 12%, 3% 0, 5% 14%, 8% 2%, 92% 0, 95% 12%, 97% 2%, 100% 14%, 99% 50%, 100% 88%, 97% 100%, 95% 88%, 92% 100%, 8% 98%, 5% 88%, 3% 100%, 0 86%, 1% 50%);
+  }
+  .w1 { left: 30%; top: -9%;  transform: rotate(-6deg); }   /* music */
+  .w2 { left: 66%; top: 24%;  transform: rotate(4deg); }    /* nature */
+  .w3 { left: 20%; top: 52%;  transform: rotate(-11deg); }  /* love */
+  .w4 { left: 80%; top: -2%;  transform: rotate(-3deg); }   /* BOOK */
+  .w5 { left: 42%; top: 30%;  transform: rotate(5deg); }    /* coffee */
+  .w6 { left: -5%; top: 78%;  transform: rotate(-8deg); }   /* art */
+  .w7 { left: -4%; top: 2%;   transform: rotate(-16deg); }  /* relax */
+  .w8 { left: 50%; top: -20%; transform: rotate(3deg); }    /* Your smile */
+}
+
+/* ══ About me 펼침 3차 — 덜어내기 ═════════════════════════════════════════
+   한 장에 장식 하나(왼쪽: 사진을 붙든 테이프 한 조각 / 오른쪽: 백합).
+   글자는 4단계(12 · 14 · 17 · 이름/슬로건), 구획은 여백으로.              */
+.pg-label { margin: 0; font: .75rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+@media (min-width: 1200px) {
+  /* ── 왼쪽 장 ── */
+  .spread-left { display: flex; flex-direction: column; padding: 8.5% 10% 7%; color: #141212; overflow: hidden auto; }
+  .spread-left .pg-label { margin-bottom: 7cqi; }
+  .ab-head { display: flex; align-items: flex-end; gap: 6cqi; margin-bottom: 7cqi; }
+  .ab-photo { position: relative; flex: none; width: 32%; margin: 0; padding: 7px 7px 9px; background: #fff; transform: rotate(-2deg);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .22), 0 16px 28px -14px rgb(0 0 0 / .5); }
+  .ab-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 22%; }
+  .ab-tape { position: absolute; z-index: 1; left: 50%; top: -13px; width: 48%; height: 26px; transform: translateX(-50%) rotate(4deg);
+    background-color: #1F3FB0; background-image: linear-gradient(90deg, rgb(255 255 255 / .18), transparent 30%, rgb(0 0 0 / .1) 65%, rgb(255 255 255 / .12)), url(./paper/grain.svg);
+    background-size: auto, 256px; background-blend-mode: normal, multiply; opacity: .94;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .28);
+    clip-path: polygon(0 10%, 3% 0, 6% 12%, 9% 2%, 91% 0, 94% 11%, 97% 1%, 100% 12%, 99% 50%, 100% 90%, 97% 100%, 94% 89%, 91% 100%, 9% 98%, 6% 88%, 3% 100%, 0 88%, 1% 50%); }
+  .ab-name { margin: 0 0 8px; font-size: clamp(2.2rem, 10cqi, 3.2rem); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+  .ab-role { margin: 0; font: .75rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .ab-text p { margin: 0 0 1.05em; max-width: 34ch; font-size: 1.0625rem; line-height: 1.8; }
+  .ab-likes { display: grid; grid-template-columns: 5.2em 1fr; margin: 3cqi 0 0; font: .78rem/1.7 var(--mono); }
+  .ab-likes dt { letter-spacing: .14em; text-transform: uppercase; }
+  .ab-likes dd { margin: 0; color: #1F3FB0; }
+  .ab-tools { display: flex; gap: 9cqi; margin-top: auto; padding-top: 5cqi; border-top: 1px solid rgb(20 18 18 / .3); }
+  .ab-tool-label { margin: 0 0 10px; font: .75rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .ab-tool-group ul { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .ab-tool-group img { display: block; height: 28px; width: auto; }
+
+  /* ── 오른쪽 장 ── */
+  html[data-page="main"] .folder-paper { padding: 0; }
+  html[data-page="main"] .folder-scroll { padding: 8.5% 10% 7%; }
+  [data-page="main"] .main-layout { grid-template-rows: auto 1fr auto; gap: 0; }
+  [data-page="main"] .main-hero { padding: 0; row-gap: 0; }
+  html[data-page="main"] .hero-label { margin: 0 0 7cqi; padding: 0; border: 0; font: .75rem/1.2 var(--mono); letter-spacing: .14em; }
+  [data-page="main"] .hero-slogan { margin: 0 0 5cqi; font-size: clamp(2.6rem, 11.5cqi, 4.2rem); }
+  [data-page="main"] .hero-intro { max-width: 26ch; margin: 0 0 4cqi; font-size: 1.125rem; line-height: 1.7; }
+  [data-page="main"] .hero-link { font: .8rem/1.5 var(--mono); }
+  [data-page="main"] .resume { align-self: end; padding: 0 0 6cqi; max-width: 82%; }
+  [data-page="main"] .resume-heading { margin: 0 0 14px; font: .75rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  [data-page="main"] .resume-list { border-top: 1px solid rgb(61 30 38 / .4); }
+  [data-page="main"] .resume-list li { grid-template-columns: 10.5em 1fr; padding: 12px 0; border-bottom: 1px solid rgb(61 30 38 / .18); }
+  [data-page="main"] .resume-when { font-size: .78rem; line-height: 1.7; }
+  [data-page="main"] .resume-what { font-size: 1rem; }
+  [data-page="main"] .resume-note { font-size: .875rem; opacity: 1; color: color-mix(in srgb, var(--ink) 78%, var(--paper)); }
+  html[data-page="main"] .main-index { padding: 0; gap: 8px; align-items: center; }
+  html[data-page="main"] .main-index::before { content: 'Selected works'; flex: 0 0 100%; margin-bottom: 6px; font: .75rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  html[data-page="main"] .index-link { font-size: .75rem; padding: .5em 1.1em .46em; }
+
+  /* 장식 줄이기: 백합은 작게 모서리에, 별 하나와 넘기기 라벨은 뺀다 */
+  [data-page="main"] .f1 { width: 50%; right: -15%; bottom: -11%; }
+  [data-page="main"] .star.s3, [data-page="main"] .star.s4 { display: none; }
+  [data-page="main"] .page-turn-label { display: none; }
+  html[data-layout="main"] .ostars { top: calc(8.5cqi - 6px); right: 10%; width: 92px; }
+}
+@media (min-width: 1200px) { .ab-tape { left: -3%; top: 3%; width: 44%; height: 24px; transform: translate(-28%, -40%) rotate(-36deg); } }
+/* 툴 로고 키우기 + 로고 파일이 없는 툴의 임시 글자 칩 */
+@media (min-width: 1200px) {
+  .ab-tools { gap: 5cqi 7cqi; flex-wrap: wrap; padding-top: 5cqi; }
+  .ab-tool-label { margin-bottom: 12px; }
+  .ab-tool-group ul { gap: 14px; }
+  .ab-tool-group img { height: 38px; }
+  .ab-tool-chip { display: grid; place-items: center; height: 38px; min-width: 38px; padding: 0 9px;
+    border: 1.5px dashed rgb(20 18 18 / .55); border-radius: 9px; font: .72rem/1 var(--mono); letter-spacing: .02em; }
+  .ab-likes { margin-top: 2cqi; }
+  .ab-head { margin-bottom: 6cqi; }
+}
+
+/* About me 슬로건 */
+.ab-slogan { margin: 0 0 .7em; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
+@media (min-width: 1200px) { html[data-page="main"] .ab-text .ab-slogan { font-size: clamp(1.2rem, 3.1vh, 1.7rem); max-width: none; } }
+
+/* ══ About me 4차 — 머리줄 · 사진+이름+소개 · Core Strengths(키워드) · Toolkit ══ */
+.ab-top { display: flex; align-items: center; gap: 14px; }
+.ab-top::after { content: ''; order: 1; flex: 1; height: 1px; background: rgb(20 18 18 / .3); }
+.ab-top-no { order: 2; font: .75rem/1 var(--mono); letter-spacing: .14em; color: var(--cobalt, #1F3FB0); }
+.ab-sec-title { display: flex; align-items: center; gap: 14px; margin: 0; font: 800 clamp(1.05rem, 2.5vh, 1.4rem)/1.1 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Inter', sans-serif; letter-spacing: -.02em; }
+.ab-sec-title::after { content: ''; flex: 1; height: 1px; background: rgb(20 18 18 / .3); }
+.core-list { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(8px, 1.7vh, 18px); }
+.core { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; }
+.core-no { display: grid; place-items: center; width: clamp(34px, 5.2vh, 46px); aspect-ratio: 1; border-radius: 10px; background: rgb(31 63 176 / .1); color: var(--cobalt, #1F3FB0); font: 500 .8rem/1 var(--mono); }
+.core-body { border-left: 1px solid rgb(20 18 18 / .22); padding-left: 14px; }
+.core-name { margin: 0 0 clamp(4px, .9vh, 8px); font: 700 clamp(.9rem, 1.95vh, 1.06rem)/1.3 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; letter-spacing: -.01em; }
+.core-kr { margin-left: .6em; font-weight: 400; font-size: .82em; color: rgb(20 18 18 / .7); }
+.core-keys { display: flex; flex-wrap: wrap; gap: 5px 6px; margin: 0; padding: 0; list-style: none; }
+.core-keys li { padding: .32em .7em .3em; border: 1px solid rgb(20 18 18 / .5); border-radius: 999px; font: clamp(.62rem, 1.3vh, .72rem)/1.2 var(--mono); letter-spacing: .01em; white-space: nowrap; }
+.kit-rows { display: grid; gap: clamp(6px, 1.3vh, 14px); }
+.kit-row { display: grid; grid-template-columns: 8.2em auto; align-items: center; column-gap: 14px; justify-content: start; }
+.kit-label { justify-self: start; padding: .42em 1em .4em; border-radius: 999px; background: rgb(20 18 18 / .08); font: clamp(.68rem, 1.4vh, .78rem)/1 var(--mono); }
+.kit-row ul { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0 0 0 14px; list-style: none; border-left: 1px solid rgb(20 18 18 / .22); }
+.kit-row img { display: block; height: clamp(22px, 3.7vh, 34px); width: auto; }
+.ab-sec { display: grid; gap: clamp(8px, 1.8vh, 18px); }
+
+@media (min-width: 1200px) {
+  html[data-page="main"] .spread-left { gap: clamp(12px, 2.8vh, 30px); justify-content: space-between; }
+  html[data-page="main"] .spread-left .pg-label { margin: 0; }
+  html[data-page="main"] .ab-head { align-items: center; margin: 0; }
+  html[data-page="main"] .ab-photo { height: clamp(104px, 20vh, 190px); }
+  .ab-lead { margin: clamp(8px, 1.6vh, 16px) 0 0; font-size: clamp(.84rem, 1.8vh, 1rem); line-height: 1.65; max-width: 30ch; }
+  html[data-page="main"] .ab-name { margin-bottom: 6px; }
+}
+/* 모바일 About 종이 */
+html .memo-paper .ab-sec { text-align: left; }
+html .memo-paper .ab-sec + .ab-sec { margin-top: 18px; }
+html .memo-paper .core-keys li, html .memo-paper .kit-label, html .memo-paper .core-no { text-shadow: none; }
+html .memo-paper .core-no { color: var(--cobalt, #1F3FB0); }
+html .memo-content { gap: 18px; }
+@media (min-width: 1200px) {
+  html[data-page="main"] .ab-top { align-items: center; }
+  html[data-page="main"] .ab-top .pg-label { margin: 0 !important; }
+  /* 높이가 넉넉하지 않은 화면: Toolkit을 세 칸으로 눕힌다 */
+  .kit-rows { grid-template-columns: auto auto auto; justify-content: start; column-gap: clamp(18px, 3.4cqi, 40px); }
+  .kit-row { grid-template-columns: auto; row-gap: 8px; }
+  .kit-row ul { border-left: 0; padding-left: 2px; }
+  .core-keys li { white-space: nowrap; }
+  .core-list { gap: clamp(6px, 1.4vh, 16px); }
+  html[data-page="main"] .ab-photo { height: clamp(96px, 18vh, 180px); }
+}
+@media (min-width: 1200px) and (min-height: 1000px) {
+  .kit-rows { grid-template-columns: 1fr; }
+  .kit-row { grid-template-columns: 8.2em auto; }
+  .kit-row ul { border-left: 1px solid rgb(20 18 18 / .22); padding-left: 14px; }
+}
+
+/* About: 작업 과정(생각에서 화면까지) */
+.proc-list { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(8px, 1.6vh, 16px); }
+.proc-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; }
+.proc-no { display: grid; place-items: center; min-width: 2.6em; padding: .34em 0 .3em; border: 1px solid rgb(20 18 18 / .55); border-radius: 999px; font: .72rem/1 var(--mono); }
+.proc-list strong { display: block; font: 700 clamp(.9rem, 1.9vh, 1.05rem)/1.3 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; }
+.proc-list p { margin: 2px 0 0; font-size: clamp(.74rem, 1.55vh, .86rem); line-height: 1.5; color: rgb(20 18 18 / .8); }
+.kit-chip { padding: .5em .8em; border: 1px dashed rgb(20 18 18 / .5); border-radius: 8px; font: .68rem/1 var(--mono); }
+html .memo-paper .proc-list p, html .memo-paper .proc-list strong { text-align: left; }
+@media (min-width: 1200px) {
+  /* 펼침에서는 세 단계를 가로로. 설명은 높이가 넉넉할 때만 */
+  .proc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
+  .proc-list li { column-gap: 8px; align-items: center; }
+  .proc-list p { display: none; }
+  .ab-lead { max-width: 32ch; }
+}
+@media (min-width: 1200px) and (min-height: 1000px) { .proc-list li { align-items: start; } .proc-list p { display: block; } }
+@media (min-width: 1200px) and (max-height: 800px) {
+  html[data-page="main"] .resume { display: none; }                 /* 낮은 화면: 빈 틀인 이력사항은 접는다 */
+  html[data-page="main"] .ab-core .core-kr { display: none; }
+  html[data-page="main"] .ab-sec { gap: 6px; }
+}
+@media (min-width: 1200px) and (max-height: 999px) {
+  html[data-page="main"] .spread-left { padding-top: clamp(20px, 4.6vh, 44px); padding-bottom: clamp(16px, 3.4vh, 32px); gap: clamp(8px, 1.8vh, 18px); }
+  html[data-page="main"] .ab-photo { height: clamp(84px, 15.5vh, 150px); }
+  html[data-page="main"] .ab-name { font-size: clamp(1.5rem, 4.2vh, 2.4rem); }
+  .ab-lead { margin-top: 6px; font-size: clamp(.78rem, 1.65vh, .92rem); line-height: 1.55; }
+  .ab-sec { gap: clamp(5px, 1.1vh, 12px); }
+  .core-list { gap: clamp(4px, .9vh, 10px); }
+  .core-no { width: clamp(26px, 4vh, 38px); border-radius: 8px; }
+  .core-keys { gap: 3px 5px; }
+  .core-keys li { padding: .26em .6em .24em; }
+  .core-name { margin-bottom: 3px; }
+  .kit-row { row-gap: 5px; }
+  .kit-row img { height: clamp(18px, 3.1vh, 28px); }
+  .ab-sec-title { font-size: clamp(.95rem, 2.1vh, 1.2rem); }
+}

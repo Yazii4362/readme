@@ -1,0 +1,225 @@
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fonts/pen/nanum-pen-script-98-400-normal.woff2) format('woff2');
+  unicode-range: U+215b-215e,U+2162-2169,U+2170-2179,U+2195-2199,U+21b0-21b4,U+21bc,U+21c0,U+21c4-21c5,U+21cd,U+21cf-21d4,U+21e0-21e3,U+21e6-21e9,U+2200,U+2202-2203,U+2206-2209,U+220b-220c,U+220f,U+2211,U+2213,U+221a,U+221d-2220,U+2222,U+2225-2227,U+2229-222c,U+222e,U+2234-2237,U+223d,U+2243,U+2245,U+2248,U+2250-2253,U+225a,U+2260-2262,U+2264-2267,U+226a-226b,U+226e-2273,U+2276-2277,U+2279-227b,U+2280-2287,U+228a-228b,U+2295-2297,U+22a3-22a5,U+22bb-22bc,U+22ce-22cf,U+22da-22db,U+22ee-22ef,U+2306,U+2312,U+2314,U+2467-2478;
+}
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fonts/pen/nanum-pen-script-103-400-normal.woff2) format('woff2');
+  unicode-range: U+b4,U+20a9,U+20ac,U+2190,U+24d8,U+2502,U+2514,U+2592,U+25c7-25c8,U+2663,U+3060,U+3064,U+3081,U+3088,U+30a3,U+30a6,U+30aa,U+30b5,U+30c7,U+30ca-30cb,U+30d0,U+30e3,U+30e5,U+339e,U+4e09,U+4eac,U+4f5c,U+5167-5168,U+516c,U+51fa,U+5408,U+540d,U+591a,U+5b57,U+6211,U+65b9,U+660e,U+6642,U+6700,U+6b63,U+6e2f,U+7063,U+7532,U+793e,U+81ea,U+8272,U+82b1,U+897f,U+8eca,U+91ce,U+ac38,U+ad76,U+ae84,U+aecc,U+b07d,U+b0b1,U+b215,U+b2a0,U+b310,U+b3d7,U+b52a,U+b618,U+b775,U+b797,U+bcd5,U+bd59,U+be80,U+bea8,U+bed1,U+bee4-bee5,U+c060,U+c2ef,U+c329,U+c3dc,U+c597,U+c5bd,U+c5e5,U+c69c,U+c9d6,U+ca29,U+ca5c,U+ca84,U+cc39,U+cc3b,U+ce89,U+cee5,U+cf65,U+cf85,U+d058,U+d145,U+d22d,U+d325,U+d37d,U+d3ad,U+d769,U+ff0c;
+}
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fonts/pen/nanum-pen-script-109-400-normal.woff2) format('woff2');
+  unicode-range: U+24,U+60,U+3b9,U+3bb,U+3bd,U+2191,U+2606,U+300c-300d,U+3131,U+3134,U+3139,U+3141-3142,U+3148,U+3161,U+3163,U+321c,U+4eba,U+5317,U+ac31,U+ac77,U+ac9f,U+acb9,U+acf0-acf1,U+acfd,U+ad73,U+af3d,U+b00c,U+b04a,U+b057,U+b0c4,U+b188,U+b1cc,U+b214,U+b2db,U+b2ee,U+b304,U+b4ed,U+b518,U+b5bc,U+b625,U+b69c-b69d,U+b7ac,U+b801,U+b86c,U+b959,U+b95c,U+b985,U+ba48,U+bb58,U+bc0c,U+bc38,U+bc85,U+bc9a,U+bf40,U+c068,U+c0bd,U+c0cc,U+c12f,U+c149,U+c1e0,U+c22b,U+c22d,U+c250,U+c2fc,U+c300,U+c313,U+c370,U+c3d8,U+c557,U+c580,U+c5e3,U+c62e,U+c634,U+c6f0,U+c74d,U+c783,U+c78e,U+c796,U+c7bc,U+c92c,U+ca4c,U+cc1c,U+cc54,U+cc59,U+ce04,U+cf30,U+cfc4,U+d140,U+d321,U+d38c,U+d399,U+d54f,U+d587,U+d5d0,U+d6e8,U+d770;
+}
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fonts/pen/nanum-pen-script-110-400-normal.woff2) format('woff2');
+  unicode-range: U+d7,U+ea,U+fc,U+2192,U+25bc,U+3000,U+3137,U+3145,U+315c,U+7f8e,U+ac13,U+ac71,U+ac90,U+acb8,U+ace7,U+ad7f,U+ae50,U+aef4,U+af34,U+afbc,U+b048,U+b09a,U+b0ad,U+b0bc,U+b113,U+b125,U+b141,U+b20c,U+b2d9,U+b2ed,U+b367,U+b369,U+b374,U+b3cb,U+b4ec,U+b611,U+b760,U+b81b,U+b834,U+b8b0,U+b8e1,U+b989,U+b9d1,U+b9e1,U+b9fa,U+ba4d,U+ba78,U+bb35,U+bb54,U+bbf9,U+bc11,U+bcb3,U+bd05,U+bd95,U+bdd4,U+be10,U+bed0,U+bf51,U+c0d8,U+c232,U+c2b7,U+c2eb,U+c378,U+c500,U+c52c,U+c549,U+c568,U+c598,U+c5c9,U+c61b,U+c639,U+c67c,U+c717,U+c78a,U+c80a,U+c90c-c90d,U+c950,U+c9e7,U+cbe4,U+cca9,U+cce4,U+cdb0,U+ce78,U+ce94,U+ce98,U+cf8c,U+d018,U+d034,U+d0f1,U+d1b1,U+d280,U+d2f8,U+d338,U+d380,U+d3b4,U+d610,U+d69f,U+d6fc,U+d758;
+}
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fonts/pen/nanum-pen-script-116-400-normal.woff2) format('woff2');
+  unicode-range: U+26,U+2b,U+3e,U+40,U+7e,U+ac01,U+ac19,U+ac1d,U+aca0,U+aca9,U+acb0,U+ad8c,U+ae09,U+ae38,U+ae40,U+aed8,U+b09c,U+b0a0,U+b108,U+b204,U+b298,U+b2d8,U+b2eb-b2ec,U+b2f4,U+b313,U+b358,U+b450,U+b4e0,U+b54c,U+b610,U+b780,U+b78c,U+b791,U+b8e8,U+b958,U+b974,U+b984,U+b9b0,U+b9bc-b9bd,U+b9ce,U+ba70,U+bbfc,U+bc0f,U+bc15,U+bc1b,U+bc31,U+bc95,U+bcc0,U+bcc4,U+bd81,U+bd88,U+c0c8,U+c11d,U+c13c,U+c158,U+c18d,U+c1a1,U+c21c,U+c4f0,U+c54a,U+c560,U+c5b8,U+c5c8,U+c5f4,U+c628,U+c62c,U+c678,U+c6cc,U+c808,U+c810,U+c885,U+c88b,U+c900,U+c988,U+c99d,U+c9c8,U+cc3d-cc3e,U+cc45,U+cd08,U+ce20,U+cee4,U+d074,U+d0a4,U+d0dd,U+d2b9,U+d3b8,U+d3c9,U+d488,U+d544,U+d559,U+d56d,U+d588,U+d615,U+d648,U+d655,U+d658,U+d65c;
+}
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fonts/pen/nanum-pen-script-117-400-normal.woff2) format('woff2');
+  unicode-range: U+d,U+48,U+7c,U+ac10,U+ac15,U+ac74,U+ac80,U+ac83,U+acc4,U+ad11,U+ad50,U+ad6d,U+adfc,U+ae00,U+ae08,U+ae4c,U+b0a8,U+b124,U+b144,U+b178,U+b274,U+b2a5,U+b2e8,U+b2f9,U+b354,U+b370,U+b418,U+b41c,U+b4f1,U+b514,U+b798,U+b808,U+b824-b825,U+b8cc,U+b978,U+b9d0,U+b9e4,U+baa9,U+bb3c,U+bc18,U+bc1c,U+bc30,U+bc84,U+bcf5,U+bcf8,U+bd84,U+be0c,U+be14,U+c0b0,U+c0c9,U+c0dd,U+c124,U+c2dd,U+c2e4,U+c2ec,U+c54c,U+c57c-c57d,U+c591,U+c5c5-c5c6,U+c5ed,U+c608,U+c640,U+c6b8,U+c6d4,U+c784,U+c7ac,U+c800-c801,U+c9c1,U+c9d1,U+cc28,U+cc98,U+cc9c,U+ccad,U+cd5c,U+cd94,U+cd9c,U+cde8,U+ce68,U+cf54,U+d0dc,U+d14c,U+d1a0,U+d1b5,U+d2f0,U+d30c,U+d310,U+d398,U+d45c,U+d50c,U+d53c,U+d560,U+d568,U+d589,U+d604,U+d6c4,U+d788;
+}
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fonts/pen/nanum-pen-script-118-400-normal.woff2) format('woff2');
+  unicode-range: U+39,U+49,U+4d-4e,U+a0,U+ac04,U+ac1c,U+ac70,U+ac8c,U+acbd,U+acf5,U+acfc,U+ad00,U+ad6c,U+adf8,U+b098,U+b0b4,U+b294,U+b2c8,U+b300,U+b3c4,U+b3d9,U+b4dc,U+b4e4,U+b77c,U+b7ec,U+b85d,U+b97c,U+b9c8,U+b9cc,U+ba54,U+ba74,U+ba85,U+baa8,U+bb34,U+bb38,U+bbf8,U+bc14,U+bc29,U+bc88,U+bcf4,U+bd80,U+be44,U+c0c1,U+c11c,U+c120,U+c131,U+c138,U+c18c,U+c218,U+c2b5,U+c2e0,U+c544,U+c548,U+c5b4,U+c5d0,U+c5ec,U+c5f0,U+c601,U+c624,U+c694,U+c6a9,U+c6b0,U+c6b4,U+c6d0,U+c704,U+c720,U+c73c,U+c740,U+c744,U+c74c,U+c758,U+c77c,U+c785,U+c788,U+c790-c791,U+c7a5,U+c804,U+c815,U+c81c,U+c870,U+c8fc,U+c911,U+c9c4,U+ccb4,U+ce58,U+ce74,U+d06c,U+d0c0,U+d130,U+d2b8,U+d3ec,U+d504,U+d55c,U+d569,U+d574,U+d638,U+d654,U+d68c;
+}
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fonts/pen/nanum-pen-script-119-400-normal.woff2) format('woff2');
+  unicode-range: U+20-22,U+27-2a,U+2c-38,U+3a-3b,U+3f,U+41-47,U+4a-4c,U+4f-5d,U+61-7b,U+7d,U+a1,U+ab,U+ae,U+b7,U+bb,U+bf,U+2013-2014,U+201c-201d,U+2122,U+ac00,U+ace0,U+ae30,U+b2e4,U+b85c,U+b9ac,U+c0ac,U+c2a4,U+c2dc,U+c774,U+c778,U+c9c0,U+d558;
+}
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fonts/pen/nanum-pen-script-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* ══ 검은 배경 위 손글씨 낙서(doodles) ═════════════════════════════════════
+   넓은 화면(두 쪽 펼침)에서만 보인다. 종이 밖 검은 여백에 흰 손글씨로 적는다.
+   · d-works  : 작업 보러 가기     (오른쪽, Works 탭 옆)
+   지금은 '작업은 여기!' 하나만 쓴다. */
+.doodles { display: none; }
+.doodle { font-family: 'Nanum Pen Script', 'Gaegu', cursive; color: #F3EEE4; line-height: 1.05; }
+.doodle svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+
+@media (min-width: 1200px) {
+  html[data-page="main"] .folder-frame { width: 39.5%; margin-left: 39.5%; }   /* 낙서 자리를 위해 펼침을 살짝 좁힌다 */
+  .doodles { display: block; }
+  .doodle { position: absolute; margin: 0; z-index: 31; text-decoration: none; }
+  .d-slogan { right: calc(200% + 14px); top: 44%; width: max-content; font-size: clamp(1.5rem, 2.25vw, 2.3rem); text-align: right; transform: rotate(-7deg); transform-origin: right center; }
+  .d-line { display: block; width: 100%; height: .5em; margin-top: .1em; }
+  .d-works { left: calc(100% + 46px); top: clamp(150px, 27vh, 250px); width: max-content; font-size: clamp(1.3rem, 1.9vw, 1.9rem); transform: rotate(6deg); }
+  .d-arrow { display: block; width: 1.9em; height: 1.1em; margin: 0 0 .1em -.3em; }
+  .d-list { left: calc(100% + 30px); bottom: 9%; display: grid; gap: .22em; width: max-content; font-size: clamp(1.15rem, 1.6vw, 1.6rem); transform: rotate(-4deg); }
+  .d-list-title { font-size: .8em; opacity: .65; margin-bottom: .15em; }
+  .d-list a { color: inherit; text-decoration: none; }
+  .d-list a::before { content: '· '; }
+  .d-works:hover, .d-list a:hover { text-decoration: underline wavy; text-underline-offset: 4px; }
+  .d-works:focus-visible, .d-list a:focus-visible { outline: 2px solid #F3EEE4; outline-offset: 4px; border-radius: 4px; }
+
+  /* 손글씨 화살표가 대신하므로 종이 안의 '작업 보러 가기' 링크는 뺀다 */
+  html[data-page="main"] .hero-link { display: none; }
+}
+
+/* ── 누르는 영역 44px 확보(보이는 크기는 그대로) ─────────────────────────── */
+@media (max-width: 1199px) {
+  .folder-tab > span { position: relative; }
+  .folder-tab > span::before { content: ''; position: absolute; inset: -14px -10px -12px; }
+}
+.index-link, .view-switch button, .memo-close, .return-link { position: relative; }
+.index-link::after, .view-switch button::after, .return-link::after { content: ''; position: absolute; inset: -10px -4px; }
+html .memo-close { min-width: 44px; min-height: 44px; display: grid; place-items: center; top: 4px; right: 4px; }
+
+@media (min-width: 1200px) { .d-works { top: 196px; } }
+@media (max-width: 1199px) { html[data-page="main"] .main-index { padding-bottom: 10px; } }
+
+/* ── 프로필 사진: 우표 모양 ───────────────────────────────────────────────
+   가장자리를 반원으로 뜯어낸 마스크(assets/dots/stamp-mask.svg, 3:4). 그림자는 바깥 상자에 준다. */
+.ab-photo img, .profile-photo, .memo-about-photo {
+  aspect-ratio: 3 / 4 !important; object-fit: cover !important; object-position: center 18%;
+  -webkit-mask: url(./dots/stamp-mask.svg) center / 100% 100% no-repeat; mask: url(./dots/stamp-mask.svg) center / 100% 100% no-repeat;
+  outline: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; background: none !important;
+}
+html[data-page="main"] .ab-photo { padding: 0; background: none; box-shadow: none; aspect-ratio: 3 / 4; filter: drop-shadow(0 8px 12px rgb(0 0 0 / .32)); }
+.profile-photo-wrapper, .memo-about-photo-wrap { filter: drop-shadow(0 6px 10px rgb(0 0 0 / .26)); border: 0 !important; outline: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; }
+html[data-page="main"] .profile-photo { max-width: none; }
+
+/* ══ About me — 정리판 ═════════════════════════════════════════════════════
+   HIG 기준: 글자 12px 이상 · 크기 4단계(12 라벨 / 15 본문 / 17 제목 / 이름) ·
+   8px 단위 간격 · 본문은 왼쪽 정렬 · 테두리와 상자를 줄이고 선과 여백으로 구분 ·
+   누르는 것만 버튼처럼 보이게.                                              */
+.spread-left, html .memo-paper {
+  --ab-ink: #1B1718; --ab-ink-2: rgb(27 23 24 / .68); --ab-line: rgb(27 23 24 / .18);
+  background-color: #EDEBE7 !important; background-image: url(./paper/grain.svg) !important; background-size: 256px !important; background-blend-mode: multiply !important;
+  color: var(--ab-ink);
+}
+.spread-left :is(p, li, span, strong, h2, h3), html .memo-paper :is(p, li, span, strong, h3, h4, h5) { text-shadow: none !important; }
+.ab-tape { display: none; }
+.pg-label, .ab-top-no, .ab-role, html .memo-about-role { font: 500 .75rem/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ab-ink-2); }
+.ab-top::after, .ab-sec-title::after { background: var(--ab-line); }
+.ab-top-no { display: none; }
+
+/* 구획 제목: 작은 라벨 하나로 통일 */
+.ab-sec { gap: 12px; padding-top: 16px; border-top: 1px solid var(--ab-line); }
+.ab-sec-title { display: block; margin: 0; font: 500 .75rem/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ab-ink-2); }
+.ab-sec-title::after { content: none; }
+
+/* 이름 · 슬로건 */
+.ab-name, html .memo-title { font: 700 clamp(1.75rem, 4.4vh, 2.5rem)/1.1 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif; letter-spacing: -.03em; color: var(--ab-ink); }
+.ab-lead, html .memo-about-desc { font: 400 .9375rem/1.6 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: var(--ab-ink); }
+.ab-lead mark.hl, html .memo-about-desc mark.hl { font-weight: 700; font-size: 1.0625rem; background: linear-gradient(transparent 55%, rgb(244 128 176 / .42) 55% 94%, transparent 94%); padding: 0 .1em; }
+
+/* Core Strengths: 번호 · 이름 · 키워드 한 줄 (상자와 알약 없음) */
+.core-list { gap: 12px; }
+.core { grid-template-columns: 2rem minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.core-no { display: block; width: auto; aspect-ratio: auto; background: none; border-radius: 0; font: 500 .75rem/1.4 var(--mono); color: var(--ab-ink-2); }
+html .memo-paper .core-no { color: var(--ab-ink-2); }
+.core-body { border: 0; padding: 0; }
+.core-name { margin: 0 0 2px; font: 600 1.0625rem/1.35 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; letter-spacing: -.01em; color: var(--ab-ink); }
+.core-kr { font-size: .8125rem; font-weight: 400; color: var(--ab-ink-2); }
+.core-keys { display: block; }
+.core-keys li { display: inline; padding: 0; border: 0; border-radius: 0; font: 400 .8125rem/1.5 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: var(--ab-ink-2); white-space: normal; }
+.core-keys li + li::before { content: ' · '; }
+
+/* 작업 과정: 번호 · 이름 · 한 줄 */
+.proc-list { gap: 12px; }
+.proc-list li { grid-template-columns: 2rem minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.proc-no { display: block; min-width: 0; padding: 0; border: 0; border-radius: 0; font: 500 .75rem/1.4 var(--mono); color: var(--ab-ink-2); }
+.proc-list strong { font: 600 1.0625rem/1.35 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: var(--ab-ink); }
+.proc-list p { margin: 2px 0 0; font: 400 .8125rem/1.5 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: var(--ab-ink-2); }
+
+/* Toolkit: 라벨 · 로고 줄 */
+.kit-rows { gap: 12px; }
+.kit-row { grid-template-columns: 7.5rem auto; column-gap: 8px; row-gap: 8px; align-items: center; }
+.kit-label { padding: 0; background: none; border-radius: 0; font: 400 .8125rem/1.3 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: var(--ab-ink-2); }
+.kit-row ul { gap: 12px; padding: 0; border: 0; }
+.kit-row img { height: 28px; }
+.kit-chip { padding: 0; border: 0; font: 500 .8125rem/1 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: var(--ab-ink); }
+
+@media (min-width: 1200px) {
+  html[data-page="main"] .spread-left { padding: clamp(24px, 6vh, 64px) 10% clamp(24px, 5vh, 56px); gap: clamp(12px, 2.4vh, 24px); justify-content: flex-start; box-shadow: var(--shadow-sheet); }
+  html[data-page="main"] .ab-head { gap: 24px; align-items: center; }
+  html[data-page="main"] .ab-photo { height: clamp(96px, 17vh, 160px); filter: drop-shadow(0 4px 8px rgb(0 0 0 / .18)); transform: none; }
+  html[data-page="main"] .ab-name { margin: 0 0 4px; }
+  html[data-page="main"] .ab-lead { margin: 12px 0 0; max-width: 28ch; }
+  .proc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; }
+  .proc-list li { grid-template-columns: auto minmax(0, 1fr); }
+  html[data-page="main"] .kit-rows { grid-template-columns: 1fr; }
+  html[data-page="main"] .ab-kit { margin-top: auto; }
+}
+@media (min-width: 1200px) and (max-height: 999px) {
+  .proc-list p { display: none; }
+  html[data-page="main"] .ab-sec { gap: 8px; padding-top: 12px; }
+  html[data-page="main"] .core-list, html[data-page="main"] .kit-rows { gap: 8px; }
+  html[data-page="main"] .kit-row img { height: 24px; }
+  html[data-page="main"] .core-name { font-size: 1rem; }
+}
+@media (min-width: 1200px) and (max-height: 800px) {
+  html[data-page="main"] .kit-rows { grid-template-columns: auto auto auto; column-gap: 32px; justify-content: start; }
+  html[data-page="main"] .kit-row { grid-template-columns: auto; }
+  html[data-page="main"] .ab-core .core-kr { display: none; }
+}
+
+/* 모바일 About 종이: 이름까지는 가운데, 그 아래는 왼쪽 정렬 */
+html .memo-paper { text-align: left; padding: 48px 24px 32px; font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; box-shadow: 0 22px 44px -14px rgb(0 0 0 / .5); }
+html .memo-paper :is(h4, h5, p, span, li) { font-family: inherit; }
+html .memo-paper .pg-label, html .memo-paper .ab-sec-title, html .memo-paper .memo-about-role, html .memo-paper .core-no, html .memo-paper .proc-no { font-family: var(--mono); }
+html .memo-about-header { align-items: center; text-align: center; gap: 16px; }
+html .memo-about-photo-wrap { width: 104px; }
+html .memo-about-desc { max-width: none; margin-top: 12px; }
+html .memo-content { gap: 24px; }
+html .memo-paper .ab-sec + .ab-sec { margin-top: 0; }
+html .memo-paper::after { display: none; }                      /* 글 뒤에 깔리던 압인 */
+html .memo-paper .kit-row { grid-template-columns: 6.5rem auto; }
+html .memo-paper .kit-row ul { flex-wrap: wrap; }
+
+/* 슬로건은 넓은 화면에서 검은 여백의 손글씨로 — 종이 안에서는 문장만 남긴다 */
+@media (min-width: 1200px) {
+  html[data-page="main"] .ab-lead mark.hl, html[data-page="main"] .ab-lead br { display: none; }
+  .d-slogan { top: 30%; }
+}
+@media (min-width: 1200px) and (max-height: 800px) {
+  html[data-page="main"] .spread-left { padding-top: 24px; padding-bottom: 20px; gap: 10px; }
+  html[data-page="main"] .ab-photo { height: 88px; }
+  html[data-page="main"] .ab-lead { margin-top: 6px; font-size: .875rem; line-height: 1.5; }
+  html[data-page="main"] .ab-sec { padding-top: 10px; gap: 6px; }
+  html[data-page="main"] .core-list { gap: 4px; }
+  html[data-page="main"] .core-name { font-size: .9375rem; margin: 0; }
+  html[data-page="main"] .core-keys li { font-size: .75rem; }
+}

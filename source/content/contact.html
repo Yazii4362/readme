@@ -1,9 +1,30 @@
-<section class="contact-card editorial-intro">
-  <h2 class="section-label">연락</h2>
-  <div class="editorial-copy">
-    <ul class="contact-links">
-      <li><a class="text-link" href="mailto:image4362@gmail.com">image4362@gmail.com</a></li>
-      <li><a class="text-link" href="https://github.com/Yazii4362" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-    </ul>
+<section class="contact-content" aria-label="연락하기">
+  <h2 class="contact-title">함께할 일이 있으면<br>메일 주세요.</h2>
+
+  <div class="contact-column">
+    <dl class="contact-links">
+      <div class="contact-row">
+        <dt>Email</dt>
+        <dd>
+          <a class="contact-email" href="mailto:image4362@gmail.com">image4362@gmail.com →</a>
+          <button class="contact-copy" type="button" hidden>복사</button>
+        </dd>
+      </div>
+      <div class="contact-row">
+        <dt>Socials</dt>
+        <dd><a href="https://github.com/Yazii4362" target="_blank" rel="noopener noreferrer">GitHub ↗</a></dd>
+      </div>
+    </dl>
+
+    <form class="contact-form">
+      <label class="contact-row"><span>Scope</span>
+        <select name="scope"><option>프로젝트 문의</option><option>커피챗</option><option>기타</option></select>
+      </label>
+      <label class="contact-row"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
+      <label class="contact-row"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="contact-row"><span>Message</span><textarea name="message" rows="3" required></textarea></label>
+      <div class="contact-send"><button type="submit">메일로 보내기</button></div>
+    </form>
+    <p class="contact-status" role="status"></p>
   </div>
 </section>

@@ -1,162 +1,105 @@
 <!doctype html>
-<html lang="ko" data-page="works">
+<html lang="ko" data-page="works" data-layout="detail">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="임예지 · UI/UX Designer Portfolio">
-  <title>BRADINGO · 임예지 Portfolio</title>
-  <link rel="stylesheet" href="../assets/portfolio.css">
+  <meta name="description" content="UIUX 디자이너 임예지 포트폴리오">
+  <title>UIUX 디자이너 임예지</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Switzer:wght@600&display=swap">
+  <link rel="stylesheet" href="../assets/common.css">
+  <link rel="stylesheet" href="../assets/works.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+  <link rel="stylesheet" href="../assets/fit.css">
+  <link rel="stylesheet" href="../assets/doodles.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="../assets/intro.js"></script>
   <script src="../assets/portfolio.js" defer></script>
+  <script src="../assets/animations.js" defer></script>
+  <script src="../assets/main-memo.js" defer></script>
+  <script src="../assets/liquid-melt.js" defer></script>
 </head>
 <body>
+  <!-- SVG Liquid Melt 필터 — 화면에 보이지 않음 -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <!-- PC hover: blur 최소, 겹치는 획만 살짝 붙음 -->
+      <filter id="lm-filter" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
+        <feColorMatrix in="blur" type="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 22 -7"
+          result="sharp"/>
+      </filter>
+      <!-- 작은 화면 / 터치: 약한 blur, 획이 살짝만 붙음 -->
+      <filter id="lm-filter-always" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.3" result="blur"/>
+        <feColorMatrix in="blur" type="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 18 -6"
+          result="sharp"/>
+      </filter>
+      <!-- Title FX: 흐린 글자 × 무늬 마스크의 알파를 잘라 망점으로 만든다 -->
+      <filter id="tfx-cut" color-interpolation-filters="sRGB" x="-5%" y="-25%" width="110%" height="150%">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 12 -3.6" result="cut"/>
+        <!-- 잉크 번짐: 넓고 옅은 번짐 + 살짝 흐린 본체, 전체를 연하게 -->
+        <feGaussianBlur in="cut" stdDeviation="3.2" result="halo"/>
+        <feComponentTransfer in="halo" result="haloSoft"><feFuncA type="linear" slope=".42"/></feComponentTransfer>
+        <feGaussianBlur in="cut" stdDeviation=".7" result="body"/>
+        <feMerge result="ink"><feMergeNode in="haloSoft"/><feMergeNode in="body"/></feMerge>
+        <feComponentTransfer in="ink"><feFuncA type="linear" slope=".74"/></feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
   <div class="folder-stage">
     <div class="folder-frame">
+      <div class="star-deco" aria-hidden="true"><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><span class="star s4"></span></div>
       <nav class="folder-nav folder-nav--desktop" aria-label="포트폴리오">
-        <a class="folder-tab" data-chapter="main" href="../index.html"><span>MAIN</span></a>
-        <a class="folder-tab" data-chapter="about" href="../about.html"><span>ABOUT</span></a>
-        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>WORKS</span></a>
-        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>PEER REVIEW</span></a>
-        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>CONTACT</span></a>
+        <a class="folder-tab" data-chapter="about" href="../about.html"><span>About</span></a>
+        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>Works</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>Reviews</span></a>
+        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>Contact</span></a>
       </nav>
       <nav class="folder-nav folder-nav--mobile" aria-label="포트폴리오">
-        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>CONTACT</span></a>
-        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>PEER REVIEW</span></a>
-        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>WORKS</span></a>
-        <a class="folder-tab" data-chapter="about" href="../about.html"><span>ABOUT</span></a>
-        <a class="folder-tab" data-chapter="main" href="../index.html"><span>MAIN</span></a>
+        <a class="folder-tab" data-chapter="contact" href="../contact.html"><span>Contact</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="../peerreview.html"><span>Reviews</span></a>
+        <a class="folder-tab" data-chapter="works" href="../works.html" aria-current="page"><span>Works</span></a>
+        <a class="folder-tab" data-chapter="about" href="../about.html"><span>About</span></a>
       </nav>
+      
       <main class="folder-paper" id="content">
-        <header class="folder-header"><a class="return-link" href="../works.html">← All Works</a></header>
+        <div class="paper-deco" aria-hidden="true"><span class="flower f1"></span><span class="flower f2"></span><span class="ostars"></span><span class="script"></span></div>
+        
+        <header class="folder-header"><a class="return-link" href="../works.html">← All Works</a><h1 class="detail-title">BRADINGO</h1></header>
         <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="BRADINGO 본문">
-          <article class="case-study detail-main">
-        <header class="project-header" id="overview">
-          <div class="project-meta-row">
-            <span class="project-number">01</span>
-            <span class="project-year">2026</span>
-          </div>
-          <h1 class="detail-title">BRADINGO</h1>
-          <p class="detail-subtitle">Interactive Web · UX/UI Design</p>
-          
-          <div class="project-meta-grid">
-            <div class="meta-item">
-              <span class="meta-label">Role</span>
-              <span class="meta-value">UI/UX Design, Interaction Design</span>
-            </div>
-            <div class="meta-item">
-              <span class="meta-label">Duration</span>
-              <span class="meta-value">4 Weeks</span>
-            </div>
-            <div class="meta-item">
-              <span class="meta-label">Tools</span>
-              <span class="meta-value">Figma, Adobe XD, HTML/CSS/JS</span>
-            </div>
-          </div>
-        </header>
-
-        <figure class="project-hero">
-          <div class="hero-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);" aria-hidden="true">
-            <div class="placeholder-emoji" aria-hidden="true">🎮</div>
-            <div class="placeholder-text" aria-hidden="true">Hero Image</div>
-          </div>
-        </figure>
-
-        <section class="detail-section" id="problem">
-          <h2 class="section-title">Problem</h2>
-          <div class="section-content">
-            <p class="section-text">
-              </p>
-            <ul class="section-list">
-              <li>복잡한 네비게이션 구조로 인한 낮은 사용성</li>
-              <li>모바일 최적화 부족</li>
-              <li>개인화된 게임 추천 기능 부재</li>
-              <li>일관성 없는 UI 컴포넌트</li>
-            </ul>
-          </div>
-          
-          <figure class="section-image">
-            <div class="image-placeholder" style="background: linear-gradient(135deg, #2a2f3f, #3a4f6f);" aria-hidden="true">
-              <div class="placeholder-text" aria-hidden="true">Problem Analysis Image</div>
-            </div>
-            <figcaption>기존 플랫폼의 문제점 분석</figcaption>
-          </figure>
-        </section>
-
-        <section class="detail-section" id="solution">
-          <h2 class="section-title">Solution</h2>
-          <div class="section-content">
-            <p class="section-text">
-              </p>
-            
-            <h3 class="subsection-title">01. 간소화된 네비게이션</h3>
-            <p class="section-text">
-              3단계 이상 깊어지지 않는 정보 구조를 설계하고, 주요 기능을 하단 탭바에 배치하여 모바일에서 쉽게 접근할 수 있도록 했습니다.
-            </p>
-
-            <h3 class="subsection-title">02. AI 기반 개인화 추천</h3>
-            <p class="section-text">
-              사용자의 플레이 히스토리와 선호도를 분석하여 맞춤형 게임을 추천하는 알고리즘을 적용했습니다.
-            </p>
-
-            <h3 class="subsection-title">03. 반응형 디자인 시스템</h3>
-            <p class="section-text">
-              모든 디바이스에서 일관된 경험을 제공하는 디자인 시스템을 구축했습니다.
-            </p>
-          </div>
-
-          <figure class="section-image-row">
-            <div class="image-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);" aria-hidden="true">
-              <div class="placeholder-text" aria-hidden="true">Solution 1</div>
-            </div>
-            <div class="image-placeholder" style="background: linear-gradient(135deg, #2a3f5f, #3a5f8f);" aria-hidden="true">
-              <div class="placeholder-text" aria-hidden="true">Solution 2</div>
-            </div>
-          </figure>
-        </section>
-
-        <section class="detail-section" id="result">
-          <h2 class="section-title">Result</h2>
-          <div class="section-content">
-            <p class="section-text">
-              </p>
-
-            <div class="result-stats">
-              <div class="stat-item">
-                <span class="stat-value">45%</span>
-                <span class="stat-label">사용자 만족도 증가</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-value">2.3x</span>
-                <span class="stat-label">평균 체류 시간</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-value">78%</span>
-                <span class="stat-label">추천 클릭률</span>
-              </div>
-            </div>
-          </div>
-
-          <figure class="section-image">
-            <div class="image-placeholder" style="background: linear-gradient(135deg, #1a2332, #2a3f5f);" aria-hidden="true">
-              <div class="placeholder-text" aria-hidden="true">Final Design / Results Image</div>
-            </div>
-            <figcaption>최종 디자인 화면</figcaption>
-          </figure>
-        </section>
-
-        <footer class="project-footer">
-          <a href="./danggo.html" class="next-project">
-            <span class="next-label">Next Project</span>
-            <span class="next-title">DANGGO →</span>
-          </a>
-        </footer>
-      </article>
+          <article class="case-study detail-main case-study--scroll">
+  <header class="ov">
     
-
+    <span class="ov-tag">About</span>
+    <div class="ov-body">
+      <ul class="ov-points"><li>1인 기획·디자인·개발 프로젝트</li><li>Figma Community UI 활용</li><li>Cursor AI를 통한 웹 구현</li><li>5일 만에 반응형 웹 배포</li></ul>
+      <div class="project-links"><a class="project-link-badge project-link-badge--primary" href="https://yazii4362.github.io/BRADINGO-2026/" target="_blank" rel="noopener">▶ Play BRADINGO ↗</a></div>
+    </div>
+  </header>
+  <section class="detail-section">
+    <figure class="case-figure"><img class="case-img" src="../images/projects/bradingo/01.png" alt="BRADINGO 이미지 1" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/bradingo/02.png" alt="BRADINGO 이미지 2" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/bradingo/03.png" alt="BRADINGO 이미지 3" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure>
+  </section>
+</article>
         </div>
+        <a class="page-turn" data-next="peerreview" href="../peerreview.html" aria-label="다음 장: Reviews"><span class="page-turn-label">Reviews →</span></a>
       </main>
     </div>
   </div>
+  
   
 </body>
 </html>

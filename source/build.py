@@ -3,37 +3,172 @@ from html import escape
 from pathlib import Path
 from string import Template
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "source"
 SHELL = Template((SOURCE / "page.html").read_text(encoding="utf-8"))
 PROJECTS = json.loads((SOURCE / "projects.json").read_text(encoding="utf-8"))
-CHAPTERS = (
-    ("main", "MAIN", "index.html"),
-    ("about", "ABOUT", "about.html"),
-    ("works", "WORKS", "works.html"),
-    ("contact", "CONTACT", "contact.html"),
+ABOUT_CLIP_HTML = """\
+<button type="button" class="about-clip-btn" aria-label="About Me 열기">
+  <span class="clip-icon" aria-hidden="true">
+    <svg width="18" height="38" viewBox="0 0 18 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 2C5.69 2 3 4.69 3 8v18c0 4.42 3.58 8 8 8s8-3.58 8-8V6c0-2.21-1.79-4-4-4S11 3.79 11 6v18c0 1.1-.9 2-2 2s-2-.9-2-2V8H5v16c0 3.31 2.69 6 6 6s6-2.69 6-6V8c0-3.31-2.69-6-6-6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    </svg>
+  </span>
+  <span class="clip-label">About Me</span>
+</button>"""
+
+def _tool(name, file):
+    # 로고 파일: images/tools/<file>.png (배경 투명)
+    return (f'<li class="skill-item" title="{name}">'
+            f'<img class="skill-icon" src="./images/tools/{file}.png" alt="" loading="lazy">'
+            f'<span>{name}</span></li>')
+
+MEMO_OVERLAY_HTML = (
+'<div class="memo-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="About Me">'
+'<div class="memo-paper">'
+'<button type="button" class="memo-close" aria-label="닫기">✕</button>'
+'<div class="memo-content">'
+
+# ── 헤더: 사진 + 소개 ──
+'<div class="memo-about-header">'
+'<div class="memo-about-photo-wrap">'
+'<img class="memo-about-photo" src="./images/author-photo.jpg" width="1085" height="1449" alt="임예지 프로필">'
+'</div>'
+'<div class="memo-about-intro">'
+'<h4 class="memo-title">임예지</h4>'
+'<p class="memo-about-role">UI/UX Designer</p>'
+'<p class="memo-about-desc"><mark class="hl">생각의 속도로 만듭니다.</mark><br>AI를 손에 익은 도구로 삼아, 떠오른 생각을 빠르게 화면으로 옮깁니다.</p>'
+'</div>'
+'</div>'
+
+'<section class="ab-sec ab-core"><h3 class="ab-sec-title">Core Strengths</h3><ol class="core-list"><li class="core"><span class="core-no">01</span><div class="core-body"><p class="core-name">Problem Framing &amp; Solving<span class="core-kr">문제 정의 및 해결</span></p><ul class="core-keys"><li>User Research</li><li>Problem Definition</li><li>UX Strategy</li><li>Ideation</li></ul></div></li><li class="core"><span class="core-no">02</span><div class="core-body"><p class="core-name">Execution &amp; Ownership<span class="core-kr">실행력 및 오너십</span></p><ul class="core-keys"><li>End-to-End Design</li><li>Prototyping</li><li>Design Delivery</li><li>Implementation</li></ul></div></li><li class="core"><span class="core-no">03</span><div class="core-body"><p class="core-name">Product Thinking<span class="core-kr">제품 관점의 사고</span></p><ul class="core-keys"><li>User Experience</li><li>Business Goals</li><li>Technical Constraints</li></ul></div></li></ol></section><section class="ab-sec ab-proc"><h3 class="ab-sec-title">생각에서 화면까지</h3><ol class="proc-list"><li><span class="proc-no">01</span><div><strong>발상</strong><p>문제를 한 문장으로 정의하고, 가능한 해법을 넓게 탐색합니다.</p></div></li><li><span class="proc-no">02</span><div><strong>설계</strong><p>아이디어를 사용자 경험과 흐름으로 구체화합니다.</p></div></li><li><span class="proc-no">03</span><div><strong>구현</strong><p>디자인을 실제 화면으로 구현하고, 빠르게 검증하며 다듬습니다.</p></div></li></ol></section><section class="ab-sec ab-kit" aria-label="Toolkit"><h3 class="ab-sec-title">Toolkit</h3><div class="kit-rows"><div class="kit-row"><span class="kit-label">Design</span><ul><li title="Figma"><img src="./images/tools/figma.png" alt="Figma" loading="lazy"></li><li title="Adobe Photoshop"><img src="./images/tools/photoshop.png" alt="Adobe Photoshop" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">Development</span><ul><li title="HTML / CSS"><img src="./images/tools/html-css.png" alt="HTML / CSS" loading="lazy"></li><li title="GitHub"><img src="./images/tools/github.png" alt="GitHub" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">AI / Build</span><ul><li title="ChatGPT" class="kit-chip">ChatGPT</li><li title="Claude"><img src="./images/tools/claude.png" alt="Claude" loading="lazy"></li><li title="Codex"><img src="./images/tools/codex.png" alt="Codex" loading="lazy"></li><li title="Cursor"><img src="./images/tools/cursor.png" alt="Cursor" loading="lazy"></li><li title="Higgsfield"><img src="./images/tools/tool-06.png" alt="Higgsfield" loading="lazy"></li></ul></div></div></section>'
+'</div>'  # memo-content
+'</div>'  # memo-paper
+'</div>'  # memo-overlay
 )
+
+ABOUT_PAGE_HTML = '<div class="about-page"><div class="about-col"><div class="ab-head"><figure class="ab-photo"><span class="ab-tape" aria-hidden="true"></span><img src="./images/author-photo.jpg" width="1085" height="1449" alt="임예지 프로필"></figure><div class="ab-id"><h2 class="ab-name">임예지</h2><p class="ab-role">UI/UX Designer</p><p class="ab-lead"><mark class="hl">생각의 속도로 만듭니다.</mark><br>AI를 손에 익은 도구로 삼아, 떠오른 생각을 빠르게 화면으로 옮깁니다.</p></div></div><section class="ab-sec ab-focus"><h3 class="ab-sec-title">Focus</h3><ul class="focus-list"><li>서비스 기획</li><li>UI/UX Design</li><li>Responsive Web/App</li><li>Brand Experience</li></ul></section><section class="ab-sec ab-edu"><h3 class="ab-sec-title">Education</h3><p class="edu-row"><strong>서울시립대학교 도시행정학과 졸업</strong><span>2024.02</span></p></section></div><div class="about-col"><section class="ab-sec ab-core"><h3 class="ab-sec-title">Core Strengths</h3><ul class="core-rings"><li><span class="ring">Product<br>Thinking</span><span class="ring-kr">제품 관점의 사고</span></li><li><span class="ring">Ownership</span><span class="ring-kr">주도성 및 오너십</span></li><li><span class="ring">Problem<br>Solving</span><span class="ring-kr">문제 해결력</span></li></ul><p class="core-flow" aria-label="작업 과정"><span>발상</span><span>설계</span><span>구현</span></p></section><section class="ab-sec ab-kit" aria-label="Toolkit"><h3 class="ab-sec-title">Toolkit</h3><div class="kit-rows"><div class="kit-row"><span class="kit-label">Design</span><ul><li title="Figma"><img src="./images/tools/figma.png" alt="Figma" loading="lazy"></li><li title="Adobe Photoshop"><img src="./images/tools/photoshop.png" alt="Adobe Photoshop" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">Development</span><ul><li title="HTML / CSS"><img src="./images/tools/html-css.png" alt="HTML / CSS" loading="lazy"></li><li title="GitHub"><img src="./images/tools/github.png" alt="GitHub" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">AI / Build</span><ul><li title="ChatGPT" class="kit-chip">ChatGPT</li><li title="Claude"><img src="./images/tools/claude.png" alt="Claude" loading="lazy"></li><li title="Codex"><img src="./images/tools/codex.png" alt="Codex" loading="lazy"></li><li title="Cursor"><img src="./images/tools/cursor.png" alt="Cursor" loading="lazy"></li><li title="Higgsfield"><img src="./images/tools/tool-06.png" alt="Higgsfield" loading="lazy"></li></ul></div></div></section></div></div>'
+SPREAD_LEFT_HTML = '<div class="doodles"><p class="doodle d-slogan">생각의 속도로<br>만듭니다.<svg class="d-line" viewBox="0 0 120 14" aria-hidden="true"><path d="M3 8c14-5 24 5 38 0s22-6 36-1 22 3 40-2"/></svg></p><a class="doodle d-works" href="./works.html"><svg class="d-arrow" viewBox="0 0 70 40" aria-hidden="true"><path d="M66 30C50 34 30 30 10 14"/><path d="M8 26 9 13l13 3"/></svg>작업은<br>여기!</a></div>'
+
+CHAPTERS = (
+    ("about", "About", "about.html"),
+    ("works", "Works", "works.html"),
+    ("peerreview", "Reviews", "peerreview.html"),
+    ("contact", "Contact", "contact.html"),
+)
+PAGES = ("main",) + tuple(c[0] for c in CHAPTERS)   # 표지(Intro)는 탭 없이 첫 장으로만 둔다
+
+
+def _row(project, *labels):
+    return next((v for k, v in project.get("rows", []) if k in labels), "")
+
+
+def ordered_projects():
+    return list(PROJECTS)   # projects.json 에 적힌 순서 그대로
 
 
 def works_content(prefix):
     cards = []
-    for project in PROJECTS:
+    for project in ordered_projects():
         slug = escape(project["slug"], quote=True)
+        thumb = escape(project.get("thumb", "thumb.png"), quote=True)
         title = escape(project["title"])
         category = escape(project["category"])
         number = escape(project["number"])
+        metadata = escape(project.get("role", ""))
+        res = escape(_row(project, "성과", "결과물"))
+        result = f'<span class="project-result">{res}</span>' if res else ""
+        summary = (f'<span class="project-summary">{escape(project["summary"])}</span>' if project.get("summary")
+                   else f'<span class="project-category">{category}</span>' + result + (f'<span class="project-notes">{metadata}</span>' if metadata else ""))
+        notes = f'<span class="project-notes">{metadata}</span>' if metadata else ""
+        site = project.get("links") or []
+        site_link = (f'<a class="cover-act cover-act--site" href="{escape(site[0][1], quote=True)}" target="_blank" rel="noopener">'
+                     f'<span>사이트 바로가기</span><i aria-hidden="true">↗</i></a>') if site else ""
         cards.append(f"""
           <li class="project">
-            <a class="project-link" href="{prefix}work/{slug}.html">
+            <div class="project-link">
               <span class="project-number">({number})</span>
-              <span class="project-cover project-cover--{slug}" aria-hidden="true">{title}</span>
-              <strong class="project-name">{title}</strong>
-              <span class="project-category">{category}</span>
-            </a>
+              <div class="project-cover project-cover--{slug}{' has-site' if site else ''}"><span class="cover-name" aria-hidden="true">{title}</span><img class="project-thumb" src="{prefix}images/projects/{slug}/{thumb}" alt="" loading="lazy" onerror="this.remove()">
+                <div class="cover-acts"><a class="cover-act cover-act--detail" href="{prefix}work/{slug}.html" aria-label="{title} 프로젝트 보기"><span>프로젝트 보기</span><i aria-hidden="true">›</i></a>{site_link}</div>
+              </div>
+              <a class="project-caption" href="{prefix}work/{slug}.html" tabindex="-1">
+                <strong class="project-name">{title}</strong>
+                {summary}
+              </a>
+            </div>
           </li>""")
     return ('<ul class="project-directory" id="project-directory" data-view="grid">'
-            + "".join(cards) + "</ul>")
+            + "".join(cards) + "</ul>" + gallery_html(prefix))
+
+
+def gallery_html(prefix):
+    """로컬 프로젝트와 수상 이력의 작은 썸네일 줄. 이미지: images/local/<id>.png, images/awards/<id>.png"""
+    data = json.loads((SOURCE / "gallery.json").read_text(encoding="utf-8"))
+    def group(key, label, folder):
+        tiles = "".join(
+            f'<li class="mini"><span class="mini-thumb"><img src="{prefix}images/{folder}/{escape(i, quote=True)}.png" alt="" loading="lazy" '
+            f'onerror="this.remove()"></span><strong class="mini-name">{escape(name)}</strong>'
+            f'<span class="mini-note">{escape(note)}</span></li>'
+            for i, name, note in data[key])
+        return f'<section class="mini-group mini-group--{key}"><h2 class="mini-title">{label}</h2><ul class="mini-list">{tiles}</ul></section>'
+    return ('<div class="mini-gallery">' + group("awards", "Awards", "awards")
+            + group("local", "Activities", "local") + '</div>')
+
+
+def detail_content(project):
+    """상세 페이지(간략판). 자세한 내용은 images/projects/<slug>/01~03.png 이미지로 넣는다."""
+    slug = escape(project["slug"], quote=True)
+    links = "".join(
+        f'<a class="project-link-badge project-link-badge--{"primary" if n == 0 else "secondary"}" href="{escape(url, quote=True)}" target="_blank" rel="noopener">{escape(label)}</a>'
+        for n, (label, url) in enumerate(project.get("links", [])))
+    point = _row(project, "핵심")
+    result_label = "결과물" if _row(project, "결과물") else "성과"
+    result = _row(project, "성과", "결과물")
+    rest = [[k, v] for k, v in project.get("rows", []) if k not in ("핵심", "성과", "결과물")]
+    lead = point or result                      # 맨 위 큰 문장: 핵심(없으면 성과)
+    pairs = [["분야", project["category"]]] + ([[result_label, result]] if point else []) + [["역할", project["role"]]] + rest
+    meta = "".join(
+        f'<div class="ov-item"><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k, v in pairs)
+    seam = " case-study--seamless" if project.get("seamless") else ""   # 긴 상세페이지 한 장을 나눠 넣은 경우: 틈 없이 붙인다
+    if project.get("points"):               # 간략판: 한 줄 성과(있으면) + 항목 몇 개
+        head = f'<p class="ov-lead">{escape(project["headline"])}</p>' if project.get("headline") else ""
+        body = head + '<ul class="ov-points">' + "".join(f"<li>{escape(x)}</li>" for x in project["points"]) + "</ul>"
+    else:
+        body = f'<p class="ov-lead">{escape(lead)}</p><dl class="ov-meta">{meta}</dl>'
+    count = project.get("images", 3)       # 이미지 장수 (projects.json 의 images)
+    ext = project.get("image_ext", "png")
+    figures = "".join(
+        f'<figure class="case-figure">'
+        f'<img class="case-img" src="../images/projects/{slug}/{n:02d}.{ext}" alt="{escape(project["title"])} 이미지 {n}" {"" if n < 3 else 'loading="lazy" '}'
+        f'onerror="this.closest(\'figure\').classList.add(\'case-figure--missing\')"></figure>'
+        for n in range(1, count + 1))
+    return f"""<article class="case-study detail-main case-study--scroll{seam}">
+  <header class="ov">
+    <h1 class="detail-title">{escape(project["title"])}</h1>
+    <span class="ov-tag">About</span>
+    <div class="ov-body">
+      {body}
+      {f'<div class="project-links">{links}</div>' if links else ''}
+    </div>
+  </header>
+  <section class="detail-section">
+    {figures}
+  </section>
+</article>"""
+
+
+
+def home_projects():
+    selected = ordered_projects()
+    return '<h2 class="sw-title">Selected works</h2>' + "".join(
+        f'<a class="sw-row" href="./work/{escape(project["slug"], quote=True)}.html">'
+        f'<span class="sw-no">{escape(project["number"])}</span>'
+        f'<strong class="sw-name">{escape(project["title"])}</strong>'
+        f'<span class="sw-res">{escape(_row(project, "성과", "결과물"))}</span></a>'
+        for project in selected
+    )
 
 
 def navigation(theme, prefix, *, mobile=False):
@@ -41,7 +176,9 @@ def navigation(theme, prefix, *, mobile=False):
     chapters = reversed(CHAPTERS) if mobile else CHAPTERS
     for key, label, href in chapters:
         current = ' aria-current="page"' if key == theme else ""
-        links.append(f'<a class="folder-tab" data-chapter="{key}" href="{prefix}{href}"{current}><span>{label}</span></a>')
+        # 로마 숫자는 <i class="tab-no">로 감싼다 — 좁은 가로 탭에서는 CSS가 숨긴다
+        tab_label = '<i class="tab-no">' + label.replace(" · ", " · </i>", 1) if " · " in label else label
+        links.append(f'<a class="folder-tab" data-chapter="{key}" href="{prefix}{href}"{current}><span>{tab_label}</span></a>')
     variant = "mobile" if mobile else "desktop"
     return (
         f'<nav class="folder-nav folder-nav--{variant}" aria-label="포트폴리오">\n'
@@ -50,26 +187,66 @@ def navigation(theme, prefix, *, mobile=False):
     )
 
 
+def liquid_title(text: str) -> str:
+    """제목 텍스트를 Liquid Melt용 <span>으로 분해한 <h1>을 반환."""
+    spans = "".join(
+        f'<span class="lm-char" aria-hidden="true">{escape(ch)}</span>'
+        if ch != " "
+        else '<span class="lm-space"> </span>'
+        for ch in text
+    )
+    return (
+        f'<h1 class="lm-title" aria-label="{escape(text)}">'
+        f'{spans}'
+        f'</h1>'
+    )
+
+
 def render(path, theme, title, content, *, detail=False):
     prefix = "../" if detail else "./"
     nav = navigation(theme, prefix) + "\n      " + navigation(theme, prefix, mobile=True)
     if detail:
-        header = f'<a class="return-link" href="{prefix}works.html">← All Works</a>'
+        heading = re.search(r"<h1\b[^>]*>.*?</h1>", content, re.DOTALL)
+        if heading is None:
+            raise ValueError(f"Missing project title: {path}")
+        header = f'<a class="return-link" href="{prefix}works.html">← All Works</a>' + heading[0]
+        content = content[:heading.start()] + content[heading.end():]
+    elif theme == "main":
+        header = ""
+        content = content.replace("{{home_projects}}", home_projects())
     else:
-        header = f'<h1>{escape(title)}</h1>'
+        header = liquid_title(title)
     if path == "works.html":
-        header += ('<div class="view-switch" role="group" aria-label="프로젝트 보기">'
-                   '<button type="button" data-project-view="grid" aria-pressed="true">Grid</button>'
-                   '<button type="button" data-project-view="list" aria-pressed="false">List</button></div>')
+        header += ('<div class="view-switch" role="group" aria-label="보기">'
+                   '<button type="button" data-works-view="projects" aria-pressed="true">Projects</button>'
+                   '<button type="button" data-works-view="awards" aria-pressed="false">Awards</button>'
+                   # Activities 는 잠시 가려 둔다 — 다시 보이려면 아래 줄의 주석을 푼다
+                   # '<button type="button" data-works-view="local" aria-pressed="false">Activities</button>'
+                   '</div>')
     intro = ""
     if path == "index.html":
-        intro = ('<div class="intro" aria-hidden="true"><div class="intro-paper"></div>'
-                 '<span class="intro-title">yazii</span></div>')
+        intro = ""   # 인트로는 assets/intro.js가 스스로 만든다
+    # 다음 장으로 넘기는 모서리: 챕터는 순환, 상세는 다음 프로젝트(마지막은 Reviews)
+    order = [("index.html", "main", "Intro"), ("about.html", "about", "About"), ("works.html", "works", "Works"),
+             ("peerreview.html", "peerreview", "Reviews"), ("contact.html", "contact", "Contact")]
+    if detail:
+        slugs = [p["slug"] for p in PROJECTS]
+        i = slugs.index(path.split("/")[-1][:-5])
+        nxt = (f"{slugs[i + 1]}.html", "works", PROJECTS[i + 1]["title"]) if i + 1 < len(slugs) else ("../peerreview.html", "peerreview", "Reviews")
+    else:
+        i = [o[0] for o in order].index(path)
+        n = order[(i + 1) % len(order)]
+        nxt = (prefix + n[0], n[1], n[2])
+    page_turn = (f'<a class="page-turn" data-next="{nxt[1]}" href="{nxt[0]}" aria-label="다음 장: {escape(nxt[2])}">'
+                 f'<span class="page-turn-label">{escape(nxt[2])} →</span></a>')
     destination = ROOT / path
     destination.parent.mkdir(exist_ok=True, parents=True)
     destination.write_text(SHELL.substitute(
-        theme=theme, title=escape(title, quote=True), prefix=prefix, nav=nav,
-        header=header, content=content, intro=intro,
+        theme=theme, title=escape(title, quote=True), prefix=prefix, nav=nav, page_kind="detail" if detail else theme,
+        header=header, content=content, intro=intro, page_turn=page_turn,
+        spread=SPREAD_LEFT_HTML if path == "index.html" else "",
+        about_clip="",
+        memo_overlay="",
     ), encoding="utf-8")
 
 
@@ -78,10 +255,11 @@ def fragment(name):
 
 
 if __name__ == "__main__":
-    for path, title, _ in CHAPTERS:
-        heading = "WORKS" if path == "works" else title
-        body = works_content("./") if path == "works" else fragment(path)
+    for path in PAGES:
+        title = path
+        heading = {"about": "ABOUT", "works": "WORKS", "activities": "ACTIVITIES", "peerreview": "PEER REVIEW", "contact": "CONTACT"}.get(path, title)
+        body = works_content("./") if path == "works" else ABOUT_PAGE_HTML if path == "about" else fragment(path)
         render("index.html" if path == "main" else path + ".html", path, heading, body)
     for project in PROJECTS:
         render("work/" + project["slug"] + ".html", "works", project["title"],
-               fragment(project["slug"]), detail=True)
+               detail_content(project), detail=True)

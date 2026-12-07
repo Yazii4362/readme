@@ -1,190 +1,58 @@
-/* CONTACT 페이지 전용 스타일 */
-
-.contact-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(100vh - 200px);
-  padding: 40px 0;
-}
-
-.contact-card {
-  width: 100%;
-  max-width: 680px;
-  padding: 48px 56px;
-  background: var(--intro-paper);
-  color: var(--ink);
-  border-radius: 2px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-}
+/* 문의 문구는 왼쪽, 연락처와 폼은 오른쪽 3분의 2에 배치합니다. */
+[data-layout="contact"] .folder-header { color: var(--ink); }
 
 .contact-content {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.contact-left {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  padding: 2px 4px 24px;
 }
 
 .contact-title {
+  grid-column: 1 / -1;
+  min-height: clamp(115px, calc((100dvh - 40px) / 6), 156px);
+  max-width: 41ch;
   margin: 0;
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.contact-links {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.contact-links li {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.contact-label {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(28, 28, 28, 0.6);
-}
-
-.contact-link {
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-size: clamp(1.16rem, 3.25cqi, 1.55rem);
   font-weight: 500;
-  text-decoration: none;
-  color: var(--ink);
-  transition: all 0.3s ease;
-  word-break: break-all;
-  position: relative;
-  display: inline-block;
-  width: fit-content;
+  line-height: 1.25;
 }
 
-.contact-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--ink);
-  transition: width 0.3s ease;
+.contact-column { grid-column: 2; min-width: 0; }
+.contact-links { margin: 0 0 36px; }
+.contact-links dt, .contact-links dd { margin: 0; }
+.contact-row {
+  display: grid;
+  grid-template-columns: minmax(58px, 25%) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px;
+  min-height: 34px;
+  padding: 7px 0;
+  border-top: 2px dotted var(--rule);
+  font: .75rem/1.4 var(--mono);
 }
-
-.contact-link:hover::after {
+.contact-links .contact-row:last-child,
+.contact-form label:last-of-type { border-bottom: 2px dotted var(--rule); }
+.contact-row :is(dt, span) { text-transform: uppercase; }
+.contact-row dd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px; }
+.contact-row a { text-underline-offset: 3px; }
+.contact-form :is(input, select, textarea) {
   width: 100%;
+  min-width: 0;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
 }
+.contact-form textarea { resize: vertical; }
+.contact-send { display: grid; justify-items: center; padding-block: 10px; }
+.contact-send button { color: white; background: var(--ink); border: 0; padding: 5px 9px; cursor: pointer; }
+.contact-copy { border: 0; padding: 2px 4px; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.contact-copy[hidden] { display: none; }
+.contact-status { margin: 4px 0; font: .72rem/1.45 var(--mono); }
 
-.contact-link:hover {
-  transform: translateX(4px);
-}
-
-/* 1440px 기준 테스트 */
-@media (min-width: 1440px) {
-  .contact-card {
-    max-width: 720px;
-    padding: 56px 64px;
-  }
-  
-  .contact-title {
-    font-size: 2.8rem;
-  }
-}
-
-/* 중간 사이즈 */
-@media (max-width: 1199px) {
-  .contact-card {
-    max-width: 640px;
-    padding: 44px 48px;
-  }
-}
-
-/* 모바일 (699px 이하) */
-@media (max-width: 699px) {
-  .contact-container {
-    min-height: auto;
-    padding: 24px 0;
-    align-items: flex-start;
-  }
-  
-  .contact-card {
-    max-width: 100%;
-    padding: 32px 24px;
-  }
-  
-  .contact-left {
-    gap: 28px;
-  }
-  
-  .contact-title {
-    font-size: 1.6rem;
-  }
-  
-  .contact-links {
-    gap: 20px;
-  }
-  
-  .contact-link {
-    font-size: 1rem;
-    word-break: break-word;
-  }
-}
-
-/* 390px 모바일 테스트 */
-@media (max-width: 390px) {
-  .contact-card {
-    padding: 28px 20px;
-  }
-  
-  .contact-title {
-    font-size: 1.5rem;
-  }
-}
-
-/* 360px 작은 모바일 테스트 */
-@media (max-width: 360px) {
-  .contact-card {
-    padding: 24px 16px;
-  }
-  
-  .contact-title {
-    font-size: 1.4rem;
-    word-break: keep-all;
-  }
-  
-  .contact-links {
-    gap: 18px;
-  }
-}
-
-/* 애니메이션 초기 상태 */
-.contact-card {
-  opacity: 0;
-  transform: translateY(30px);
-}
-
-/* 모션 감소 선호 */
-@media (prefers-reduced-motion: reduce) {
-  .contact-link,
-  .contact-link::after {
-    transition: none;
-  }
-  
-  .contact-link:hover {
-    transform: none;
-  }
+@media (max-width: 809px) {
+  .contact-content { grid-template-columns: minmax(0, 1fr); }
+  .contact-column { grid-column: 1; }
 }

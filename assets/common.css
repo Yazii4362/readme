@@ -1,26 +1,75 @@
-/* 챕터 팔레트와 공통 글꼴 */
+/* 챕터 팔레트와 공통 글꼴
+   ── 그랜드 부다페스트 호텔 팔레트 ──────────────────────────── */
 :root {
-  --ink: #1c1c1c;
-  --main: #9fd2ff;
-  --about: #fff7b8;
-  --works: #db492c;
-  --peerreview: #b8e6d5;
-  --contact: #633311;
-  --intro-paper: #e6ebed;
-  --intro-transition: #c2b6c0;
-  --paper: var(--main);
+  --ink:   #3D1E26;   /* 버건디 브라운 — 텍스트·짙은 음영     */
+
+  /* MAIN (머스타드 옐로우) */
+  --main:        #EFD3DC;   /* 파스텔 핑크 */   /* 탭·포인트                        */
+  --main-light:  #F5D5E2;   /* 본문 배경                         */
+
+  /* WORKS (로열 퍼플) */
+  --works:       #5C6788;   /* 글자·포인트(슬레이트 블루) */
+  --works-tab:   #CBD8EA;   /* 파우더 블루 */   /* 탭·포인트                        */
+  --works-light: #D6E1F2;   /* 본문 배경                         */
+
+  /* PEER REVIEW (기존 민트 — 원본 그대로) */
+  --peerreview:        #DAD0E8;   /* 라일락 */   /* 탭 + 본문 배경 모두 동일 */
+  --peerreview-light:  #E4DAEF;   /* 본문 배경 = 탭과 같음 */
+
+  /* CONTACT (더스티 핑크) */
+  --contact:       #E6E0D4;   /* 펄 크림 */   /* 탭                              */
+  --contact-light: #F6F2EA;   /* 본문 배경                       */
+
+  --accent:          #5C6788;   /* 강조·링크                     */
+  --memo-paper:      #FDF5EC;   /* 메모 종이                     */
+  --ribbon-blue:     #2455A4;
+  --intro-paper:     #F4C2C2;   /* 인트로 커버 — 더스티 핑크     */
+  --intro-transition:#E8A2A8;
+
+  /* 무대 배경 */
+  --rose: #2A1018;
+
+  /* 종이 위 카드·슬립·사진 그림자 */
+  --shadow-sheet:
+    inset 0 0 0 1px rgb(255 255 255 / .5),
+    inset 0 0 90px rgb(122 74 50 / .07),
+    0 1px 1px rgb(61 30 38 / .10),
+    0 8px 16px -6px rgb(61 30 38 / .16),
+    0 34px 60px -26px rgb(61 30 38 / .34);
+  --shadow-slip:
+    inset 0 0 0 1px rgb(255 255 255 / .5),
+    0 1px 1px rgb(61 30 38 / .10),
+    0 10px 18px -10px rgb(61 30 38 / .30);
+  --shadow-photo:
+    0 1px 2px rgb(61 30 38 / .10),
+    0 6px 10px -6px rgb(61 30 38 / .25);
+
+  /* 보조 종이색 (카드·메모 등) */
+  --paper-2: #FEFAF4;
+  /* 괘선 */
+  --rule: rgb(61 30 38 / .12);
+
+  --paper: var(--main-light);
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
 }
 
-[data-page="about"] { --paper: var(--about); }
-[data-page="works"] { --paper: var(--works); }
-[data-page="peerreview"] { --paper: var(--peerreview); }
-[data-page="contact"] { --paper: var(--contact); }
+/* 챕터별 본문 배경 */
+[data-page="works"]      { --paper: var(--works-light); }
+[data-page="peerreview"] { --paper: var(--peerreview-light); }
+[data-page="contact"]    { --paper: var(--contact-light); }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: #000; }
+body {
+  margin: 0;
+  /* [6] 무대 배경: 로즈 다크 + 미묘한 광량 그라디언트 + 치아 질감 */
+  background: #0A0A0A;   /* 무늬 없는 검정 무대 */
+  /* 한글: 단어 중간에서 끊기지 않게 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
 a { color: inherit; }
 button { font: inherit; }
 
@@ -49,19 +98,30 @@ a:focus-visible, button:focus-visible, .folder-scroll:focus-visible {
 }
 
 .folder-paper {
-  --dot: rgb(28 28 28 / 48%);
   position: relative;
   display: flex;
   flex: 1;
   min-height: 0;
   flex-direction: column;
   padding: 10px;
-  background: radial-gradient(circle, var(--dot) 0 1px, transparent 1.6px) 10px 10px / 16.25% 146px,
-    var(--paper);
-  background-position: calc(10px - 9.7%) -63px;
+  /* [3] 종이 배경·섀도·radius */
+  background-color: var(--paper);
+  background-image: none;
+  background-size: 256px, 256px, auto, auto, auto;
+  background-blend-mode: multiply, multiply, normal, normal, normal;
+  box-shadow: var(--shadow-sheet);
+  border-radius: 3px;
+  /* 콘텐츠 폭 기준 컨테이너 — cqi 단위로 타이포 스케일 */
+  container-type: inline-size;
 }
 
-[data-page="contact"] .folder-paper { --dot: rgb(255 255 255 / 40%); }
+/* [2] 종이 질감 유틸리티 — 여러 컴포넌트에서 재사용 */
+.paper {
+  background-color: var(--paper);
+  background-image: none;
+  background-size: 256px, 256px;
+  background-blend-mode: multiply, multiply;
+}
 
 /* 공통 탭과 현재 페이지 표시 */
 .folder-nav {
@@ -81,9 +141,9 @@ a:focus-visible, button:focus-visible, .folder-scroll:focus-visible {
   position: relative;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 104px;
-  margin-block-end: -1px;
+  width: 30px;
+  height: min(120px, calc((100dvh + 20px) / 4));
+  margin-block-end: -20px;
   color: var(--ink);
   text-decoration: none;
   font: 11px/1 var(--mono);
@@ -102,12 +162,30 @@ a:focus-visible, button:focus-visible, .folder-scroll:focus-visible {
 }
 
 .folder-tab span { writing-mode: vertical-rl; }
-.folder-tab[data-chapter="about"] { --tab: var(--about); }
-.folder-tab[data-chapter="works"] { --tab: var(--works); }
-.folder-tab[data-chapter="peerreview"] { --tab: var(--peerreview); }
-.folder-tab[data-chapter="contact"] { --tab: var(--contact); color: #fff; }
-.folder-tab[aria-current] { width: 39px; margin-inline-start: -1px; z-index: 1; }
+
+/* 탭 색상 — 그랜드 부다페스트 팔레트 */
+.folder-tab[data-chapter="works"]      { --tab: var(--works-tab);  color: var(--ink); }
+.folder-tab[data-chapter="peerreview"] { --tab: var(--peerreview); color: var(--ink); }
+.folder-tab[data-chapter="contact"]    { --tab: var(--contact);    color: var(--ink); }
+
+/* 현재 페이지 탭: 본문 배경색과 이어지도록 */
+[data-page="main"]       .folder-tab[data-chapter="main"][aria-current]       { --tab: var(--main-light);       color: var(--ink); }
+[data-page="works"]      .folder-tab[data-chapter="works"][aria-current]      { --tab: var(--works-light);      color: var(--works); font-weight: 600; }
+[data-page="peerreview"] .folder-tab[data-chapter="peerreview"][aria-current] { --tab: var(--peerreview-light); color: var(--ink); }
+[data-page="contact"]    .folder-tab[data-chapter="contact"][aria-current]    { --tab: var(--contact-light);    color: var(--ink); }
+
+.folder-tab[aria-current] { width: 38px; margin-inline-start: -1px; z-index: 1; }
 .folder-tab:hover span { text-decoration: underline; }
+
+/* 헤더 색상 */
+[data-page="works"]      .folder-header { color: var(--works); }
+[data-page="contact"]    .folder-header { color: var(--ink); }
+[data-page="peerreview"] .folder-header { color: var(--ink); }
+
+/* lm-title 챕터별 색상 */
+[data-page="works"]      .lm-title { color: var(--works); }
+[data-page="contact"]    .lm-title { color: var(--ink); }
+[data-page="peerreview"] .lm-title { color: var(--ink); }
 
 /* 폴더 헤더와 내부 스크롤 */
 .folder-header {
@@ -115,24 +193,49 @@ a:focus-visible, button:focus-visible, .folder-scroll:focus-visible {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  min-height: clamp(66px, 12vh, 128px);
+  min-height: clamp(115px, calc((100dvh - 40px) / 6), 156px);
+  flex: 0 0 auto;
 }
 
 .folder-header h1 {
   margin: 0;
-  font-size: clamp(2.3rem, 4.6vw, 4.6rem);
+  font-size: clamp(2.3rem, 9cqi, 4rem);
   line-height: 1;
-  letter-spacing: -.085em;
+  letter-spacing: -.075em;
+  color: var(--ink);
 }
 
-[data-page="contact"] .folder-header { color: #fff; }
+[data-layout="main"] .folder-header { display: none; }
+
+[data-layout="detail"] .folder-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  align-items: start;
+  justify-items: start;
+  gap: 14px;
+  padding-inline: 4px;
+}
+
+[data-layout="detail"] .folder-header .return-link {
+  justify-self: end;
+  padding-block: 7px 0;
+}
+
+[data-layout="detail"] .folder-header .detail-title {
+  font-size: clamp(1.65rem, 8.5cqi, 2.5rem);
+  letter-spacing: -.06em;
+}
 
 .folder-scroll { 
   min-height: 0; 
   flex: 1; 
-  overflow: auto; 
+  overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain; 
-  scrollbar-width: thin; 
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* 공통 타이포그래피 */
@@ -152,7 +255,6 @@ a:focus-visible, button:focus-visible, .folder-scroll:focus-visible {
 
 .text-link, .return-link { text-underline-offset: 4px; }
 .return-link { margin-inline-start: auto; padding: 7px 0; }
-.folder-header:has(.return-link) { min-height: 38px; }
 
 /* 첫 방문 커버 */
 .intro { display: none; }
@@ -192,45 +294,490 @@ a:focus-visible, button:focus-visible, .folder-scroll:focus-visible {
   100% { opacity: 0; transform: translateY(-12px); }
 }
 
-/* 중간 화면 폭과 모바일 탭 배치 */
+/* 태블릿부터 탭이 폴더 상단으로 이동합니다. */
 @media (max-width: 1199px) {
-  .folder-stage { padding: 44px 100px 20px; }
+  .folder-stage { padding: 20px 100px; }
   .folder-frame { width: 100%; }
-}
-
-@media (max-width: 699px) {
-  .folder-stage { padding: 10px; }
   .folder-nav--desktop { display: none; }
-  .folder-nav--mobile { 
-    display: flex; 
-    position: relative; 
-    inset: auto; 
-    flex-direction: row; 
-    width: min(100%, 360px); 
-    align-self: flex-start; 
+  .folder-nav--mobile {
+    display: flex;
+    position: relative;
+    inset: auto;
+    flex-direction: row;
+    width: min(100%, 360px);
+    align-self: flex-end;
   }
-  
+
   .folder-tab, .folder-tab[aria-current] {
-    width: 29.16667%;
-    height: 28px;
-    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    height: 24px;
+    flex: 1 1 0;
     margin-block-end: 0;
     margin-inline-start: -5.55556%;
   }
-  
+
   .folder-tab:first-child { margin-inline-start: 0; }
-  
   .folder-tab::before {
     border-radius: 0;
     clip-path: polygon(0 100%, 5% 95%, 8% 84%, 12% 23%, 15% 7%, 19% 0%, 81% 0%,
       85% 7%, 88% 23%, 92% 84%, 95% 95%, 100% 100%);
   }
-  
   .folder-tab span { writing-mode: horizontal-tb; }
-  .folder-header { align-items: baseline; min-height: 62px; }
-  .folder-header h1 { font-size: clamp(2rem, 8vw, 3.2rem); }
+}
+
+/* 프로젝트 상세 페이지에서는 압화 숨김 */
+[data-layout="detail"] .paper-deco .flower {
+  display: none;
+}
+
+@media (max-width: 809px) {
+  .folder-stage { padding: 10px; }
+  .folder-tab { font-size: clamp(8px, 2.7vw, 11px); }
+  .folder-header h1 { font-size: clamp(2rem, 16cqi, 3.5rem); }
+  [data-layout="peerreview"] .folder-header h1 { font-size: clamp(2rem, 10cqi, 3.5rem); }
 }
 
 @media (prefers-reduced-motion: reduce) { 
   .intro-ready .intro { display: none; } 
 }
+
+/* ── Liquid Melt ────────────────────────────────────────────── */
+/* Switzer 웹폰트는 page.html의 <link>로 로드한다(파일 중간 @import는 무시됨). */
+
+.lm-title {
+  /* 기존 folder-header h1 크기 상속, 폰트만 Switzer로 교체 */
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  margin: 0;
+  font-size: clamp(2.3rem, 4.6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -.085em;
+  /* 필터가 글자 바깥으로 넘치지 않도록 */
+  overflow: visible;
+  /* GPU 힌트 */
+  will-change: filter;
+  /* 필터가 꺼진 상태(기본): filter는 JS에서 주입 */
+  isolation: isolate;
+  cursor: default;
+}
+
+/* 글자 span — JS가 붙이기 전에도 inline-block이어야 layout 안정 */
+.lm-title .lm-char {
+  display: inline-block;
+  /* transition은 JS가 주입(hover 모드에서만) */
+}
+
+.lm-title .lm-space {
+  display: inline-block;
+  width: .28em;
+}
+
+/* hover 모드: 포인터가 없을 때는 필터 없음 → 평범한 텍스트 */
+@media (hover: hover) {
+  .lm-title:not(.lm-active) {
+    filter: none !important;
+  }
+  .lm-title:not(.lm-active) .lm-char {
+    transform: translateX(0) !important;
+  }
+}
+
+/* always 모드(터치) → 필터는 JS 주입, 여기선 추가 없음 */
+
+/* WORKS 헤더에서 h1이 lm-title일 때 색상 맞춤 */
+[data-page="works"] .lm-title {
+  color: var(--works);
+}
+
+/* 모션 감소: 모든 효과 제거 */
+@media (prefers-reduced-motion: reduce) {
+  .lm-title {
+    filter: none !important;
+  }
+  .lm-char {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ───────── 눌린 점 테두리: 종이 가장자리에 점을 눌러 찍는다 ───────── */
+.folder-paper::after { content: ''; position: absolute; inset: 1px; z-index: 4; pointer-events: none;
+  border: 8px solid transparent; border-image: url(./dots/frame.svg) 10 round; opacity: .8; }
+
+
+/* ── 별 콜라주: 폴더 모서리에 걸쳐 놓은 크롬 별 ──────────────────────────
+   파일: assets/stars/chrome-01·02.webp (같은 이름으로 덮어쓰면 교체)        */
+.star-deco { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+.star {
+  position: absolute; width: var(--w); aspect-ratio: 1;
+  background: var(--img) center / contain no-repeat;
+  transform: rotate(var(--r));
+  filter: drop-shadow(0 6px 8px rgb(20 6 10 / .38)) drop-shadow(0 1px 1px rgb(20 6 10 / .3));
+}
+.s1 { --w: clamp(64px, 7.5vw, 112px); --r: -14deg; left: calc(var(--w) * -.84); top: calc(var(--w) * -.3); }
+.s4 { --w: clamp(34px, 3.6vw, 54px);  --r: 18deg;  left: calc(var(--w) * -1.5); top: clamp(64px, 8vw, 110px); }
+.s2 { --w: clamp(52px, 5.6vw, 84px);  --r: 12deg;  left: calc(var(--w) * -.8); bottom: calc(var(--w) * .9); }
+.s3 { --w: clamp(58px, 6.4vw, 96px);  --r: -9deg;  right: 9%; bottom: calc(var(--w) * -.3); }
+
+.s1, .s2 { --img: url(./stars/chrome-01.webp); }
+.s3, .s4 { --img: url(./stars/chrome-02.webp); }
+[data-page="works"] .s1, [data-page="works"] .s2, [data-page="contact"] .s1, [data-page="contact"] .s2 { --img: url(./stars/chrome-02.webp); }
+[data-page="works"] .s3, [data-page="works"] .s4, [data-page="contact"] .s3, [data-page="contact"] .s4 { --img: url(./stars/chrome-01.webp); }
+
+/* 좁은 화면: 폴더가 화면을 꽉 채우므로 안쪽 아래 모서리에 두 개만 */
+@media (max-width: 900px) {
+  .s1, .s4 { display: none; }
+  .s2 { --w: 46px; left: -6px; bottom: 18px; }
+  .s3 { --w: 54px; right: 14px; bottom: -8px; }
+}
+
+
+/* ── Title FX ─────────────────────────────────────────────────────────────
+   챕터 타이틀·메인 슬로건을 인쇄 망점처럼 깎는다. 폰트는 그대로.
+   --tfx-cell: 무늬 한 칸 크기 / --tfx-blur: 가장자리가 가늘어지는 폭
+   무늬 바꾸기: 아래 [data-page] 줄에서 dots ↔ slash 를 맞바꾸면 된다.      */
+.tfx { filter: url(#tfx-cut) !important; }
+.tfx .lm-char { display: inline; transform: none !important; }
+.tfx-ink {
+  display: inline-block;
+  padding: .14em .1em; margin: -.14em -.1em;
+  --tfx-cell: max(.085em, 4px);
+  --tfx-blur: max(.04em, 1.6px);
+  filter: blur(var(--tfx-blur));
+  -webkit-mask-image: var(--tfx-pattern); mask-image: var(--tfx-pattern);
+  -webkit-mask-size: var(--tfx-size);     mask-size: var(--tfx-size);
+}
+/* 3번: 망점(도트 격자) */
+.tfx-ink,
+[data-page="main"] .tfx-ink,
+[data-page="peerreview"] .tfx-ink {
+  --tfx-pattern: radial-gradient(circle closest-side, #000 0, #000 55%, transparent 132%);
+  --tfx-size: var(--tfx-cell) var(--tfx-cell);
+}
+/* 2번: 사선 스트로크 — 지금은 안 씀. 쓰려면 .tfx-ink.is-slash 대신 [data-page="works"] .tfx-ink 처럼 선택자를 바꾼다 */
+.tfx-ink.is-slash {
+  --tfx-cell: max(.15em, 6px);
+  --tfx-blur: max(.028em, 1.2px);
+  --tfx-pattern: repeating-linear-gradient(-58deg, transparent 0, #000 calc(var(--tfx-cell) * .16), #000 calc(var(--tfx-cell) * .84), transparent var(--tfx-cell));
+  --tfx-size: auto;
+}
+@media (prefers-reduced-motion: reduce) { .tfx { filter: url(#tfx-cut) !important; } }
+
+
+/* ── 종이 장식 레이어 (.paper-deco) ───────────────────────────────────────
+   내용 뒤에 깔리는 층: 블러 꽃 2장, 두께가 다른 외곽선 별 줄, 하단 필기체.
+   · 꽃   : assets/flowers/flower-01.webp, flower-02.webp 를 같은 이름으로 덮어쓰면 교체
+            (지금 들어 있는 건 자리 표시용 임시 이미지)
+   · 필기체: 아래 --script-text 에서 챕터별 문구 수정                       */
+@font-face {
+  font-family: 'Pinyon Script';
+  src: url(./fonts/pinyon-script-latin-400-normal.woff2) format('woff2');
+  font-display: swap;
+}
+.folder-header, .folder-scroll { position: relative; z-index: 1; }
+.paper-deco { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+
+.flower { position: absolute; aspect-ratio: 1; background: center / contain no-repeat; }
+.f1 { width: 62%; right: -16%; bottom: -12%; background-image: url(./flowers/flower-01.webp); transform: rotate(-12deg); opacity: .9; }
+.f2 { width: 38%; left: -12%; top: 30%;  background-image: url(./flowers/flower-02.webp); transform: rotate(24deg); opacity: .75; }
+
+.ostars { position: absolute; right: 22px; top: 20px; width: clamp(130px, 30cqi, 230px); aspect-ratio: 192 / 40;
+  background: url(./dots/outline-stars.svg) center / contain no-repeat; transform: rotate(-3deg); }
+[data-layout="detail"] .ostars { top: 58px; }
+
+.script { position: absolute; left: 5%; right: 5%; bottom: 6%;
+  font: 400 clamp(2.4rem, 11.5cqi, 5.6rem)/1 'Pinyon Script', cursive; letter-spacing: 0;
+  color: var(--ink); opacity: .82; white-space: nowrap; text-align: right;
+  transform: rotate(-6deg); transform-origin: right bottom; }
+.script::before { content: var(--script-text, ''); }
+[data-page="main"]       { --script-text: ''; }   /* 메인은 필기체 없음 */
+[data-page="works"]      { --script-text: 'selected works'; }
+[data-page="peerreview"] { --script-text: 'kind words'; }
+[data-page="contact"]    { --script-text: 'say hello'; }
+/* 스크롤되는 본문과 겹치는 페이지에서는 한 톤 물러나게 */
+[data-layout]:not([data-layout="main"]) .script { opacity: .22; }
+[data-layout]:not([data-layout="main"]) .flower { opacity: .55; }
+
+@media (max-width: 809px) {
+  .ostars { top: auto; right: auto; left: 18px; bottom: 30%; }
+  [data-layout="detail"] .ostars { top: auto; }
+  .f1 { width: 90%; right: -28%; bottom: -8%; }
+  .f2 { width: 56%; left: -22%; }
+}
+[data-layout="main"] .ostars { width: clamp(110px, 21cqi, 160px); }
+
+/* 메인(분홍 종이): 블러 백합 한 송이 */
+[data-page="main"] .f1 { background-image: url(./flowers/lily.webp); width: 78%; right: -20%; bottom: -13%; transform: rotate(-8deg); opacity: 1; }
+[data-page="main"] .f2 { display: none; }
+@media (max-width: 809px) { [data-page="main"] .f1 { width: 105%; right: -34%; bottom: -6%; } }
+
+
+/* ══ 에디토리얼 패스 ═══════════════════════════════════════════════════════
+   · 무대는 검정 단색
+   · 종이마다 인쇄지 같은 잡티(speckle) + 고운 입자
+   · 작은 오브제(라벨·버튼·태그·링크)는 다꾸 스티커 같은 외곽선 알약       */
+html .folder-paper,
+html .memo-paper,
+html .review-item::after,
+html .clip-label {
+  background-image: url(./paper/speckle.svg), url(./paper/grain.svg);
+  background-size: 360px, 256px;
+  background-blend-mode: normal, multiply;
+}
+
+html .hero-label,
+html .section-label,
+html .project-name,
+html .project-number,
+html .view-switch button,
+html .contact-send button,
+html .tag,
+html .index-link,
+html .clip-label {
+  display: inline-block; width: fit-content;
+  padding: .34em .85em .3em;
+  background-color: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  text-transform: uppercase; letter-spacing: .04em; line-height: 1.15;
+  text-decoration: none;
+  box-shadow: none;
+}
+html .hero-label, html .section-label, html .project-name, html .project-number { background-image: none; }
+html .clip-label { background-color: var(--paper-2); padding: .7em 1.3em .66em; border-width: 2px; letter-spacing: .16em; }
+html .project-number { padding-inline: .6em; margin-bottom: 6px; }
+html .project-caption .project-name { padding: .34em .85em .3em; margin: 8px 0 4px; }
+html .main-index { gap: 10px 10px; }
+html .tag { color: var(--ink); }
+
+/* 눌린 상태·호버: 알약을 잉크로 채운다 */
+html .view-switch button[aria-pressed="true"],
+html .contact-send button:hover,
+html .index-link:hover,
+html .project-link:hover .project-name {
+  background-color: var(--ink); color: var(--paper); text-decoration: none;
+}
+html .view-switch { gap: 6px; }
+html .contact-send button { padding: .6em 1.4em .56em; font-size: .8rem; cursor: pointer; }
+html .review-item::after { border: 1.5px solid var(--ink); border-radius: 22px; box-shadow: none; }
+html .profile-photo { outline: 1.5px solid var(--ink); outline-offset: 6px; }
+html .hero-label { white-space: nowrap; }
+@media (max-width: 809px) { html .hero-label { font-size: .56rem; padding-inline: .6em; letter-spacing: 0; } }
+
+/* ── 인덱스 탭: 종이 잡티 + 아주 얇은 종이 두께 ─────────────────────────────
+   ::before = 탭 면(잡티 질감), ::after = 같은 모양을 1.5px 어긋나게 깐 밝은 단면 */
+.folder-tab { isolation: isolate; }
+html .folder-tab::before {
+  background-image: url(./paper/speckle.svg), url(./paper/grain.svg);
+  background-size: 360px, 256px;
+  background-blend-mode: normal, multiply;
+}
+.folder-tab::after {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: color-mix(in srgb, var(--tab) 30%, #fff);
+  border-radius: 0 9px 9px 0;
+  clip-path: polygon(0 0, 6% 4%, 27% 8%, 87% 15%, 98% 19%, 100% 24%,
+    100% 76%, 98% 81%, 87% 85%, 27% 92%, 6% 96%, 0 100%);
+  transform: translate(1.6px, 1.6px);
+}
+@media (max-width: 1199px) {
+  .folder-tab::after {
+    border-radius: 0;
+    clip-path: polygon(0 100%, 5% 95%, 8% 84%, 12% 23%, 15% 7%, 19% 0%, 81% 0%,
+      85% 7%, 88% 23%, 92% 84%, 95% 95%, 100% 100%);
+    transform: translate(1.6px, -1.2px);
+  }
+}
+
+
+/* 폴더 종이 본체에도 탭과 같은 종이 두께 */
+html .folder-paper { box-shadow: 1.6px 1.6px 0 color-mix(in srgb, var(--paper) 30%, #fff), var(--shadow-sheet); }
+
+/* 탭 글자 여유: 세로 탭은 길이를 늘리고, 가로 탭은 로마 숫자를 숨긴다 */
+.tab-no { font-style: normal; }
+.folder-tab { height: min(140px, calc((100dvh + 20px) / 4)); font-size: 10.5px; }
+@media (max-width: 1199px) {
+  .folder-tab, .folder-tab[aria-current] { height: 26px; }
+  .tab-no { display: none; }
+  .folder-tab { font-size: 11px; letter-spacing: .03em; }
+}
+@media (max-width: 809px) { .folder-tab { font-size: clamp(9px, 2.8vw, 11px); } }
+
+
+/* ── 용지 테두리: 십자수 레이스 띠 ─────────────────────────────────────────
+   종이 가장자리에서 조금 안쪽으로 들어와 꽃 무늬가 한 줄로 도는 테두리.
+   무늬: assets/dots/lace.svg (한 칸 18px). 띠가 들어갈 자리만큼 종이 안쪽 여백을 늘렸다. */
+html .folder-paper { --lace: 18px; --lace-inset: 10px; padding: calc(var(--lace) + var(--lace-inset) + 12px); }
+html .folder-paper::after {
+  inset: var(--lace-inset); border: var(--lace) solid transparent;
+  border-image: url(./dots/lace.svg) 18 round; opacity: 1;
+  outline: 1px solid rgb(61 30 38 / .28); outline-offset: 3px;
+  box-shadow: inset 0 0 0 1px rgb(61 30 38 / .28);
+}
+html .about-clip-btn { left: calc(var(--lace) + var(--lace-inset) + 14px); }
+html .ostars { right: 48px; top: 46px; }
+html [data-layout="detail"] .ostars { top: 84px; }
+@media (max-width: 809px) {
+  html .folder-paper { --lace: 12px; --lace-inset: 6px; padding: calc(var(--lace) + var(--lace-inset) + 8px); }
+  html .folder-paper::after { border-image-slice: 18; }
+  html .ostars { top: auto; right: auto; left: 30px; }
+}
+
+/* ── 압인(블라인드 엠보싱) 장식 ───────────────────────────────────────────
+   큐피드: assets/dots/emboss.webp / 리본: assets/dots/emboss-ribbon.webp
+   꽃 자리(.f1 .f2)를 빌려 쓴다. 임시 꽃 덩어리는 뺐고, 꽃 에셋을 받으면 다시 연결한다. */
+[data-page]:not([data-page="main"]) .flower { opacity: 1; }
+[data-page="works"] .f1, [data-page="contact"] .f1 {
+  background-image: url(./dots/emboss.webp); aspect-ratio: 1044 / 1126;
+  width: 46%; right: 3%; bottom: 4%; transform: rotate(5deg);
+}
+[data-page="peerreview"] .f1 {
+  background-image: url(./dots/emboss-ribbon.webp); aspect-ratio: 5 / 3.6;
+  width: 50%; right: 2%; bottom: 5%; transform: rotate(-6deg);
+}
+[data-page="works"] .f2, [data-page="contact"] .f2, [data-page="peerreview"] .f2 { display: none; }
+/* 메인: 왼쪽 가운데에 리본 압인 (백합은 그대로) */
+[data-page="main"] .f2 {
+  display: block; background-image: url(./dots/emboss-ribbon.webp); aspect-ratio: 5 / 3.6;
+  width: 34%; left: 8%; top: 46%; transform: rotate(-10deg); opacity: 1;
+}
+@media (max-width: 809px) {
+  [data-page="works"] .f1, [data-page="contact"] .f1 { width: 70%; right: 2%; }
+  [data-page="peerreview"] .f1 { width: 74%; }
+  [data-page="main"] .f2 { width: 48%; left: 4%; top: 52%; }
+}
+
+/* ── 다음 장 넘기기: 오른쪽 아래 접힌 모서리 ───────────────────────────────
+   모서리 아래로 다음 챕터의 종이색이 보인다. 클릭(또는 → 키)하면 다음 장으로. */
+.page-turn {
+  --next-color: var(--main-light);
+  position: absolute; right: 0; bottom: 0; z-index: 8;
+  width: 64px; height: 64px;
+  background: linear-gradient(to bottom right,
+    color-mix(in srgb, var(--paper) 55%, #fff) 0 50%, var(--next-color) 50% 100%);
+  box-shadow: -3px -3px 6px -2px rgb(0 0 0 / .28);
+  border-top-left-radius: 4px;
+  transition: width .28s cubic-bezier(.2,.7,.2,1), height .28s cubic-bezier(.2,.7,.2,1);
+  text-decoration: none;
+}
+.page-turn[data-next="works"]      { --next-color: var(--works-light); }
+.page-turn[data-next="peerreview"] { --next-color: var(--peerreview-light); }
+.page-turn[data-next="contact"]    { --next-color: var(--contact-light); }
+.page-turn:hover, .page-turn:focus-visible { width: 92px; height: 92px; }
+.page-turn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.page-turn-label {
+  position: absolute; right: calc(100% + 6px); bottom: 34px;
+  padding: .34em .85em .3em; white-space: nowrap;
+  font: 11px/1.15 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--ink); border-radius: 999px;
+}
+.page-turn:hover .page-turn-label { background: var(--ink); color: var(--paper); }
+html .folder-paper::after { z-index: 4; }
+/* 접힌 모서리와 겹치는 별은 조금 왼쪽으로 */
+.s3 { right: 16%; }
+@media (max-width: 809px) {
+  .page-turn { width: 48px; height: 48px; }
+  .page-turn-label { bottom: 24px; font-size: 10px; }
+  .s3 { right: 62px; }
+}
+@media (max-width: 809px) { .page-turn-label { display: none; } }
+@media (max-width: 809px) {
+  [data-page="main"] .ostars, [data-page="main"] .f2 { display: none; }
+  [data-page="main"] .f1 { width: 70%; right: -24%; bottom: -5%; }
+}
+
+/* 외곽선 별 줄: 기울이지 않고 한 줄로 */
+html .ostars { transform: none; }
+
+/* GRID / LIST 전환 버튼은 원래 디자인(선택된 쪽만 잉크색 네모) */
+html .view-switch { gap: 4px; }
+html .view-switch button {
+  display: inline-block; width: auto; min-height: 26px; padding: 3px 5px;
+  border: 0; border-radius: 0; background: transparent; color: var(--ink);
+  font: .72rem/1 var(--mono); letter-spacing: 0; text-transform: uppercase;
+}
+html .view-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (min-width: 810px) { html[data-layout="main"] .ostars { top: 56px; } }
+
+/* 별 페이지네이션: 별 4개 = 챕터 4개, 지금 있는 챕터의 별만 굵다 */
+html .ostars { aspect-ratio: 154 / 40; width: clamp(104px, 24cqi, 184px); background-image: url(./dots/page-stars-1.svg); }
+html[data-layout="main"] .ostars { width: clamp(90px, 17cqi, 128px); }
+[data-page="works"] .ostars      { background-image: url(./dots/page-stars-2.svg); }
+[data-page="peerreview"] .ostars { background-image: url(./dots/page-stars-3.svg); }
+[data-page="contact"] .ostars    { background-image: url(./dots/page-stars-4.svg); }
+
+/* ── 테두리: 레이스 띠 → 원래의 눌린 점 테두리로 되돌림 (전 페이지) ─────────── */
+html .folder-paper { padding: 26px; }
+html .folder-paper::after {
+  inset: 1px; border: 8px solid transparent;
+  border-image: url(./dots/frame.svg) 10 round; opacity: .8;
+  outline: 0; box-shadow: none;
+}
+html .about-clip-btn { left: 30px; }
+html .ostars { right: 30px; top: 30px; }
+@media (min-width: 810px) { html[data-layout="main"] .ostars { top: 38px; } }
+@media (max-width: 809px) {
+  html .folder-paper { padding: 18px; }
+  html .folder-paper::after { border-image-slice: 10; }
+  html .ostars { left: 20px; }
+}
+
+
+/* ── 별 페이지네이션: 점으로 찍은 별 네 개. 지금 챕터의 별만 잉크로 찍히고 나머지는 눌린 자국만 ── */
+html .ostars { aspect-ratio: 362 / 80; width: clamp(120px, 26cqi, 196px); background-image: url(./dots/page-stars-1.webp); }
+html[data-layout="main"] .ostars { width: 132px; }
+[data-page="works"] .ostars      { background-image: url(./dots/page-stars-2.webp); }
+[data-page="peerreview"] .ostars { background-image: url(./dots/page-stars-3.webp); }
+[data-page="contact"] .ostars    { background-image: url(./dots/page-stars-4.webp); }
+
+/* ── 넘기는 모서리 2차: 곡선으로 말린 종이 ─────────────────────────────────
+   ::before = 드러난 다음 장, ::after = 말려 올라온 종이 뒷면. 그림자는 흐리게. */
+html .page-turn {
+  width: 72px; height: 72px; background: none; box-shadow: none; border-radius: 0;
+  filter: drop-shadow(-3px -3px 7px rgb(0 0 0 / .2));
+  transition: width .5s cubic-bezier(.22,.8,.24,1), height .5s cubic-bezier(.22,.8,.24,1);
+}
+html .page-turn:hover, html .page-turn:focus-visible { width: 112px; height: 112px; }
+.page-turn::before, .page-turn::after { content: ''; position: absolute; inset: 0;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.page-turn::before {
+  background: linear-gradient(to top left, var(--next-color) 0 22%, color-mix(in srgb, var(--next-color) 86%, #000) 52%);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 6 Q60 60 6 100 L100 100Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 6 Q60 60 6 100 L100 100Z'/%3E%3C/svg%3E");
+}
+.page-turn::after {
+  background: linear-gradient(to top left,
+    color-mix(in srgb, var(--paper) 78%, #000) 44%,
+    color-mix(in srgb, var(--paper) 55%, #fff) 54%,
+    color-mix(in srgb, var(--paper) 30%, #fff) 66%,
+    color-mix(in srgb, var(--paper) 62%, #fff) 82%);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 6 C84 26 62 33 37 37 C33 62 26 84 6 100 Q60 60 100 6Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 6 C84 26 62 33 37 37 C33 62 26 84 6 100 Q60 60 100 6Z'/%3E%3C/svg%3E");
+}
+@media (max-width: 809px) { html .page-turn { width: 54px; height: 54px; } }
+@media (prefers-reduced-motion: reduce) { html .page-turn { transition: none; } }
+
+/* 바깥에 떠 있는 별: 납작한 은색 별로 교체 (assets/stars/flat-01~05.webp) */
+.star { filter: drop-shadow(0 4px 6px rgb(0 0 0 / .45)); }
+.s1, [data-page] .s1 { --img: url(./stars/flat-01.webp); --w: clamp(44px, 4.6vw, 70px); --r: -8deg; }
+.s4, [data-page] .s4 { --img: url(./stars/flat-03.webp); --w: clamp(26px, 2.6vw, 40px); --r: 14deg; }
+.s2, [data-page] .s2 { --img: url(./stars/flat-04.webp); --w: clamp(36px, 3.8vw, 58px); --r: 10deg; }
+.s3, [data-page] .s3 { --img: url(./stars/flat-02.webp); --w: clamp(40px, 4.2vw, 64px); --r: -12deg; }
+[data-page="works"] .s1, [data-page="contact"] .s1 { --img: url(./stars/flat-05.webp); }
+[data-page="works"] .s2, [data-page="contact"] .s2 { --img: url(./stars/flat-01.webp); }
+[data-page="works"] .s3, [data-page="contact"] .s3 { --img: url(./stars/flat-04.webp); }
+[data-page="works"] .s4, [data-page="contact"] .s4 { --img: url(./stars/flat-02.webp); }
+@media (max-width: 900px) { .s2 { --w: 30px; } .s3 { --w: 34px; } }
+/* 좁은 화면: 별 페이지네이션은 타이틀과 겹치므로 숨긴다(위쪽 탭이 같은 역할) */
+@media (max-width: 809px) { html .ostars { display: none; } }
+
+/* 컨택트: 압인 대신 장미 화병을 오른쪽 아래 배경으로 (assets/flowers/roses.webp) */
+[data-page="contact"] .f1 {
+  background-image: url(./flowers/roses.webp); aspect-ratio: 1000 / 1300;
+  width: min(48%, 380px); right: 1%; bottom: -4%; transform: none; opacity: .92;
+}
+[data-page="contact"] .script { display: none; }
+@media (max-width: 809px) { [data-page="contact"] .f1 { width: 56%; right: -6%; bottom: -3%; opacity: .8; } }
+@media (min-width: 810px) { [data-page="contact"] .f1 { right: auto; left: 1%; bottom: -5%; width: min(40%, 330px); } }
