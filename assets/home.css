@@ -362,3 +362,55 @@ html[data-layout="works"] .project-directory[data-view="grid"] .project-link:hov
 /* Works 카드: 이름 + 역할·성과 한 줄 */
 html[data-layout="works"] .project-summary { display: block; margin-top: 2px; font: 400 clamp(.75rem, 1.6vh, .875rem)/1.5 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif; color: color-mix(in srgb, var(--ink) 82%, transparent); word-break: keep-all; }
 @media (max-width: 899px) { html[data-layout="works"] .project-summary { font-size: clamp(.6875rem, 1.45vh, .8125rem); line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } html[data-layout="works"] .project-directory[data-view="grid"] .project-name { font-size: clamp(.9375rem, 2.2vh, 1.125rem); } }
+
+/* 썸네일: 자르지 않고 통째로 — 남는 자리는 같은 그림을 흐리게 깔아 채운다 */
+.project-thumb { object-fit: contain; z-index: 1; }
+.project-thumb-bg { position: absolute; inset: -24px; background-size: cover; background-position: center; filter: blur(22px) saturate(1.05); transform: scale(1.1); }
+html[data-layout="works"] .cover-acts { z-index: 2; }
+
+/* 장식(별·꽃)이 화면 밖으로 몇 px 나가도 페이지가 밀리지 않게 */
+html, body { overflow: hidden; overscroll-behavior: none; }
+
+/* About: 이력 (최근 순, 이름 + 시기 한 줄씩) */
+.about-page .edu-list { display: grid; gap: clamp(4px, 1vh, 10px); }
+.about-page .edu-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin: 0; }
+.about-page .edu-row strong { font: 500 clamp(.8125rem, 1.8vh, .9375rem)/1.4 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif; color: var(--ab-ink); word-break: keep-all; }
+.about-page .edu-row span { white-space: nowrap; }
+
+/* 아주 작은 휴대폰 (320×568 급) */
+@media (max-width: 809px) and (max-height: 600px) {
+  .home { gap: 8px; padding: 12px; }
+  .home-photo { height: 96px; }
+  html[data-page="main"] .home .hero-slogan { font-size: 1.75rem; }
+  .home-intro { font-size: .875rem; line-height: 1.45; }
+  html .home-cta img { width: 52px; }
+  .about-page .ab-kit { display: none; }
+  .about-page .ring { width: 60px; font-size: .625rem; }
+  .about-page .ring-kr { display: none; }
+}
+.about-page .about-col > .ab-sec:first-child { border-top: 0; padding-top: 0; }
+@media (max-width: 809px) {
+  .about-page .about-col > .ab-sec:first-child { border-top: 1px solid var(--ab-line); padding-top: clamp(8px, 1.6vh, 16px); }
+  .about-page .edu-row strong { font-size: .8125rem; }
+  .about-page .edu-list { gap: 3px; }
+  .about-page .ring { width: clamp(60px, 9vh, 84px); font-size: .6875rem; }
+  .about-page .core-rings { gap: 4px 10px; } .about-page .core-rings li { gap: 4px; }
+}
+@media (max-width: 809px) and (max-height: 900px) { .about-page .ring-kr { display: none; } .about-page .core-flow { display: none; } .about-page .focus-list { font-size: .8125rem; } }
+@media (max-width: 809px) and (max-height: 700px) { .about-page .ab-focus { display: none !important; } .about-page .ring { width: 56px; font-size: .625rem; } }
+@media (max-width: 809px) and (max-height: 600px) { .about-page .ab-core { display: none; } .about-page .ab-kit { display: grid; } .about-page .edu-row strong { font-size: .75rem; } }
+@media (min-width: 810px) and (max-height: 900px) { .about-page .ring { width: clamp(72px, 11vh, 96px); } .about-page .edu-list { gap: 4px; } }
+
+/* Reviews: 두 건 — 위아래로 전체 폭 */
+.pr-grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, auto) minmax(0, auto); }
+.pr-card:nth-child(2) { grid-row: auto; grid-column: 1 / -1; }
+@media (max-width: 699px) { .pr-grid { grid-template-rows: minmax(0, 1fr) auto; } }
+.about-page .ring { min-width: 60px; }
+@media (max-width: 809px) and (max-height: 700px) { .about-page .ring { width: 62px; font-size: .6875rem; } }
+@media (max-width: 809px) and (max-height: 600px) { .about-page .ring { font-size: .6875rem; } }
+
+/* Contact: 링크 누르는 영역을 44px 이상으로 (보이는 크기는 그대로) */
+html[data-page="contact"] #folder-scroll a[href^="mailto:"], html[data-page="contact"] #folder-scroll a[href*="github.com"] { position: relative; }
+html[data-page="contact"] #folder-scroll a[href^="mailto:"]::after, html[data-page="contact"] #folder-scroll a[href*="github.com"]::after { content: ''; position: absolute; left: -8px; right: -8px; top: 50%; height: 44px; transform: translateY(-50%); }
+@media (max-width: 340px) { .about-page .kit-row { grid-template-columns: 5.6rem minmax(0, 1fr); } .about-page .kit-row img { height: 18px; } .about-page .kit-row ul { gap: 6px; } }
+@media (max-width: 809px) and (max-height: 700px) { .about-page .ab-lead { display: block; } }

@@ -49,7 +49,7 @@ MEMO_OVERLAY_HTML = (
 '</div>'  # memo-overlay
 )
 
-ABOUT_PAGE_HTML = '<div class="about-page"><div class="about-col"><div class="ab-head"><figure class="ab-photo"><span class="ab-tape" aria-hidden="true"></span><img src="./images/author-photo.jpg" width="1085" height="1449" alt="임예지 프로필"></figure><div class="ab-id"><h2 class="ab-name">임예지</h2><p class="ab-role">UI/UX Designer</p><p class="ab-lead"><mark class="hl">생각의 속도로 만듭니다.</mark><br>AI를 손에 익은 도구로 삼아, 떠오른 생각을 빠르게 화면으로 옮깁니다.</p></div></div><section class="ab-sec ab-focus"><h3 class="ab-sec-title">Focus</h3><ul class="focus-list"><li>서비스 기획</li><li>UI/UX Design</li><li>Responsive Web/App</li><li>Brand Experience</li></ul></section><section class="ab-sec ab-edu"><h3 class="ab-sec-title">Education</h3><p class="edu-row"><strong>서울시립대학교 도시행정학과 졸업</strong><span>2024.02</span></p></section></div><div class="about-col"><section class="ab-sec ab-core"><h3 class="ab-sec-title">Core Strengths</h3><ul class="core-rings"><li><span class="ring">Product<br>Thinking</span><span class="ring-kr">제품 관점의 사고</span></li><li><span class="ring">Ownership</span><span class="ring-kr">주도성 및 오너십</span></li><li><span class="ring">Problem<br>Solving</span><span class="ring-kr">문제 해결력</span></li></ul><p class="core-flow" aria-label="작업 과정"><span>발상</span><span>설계</span><span>구현</span></p></section><section class="ab-sec ab-kit" aria-label="Toolkit"><h3 class="ab-sec-title">Toolkit</h3><div class="kit-rows"><div class="kit-row"><span class="kit-label">Design</span><ul><li title="Figma"><img src="./images/tools/figma.png" alt="Figma" loading="lazy"></li><li title="Adobe Photoshop"><img src="./images/tools/photoshop.png" alt="Adobe Photoshop" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">Development</span><ul><li title="HTML / CSS"><img src="./images/tools/html-css.png" alt="HTML / CSS" loading="lazy"></li><li title="GitHub"><img src="./images/tools/github.png" alt="GitHub" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">AI / Build</span><ul><li title="ChatGPT" class="kit-chip">ChatGPT</li><li title="Claude"><img src="./images/tools/claude.png" alt="Claude" loading="lazy"></li><li title="Codex"><img src="./images/tools/codex.png" alt="Codex" loading="lazy"></li><li title="Cursor"><img src="./images/tools/cursor.png" alt="Cursor" loading="lazy"></li><li title="Higgsfield"><img src="./images/tools/tool-06.png" alt="Higgsfield" loading="lazy"></li></ul></div></div></section></div></div>'
+ABOUT_PAGE_HTML = '<div class="about-page"><div class="about-col"><div class="ab-head"><figure class="ab-photo"><span class="ab-tape" aria-hidden="true"></span><img src="./images/author-photo.jpg" width="1085" height="1449" alt="임예지 프로필"></figure><div class="ab-id"><h2 class="ab-name">임예지</h2><p class="ab-role">UI/UX Designer</p><p class="ab-lead"><mark class="hl">생각의 속도로 만듭니다.</mark></p></div></div><section class="ab-sec ab-edu"><h3 class="ab-sec-title">Experience · Education</h3><ul class="edu-list"><li class="edu-row"><strong>이젠아카데미 UX/UI 과정 수료</strong><span>2026.02 – 2026.07</span></li><li class="edu-row"><strong>임팩트스퀘어 로컬부문 인턴</strong><span>2025.06</span></li><li class="edu-row"><strong>서울시립대학교 도시행정학과 졸업</strong><span>2024.02</span></li><li class="edu-row"><strong>SeSAC(새싹) 데이터 드리븐 AI서비스 기획 과정 수료</strong><span>2023.12</span></li></ul></section></div><div class="about-col"><section class="ab-sec ab-focus"><h3 class="ab-sec-title">Focus</h3><ul class="focus-list"><li>Service Planning</li><li>UI/UX Design</li><li>Responsive Web/App</li><li>Brand Experience</li></ul></section><section class="ab-sec ab-core"><h3 class="ab-sec-title">Core Strengths</h3><ul class="core-rings"><li><span class="ring">Product<br>Thinking</span><span class="ring-kr">제품 관점의 사고</span></li><li><span class="ring">Ownership</span><span class="ring-kr">주도성 및 오너십</span></li><li><span class="ring">Problem<br>Solving</span><span class="ring-kr">문제 해결력</span></li></ul></section><section class="ab-sec ab-kit" aria-label="Toolkit"><h3 class="ab-sec-title">Toolkit</h3><div class="kit-rows"><div class="kit-row"><span class="kit-label">Design</span><ul><li title="Figma"><img src="./images/tools/figma.png" alt="Figma" loading="lazy"></li><li title="Adobe Photoshop"><img src="./images/tools/photoshop.png" alt="Adobe Photoshop" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">Development</span><ul><li title="HTML / CSS"><img src="./images/tools/html-css.png" alt="HTML / CSS" loading="lazy"></li><li title="GitHub"><img src="./images/tools/github.png" alt="GitHub" loading="lazy"></li><li title="Vercel v0"><img src="./images/tools/vercel.png" alt="Vercel v0" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">AI / Build</span><ul><li title="ChatGPT"><img src="./images/tools/chatgpt.png" alt="ChatGPT" loading="lazy"></li><li title="Claude"><img src="./images/tools/claude.png" alt="Claude" loading="lazy"></li><li title="Codex"><img src="./images/tools/codex.png" alt="Codex" loading="lazy"></li><li title="Cursor"><img src="./images/tools/cursor.png" alt="Cursor" loading="lazy"></li><li title="Higgsfield"><img src="./images/tools/tool-06.png" alt="Higgsfield" loading="lazy"></li></ul></div></div></section></div></div>'
 SPREAD_LEFT_HTML = '<div class="doodles"><p class="doodle d-slogan">생각의 속도로<br>만듭니다.<svg class="d-line" viewBox="0 0 120 14" aria-hidden="true"><path d="M3 8c14-5 24 5 38 0s22-6 36-1 22 3 40-2"/></svg></p><a class="doodle d-works" href="./works.html"><svg class="d-arrow" viewBox="0 0 70 40" aria-hidden="true"><path d="M66 30C50 34 30 30 10 14"/><path d="M8 26 9 13l13 3"/></svg>작업은<br>여기!</a></div>'
 
 CHAPTERS = (
@@ -90,7 +90,7 @@ def works_content(prefix):
           <li class="project">
             <div class="project-link">
               <span class="project-number">({number})</span>
-              <div class="project-cover project-cover--{slug}{' has-site' if site else ''}"><span class="cover-name" aria-hidden="true">{title}</span><img class="project-thumb" src="{prefix}images/projects/{slug}/{thumb}" alt="" loading="lazy" onerror="this.remove()">
+              <div class="project-cover project-cover--{slug}{' has-site' if site else ''}"><span class="cover-name" aria-hidden="true">{title}</span><span class="project-thumb-bg" style="background-image:url({prefix}images/projects/{slug}/{thumb})"></span><img class="project-thumb" src="{prefix}images/projects/{slug}/{thumb}" alt="" loading="lazy" onerror="this.previousElementSibling.remove();this.remove()">
                 <div class="cover-acts"><a class="cover-act cover-act--detail" href="{prefix}work/{slug}.html" aria-label="{title} 프로젝트 보기"><span>프로젝트 보기</span><i aria-hidden="true">›</i></a>{site_link}</div>
               </div>
               <a class="project-caption" href="{prefix}work/{slug}.html" tabindex="-1">
@@ -132,7 +132,13 @@ def detail_content(project):
     meta = "".join(
         f'<div class="ov-item"><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k, v in pairs)
     seam = " case-study--seamless" if project.get("seamless") else ""   # 긴 상세페이지 한 장을 나눠 넣은 경우: 틈 없이 붙인다
-    if project.get("points"):               # 간략판: 한 줄 성과(있으면) + 항목 몇 개
+    if project.get("oneline"):              # 개요 → 기여도·기간·역할·스킬(·성과) → 특이사항(가장 작게)
+        rows = [("기여도", project.get("contribution")), ("작업 기간", project.get("period")), ("역할", project.get("role")),
+                ("사용 스킬", project.get("skills")), ("성과", project.get("result"))]
+        body = (f'<p class="ov-lead">{escape(project["oneline"])}</p><dl class="ov-facts">'
+                + "".join(f'<div class="ov-fact"><dt>{k}</dt><dd>{escape(v)}</dd></div>' for k, v in rows if v) + "</dl>"
+                + (f'<p class="ov-note">{escape(project["note"])}</p>' if project.get("note") else ""))
+    elif project.get("points"):               # 간략판: 한 줄 성과(있으면) + 항목 몇 개
         head = f'<p class="ov-lead">{escape(project["headline"])}</p>' if project.get("headline") else ""
         body = head + '<ul class="ov-points">' + "".join(f"<li>{escape(x)}</li>" for x in project["points"]) + "</ul>"
     else:
@@ -141,10 +147,11 @@ def detail_content(project):
     ext = project.get("image_ext", "png")
     figures = "".join(
         f'<figure class="case-figure">'
-        f'<img class="case-img" src="../images/projects/{slug}/{n:02d}.{ext}" alt="{escape(project["title"])} 이미지 {n}" {"" if n < 3 else 'loading="lazy" '}'
+        f'<img class="case-img" src="../images/projects/{slug}/{n:02d}.{ext}" alt="{escape(project["title"])} 이미지 {n}" '
+        + ('' if n < 3 else 'loading="lazy" ') +
         f'onerror="this.closest(\'figure\').classList.add(\'case-figure--missing\')"></figure>'
         for n in range(1, count + 1))
-    return f"""<article class="case-study detail-main case-study--scroll{seam}">
+    return f"""<article class="case-study detail-main case-study--scroll case-study--seamless">
   <header class="ov">
     <h1 class="detail-title">{escape(project["title"])}</h1>
     <span class="ov-tag">About</span>
@@ -173,7 +180,7 @@ def home_projects():
 
 def navigation(theme, prefix, *, mobile=False):
     links = []
-    chapters = reversed(CHAPTERS) if mobile else CHAPTERS
+    chapters = CHAPTERS   # 좁은 화면의 가로 탭도 About → Contact 순서 (Contact 가 맨 끝)
     for key, label, href in chapters:
         current = ' aria-current="page"' if key == theme else ""
         # 로마 숫자는 <i class="tab-no">로 감싼다 — 좁은 가로 탭에서는 CSS가 숨긴다
@@ -241,13 +248,23 @@ def render(path, theme, title, content, *, detail=False):
                  f'<span class="page-turn-label">{escape(nxt[2])} →</span></a>')
     destination = ROOT / path
     destination.parent.mkdir(exist_ok=True, parents=True)
-    destination.write_text(SHELL.substitute(
+    destination.write_text(_stamp(SHELL.substitute(
         theme=theme, title=escape(title, quote=True), prefix=prefix, nav=nav, page_kind="detail" if detail else theme,
         header=header, content=content, intro=intro, page_turn=page_turn,
         spread=SPREAD_LEFT_HTML if path == "index.html" else "",
         about_clip="",
         memo_overlay="",
-    ), encoding="utf-8")
+    )), encoding="utf-8")
+
+
+VERSION = "20261208c"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
+
+
+def _stamp(html):
+    """내 파일(assets, images) 주소에 ?v=VERSION 을 붙인다."""
+    import re
+    return re.sub(r'((?:\./|\.\./)(?:assets|images)/[^"\')\s?]+\.(?:css|js|png|webp|jpg|jpeg|svg))(?=["\')])',
+                  lambda m: m.group(1) + "?v=" + VERSION, html)
 
 
 def fragment(name):

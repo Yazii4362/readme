@@ -873,3 +873,13 @@ html[data-layout="detail"] .ov-body { gap: clamp(14px, 3vh, 28px); }
 html[data-layout="detail"] .ov-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 34em; border-top: 1px solid var(--ink); }
 html[data-layout="detail"] .ov-points li { padding: clamp(8px, 1.4vh, 12px) 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); font: 400 clamp(.9375rem, 2vh, 1.0625rem)/1.5 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif; color: var(--ink); word-break: keep-all; }
 html[data-layout="detail"] .ov-lead { font-weight: 600; }
+/* 상세 개요 2: 한 줄 설명 → 표(기여도·작업 기간·역할·사용 스킬·성과) → 특이사항(가장 작게) */
+html[data-layout="detail"] .ov-lead { font-weight: 600; max-width: 22em; }
+html[data-layout="detail"] .ov-facts { margin: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--ink); max-width: 40em; }
+html[data-layout="detail"] .ov-fact { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); column-gap: 16px; align-items: baseline; padding: clamp(8px, 1.5vh, 12px) 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+html[data-layout="detail"] .ov-fact dt { font: 500 .75rem/1.5 var(--mono); letter-spacing: .06em; color: color-mix(in srgb, var(--ink) 70%, transparent); }
+html[data-layout="detail"] .ov-fact dd { margin: 0; font: 400 clamp(.9375rem, 2vh, 1.0625rem)/1.55 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif; color: var(--ink); word-break: keep-all; }
+html[data-layout="detail"] .ov-note { margin: 0; font: 400 .75rem/1.4 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: color-mix(in srgb, var(--ink) 66%, transparent); }
+html[data-layout="detail"] .ov-note::before { content: '* '; }
+/* 이미지 묶음: 전 프로젝트 틈 없이 */
+html[data-layout="detail"] .case-study--seamless .detail-section { gap: 0; max-width: none; }

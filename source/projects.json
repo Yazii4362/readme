@@ -4,7 +4,7 @@
     "title": "PAIRCHIVE",
     "number": "01",
     "category": "Couple Diary · UX/UI Design",
-    "role": "PO, 서비스 기획, 브랜딩(로고 디자인), UX/UI 디자인",
+    "role": "PO · 서비스 기획 · 브랜딩(로고 디자인) · UX/UI 디자인 · 웹 개발",
     "rows": [
       [
         "핵심",
@@ -12,7 +12,7 @@
       ],
       [
         "성과",
-        "프로토타입 제작, 학원 은상"
+        "프로토타입 제작 · 학원 은상"
       ]
     ],
     "links": [
@@ -28,21 +28,27 @@
     "images": 12,
     "image_ext": "webp",
     "thumb": "thumb.webp",
-    "summary": "PO·UX/UI 디자인. 커플 링크 다이어리 기획, 프로토타입 제작. 학원 은상",
+    "summary": "PO·UX/UI 디자인. 커플 링크 다이어리 기획 · 프로토타입 제작. 학원 은상",
     "headline": "학원 은상",
     "points": [
       "커플 간 기록 참여의 비대칭 문제에 주목",
       "링크 공유와 리액션 기반의 기록 서비스",
-      "PO 및 UX/UI 디자인, 서비스 기획, 브랜딩(로고 디자인)",
+      "PO 및 UX/UI 디자인 · 서비스 기획 · 브랜딩(로고 디자인)",
       "프로토타입 제작"
-    ]
+    ],
+    "oneline": "커플 간 기록 참여의 비대칭 문제를 해결하는 링크 기반 다이어리",
+    "contribution": "팀 프로젝트 · 기획 100% · UX/UI 디자인 50% · 브랜드 디자인 100% · 바이브코딩 10%",
+    "period": "2026.06 – 2026.07",
+    "skills": "Figma · Photoshop · HTML · CSS · Cursor",
+    "result": "프로토타입 제작",
+    "note": "학원 은상"
   },
   {
     "slug": "danggo",
     "title": "DANGGO",
     "number": "02",
     "category": "Pet Mobility · UX/UI · Brand Experience",
-    "role": "서비스 기획, 브랜드 디자인, UX/UI, 퍼블리싱",
+    "role": "서비스 기획 · 브랜드 디자인 · UX/UI · 퍼블리싱 · 경쟁사 분석 및 서비스 포지셔닝 · 지도 기반 장소 탐색 UX/UI · 모바일 UI 및 랜딩페이지 제작",
     "rows": [
       [
         "핵심",
@@ -50,11 +56,11 @@
       ],
       [
         "결과물",
-        "모바일 앱 UI, 지도 기반 탐색 화면, 랜딩페이지"
+        "모바일 앱 UI · 지도 기반 탐색 화면 · 랜딩페이지"
       ]
     ],
     "links": [],
-    "summary": "반려동물 이동 서비스 UX/UI 및 랜딩페이지 디자인. 경쟁사 분석, 포지셔닝, HTML/CSS 구현",
+    "summary": "반려동물 이동 서비스 UX/UI 및 랜딩페이지 디자인. 경쟁사 분석 · 포지셔닝 · HTML/CSS 구현",
     "headline": "",
     "points": [
       "반려가족 이동 인프라 서비스",
@@ -62,14 +68,21 @@
       "지도 기반 장소 탐색 UX/UI",
       "모바일 UI 및 랜딩페이지 제작",
       "HTML/CSS 구현 경험"
-    ]
+    ],
+    "oneline": "반려가족 이동 서비스 댕고(DangGO) 랜딩페이지 디자인",
+    "contribution": "기여도 100%",
+    "period": "",
+    "skills": "HTML · CSS",
+    "result": "",
+    "note": "",
+    "thumb": "thumb.webp"
   },
   {
     "slug": "poppi",
-    "title": "POPPI DONUT",
+    "title": "POPPI DONUTS",
     "number": "03",
     "category": "Brand Website · Design System",
-    "role": "UI 디자인, 디자인 시스템 구축",
+    "role": "디자인 시스템 도입 · 메인 페이지와 브랜드 페이지의 모바일 레이아웃 및 UI를 모바일 친화적으로 리디자인",
     "rows": [
       [
         "핵심",
@@ -97,20 +110,26 @@
     "headline": "학원 최우수상",
     "points": [
       "브랜드 홈페이지 디자인",
-      "컬러, 타이포그래피, 스페이싱 등 디자인 시스템 구축",
+      "컬러 · 타이포그래피 · 스페이싱 등 디자인 시스템 구축",
       "브랜드 아이덴티티의 디지털 경험 전환"
-    ]
+    ],
+    "oneline": "프리미엄 도넛 브랜드 경험 디자인",
+    "contribution": "팀 프로젝트 · 기획 30%",
+    "period": "2026.05 – 2026.06",
+    "skills": "Figma · Photoshop · HTML · CSS · Cursor",
+    "result": "",
+    "note": "학원 최우수상"
   },
   {
     "slug": "muda",
     "title": "MUDA",
     "number": "04",
     "category": "AI Music · Product Planning · Branding",
-    "role": "서비스 기획, 브랜딩, 마케팅 PM",
+    "role": "서비스 기획 · 브랜딩 · 마케팅 PM · 펀딩 운영 및 사용자 커뮤니케이션",
     "rows": [
       [
         "성과",
-        "크라우드펀딩 목표 대비 266%, 후원자 62명, 130만 원 이상 달성"
+        "크라우드펀딩 목표 대비 266% · 후원자 62명 · 130만 원 이상 달성"
       ],
       [
         "기타",
@@ -121,21 +140,27 @@
     "images": 2,
     "image_ext": "webp",
     "thumb": "thumb.webp",
-    "summary": "서비스 기획·마케팅 PM. 크라우드펀딩 266%, 후원자 62명, 130만 원 이상 달성. 성신여대 창업지원사업 선정",
+    "summary": "서비스 기획·마케팅 PM. 크라우드펀딩 266% · 후원자 62명 · 130만 원 이상 달성. 성신여대 창업지원사업 선정",
     "headline": "266% 펀딩 달성",
     "points": [
       "감정 기반 AI 음악 추천 서비스",
-      "서비스 기획, 브랜딩, 마케팅 PM",
+      "서비스 기획 · 브랜딩 · 마케팅 PM",
       "펀딩 운영 및 사용자 커뮤니케이션",
       "성신여대 창업지원사업 선정"
-    ]
+    ],
+    "oneline": "감정 기반 AI 음악 추천 일기 앱",
+    "contribution": "",
+    "period": "",
+    "skills": "",
+    "result": "크라우드펀딩 목표 대비 266% 달성 (후원자 62명 · 130만 원 이상)",
+    "note": "성신여대 창업지원사업 선정"
   },
   {
     "slug": "swell",
     "title": "SWELL",
     "number": "05",
     "category": "Local Craft Beer · Detail Page Design",
-    "role": "페르소나 작성, 시장조사, 디자인",
+    "role": "브랜딩 · 시장조사 · 기획 · 상세페이지 디자인",
     "rows": [
       [
         "핵심",
@@ -155,20 +180,26 @@
     "image_ext": "webp",
     "thumb": "thumb.webp",
     "seamless": true,
-    "summary": "양양 로컬 맥주 상세페이지 디자인. 페르소나 작성, 시장조사, 디자인. 2주",
+    "summary": "양양 로컬 맥주 상세페이지 디자인 · 브랜딩 · 시장조사 · 기획 · 2주",
     "headline": "",
     "points": [
       "양양 로컬 맥주 SWELL 상세페이지 디자인",
-      "페르소나 작성, 시장조사, 디자인",
+      "페르소나 작성 · 시장조사 · 디자인",
       "제작 기간 2주"
-    ]
+    ],
+    "oneline": "양양 로컬 맥주 SWELL 상세페이지 디자인",
+    "contribution": "기여도 100%",
+    "period": "2주",
+    "skills": "Figma · Photoshop",
+    "result": "",
+    "note": ""
   },
   {
     "slug": "bradingo",
     "title": "BRADINGO",
     "number": "06",
     "category": "Web Product · AI-assisted Development",
-    "role": "1인 기획·디자인·개발",
+    "role": "기획 · 디자인 · 개발 · 반응형 웹 배포",
     "rows": [
       [
         "핵심",
@@ -192,6 +223,13 @@
       "Figma Community UI 활용",
       "Cursor AI를 통한 웹 구현",
       "5일 만에 반응형 웹 배포"
-    ]
+    ],
+    "thumb": "thumb.webp",
+    "oneline": "AI 도구를 활용해 5일 만에 배포한 반응형 웹",
+    "contribution": "기여도 100% (1인 프로젝트)",
+    "period": "5일",
+    "skills": "Figma (Community UI 활용) · Cursor AI",
+    "result": "",
+    "note": ""
   }
 ]
