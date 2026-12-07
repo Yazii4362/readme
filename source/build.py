@@ -226,9 +226,8 @@ def render(path, theme, title, content, *, detail=False):
     if path == "works.html":
         header += ('<div class="view-switch" role="group" aria-label="보기">'
                    '<button type="button" data-works-view="projects" aria-pressed="true">Projects</button>'
-                   '<button type="button" data-works-view="awards" aria-pressed="false">Awards</button>'
-                   # Activities 는 잠시 가려 둔다 — 다시 보이려면 아래 줄의 주석을 푼다
-                   # '<button type="button" data-works-view="local" aria-pressed="false">Activities</button>'
+                   # Awards 버튼 — 나중에 살리려면 아래 주석 해제
+                   # '<button type="button" data-works-view="awards" aria-pressed="false">Awards</button>'
                    '</div>')
     intro = ""
     if path == "index.html":
