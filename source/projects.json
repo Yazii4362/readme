@@ -4,7 +4,7 @@
     "title": "PAIRCHIVE",
     "number": "01",
     "category": "Couple Diary · UX/UI Design",
-    "role": "PO · 서비스 기획 · 브랜딩(로고 디자인) · UX/UI 디자인 · 웹 개발",
+    "role": "PO · 서비스 기획 · UX/UI 디자인 · BI 디자인",
     "rows": [
       [
         "핵심",
@@ -39,7 +39,7 @@
     "oneline": "글을 쓰지 않아도 기록이 쌓이는 커플 링크 다이어리",
     "period": "2026.06 – 2026.07",
     "skills": "Figma · Photoshop · HTML · CSS · Cursor",
-    "result": "프로토타입 제작",
+    "result": "프로토타입 완성 · 학원 은상",
     "note": "4인 팀 프로젝트 · 미출시",
     "team": "팀 프로젝트",
     "contrib": [
@@ -80,7 +80,7 @@
         "title": "결과",
         "text": [
           "4인 팀에서 PO를 맡아 서비스 철학, 핵심 경험, 기능 범위, BI를 정했습니다. 중간 발표와 피치덱도 제가 만들었습니다.",
-          "프로토타입은 React·TypeScript·Supabase로 웹에 올렸고, 학원 프로젝트에서 은상을 받았습니다. 돌아보면 화면보다 문제 정의에 시간을 쓴 프로젝트입니다."
+          "프로토타입은 팀에서 React·TypeScript·Supabase로 웹에 올렸고, 저는 기획과 화면 설계, BI를 맡았습니다. 학원 프로젝트에서 은상을 받았습니다. 돌아보면 화면보다 문제 정의에 시간을 쓴 프로젝트입니다."
         ]
       }
     ]
@@ -200,7 +200,7 @@
     "oneline": "7명이 나눠 만든 페이지를 하나의 브랜드로 묶은 도넛 브랜드 사이트",
     "period": "2026.05 – 2026.06",
     "skills": "Figma · Photoshop · HTML · CSS · Cursor",
-    "result": "",
+    "result": "학원 최우수상",
     "note": "7인 팀 프로젝트",
     "team": "팀 프로젝트",
     "contrib": [
