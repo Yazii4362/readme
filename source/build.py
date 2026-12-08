@@ -240,10 +240,10 @@ def detail_content(project):
         + ('' if n < 3 else 'loading="lazy" ') +
         f'onerror="this.closest(\'figure\').classList.add(\'case-figure--missing\')"></figure>'
         for n in numbers)
-    if project.get("sections"):
-        body_sections = sections_html(project)
-    else:
-        body_sections = f'<section class="detail-section">{figures}</section>'
+    body_sections = sections_html(project) if project.get("sections") else ""
+    if figures and (not project.get("sections") or project.get("images")):
+        # sections 가 있는 프로젝트도 images 장수를 지정했으면 그림 묶음을 뒤에 붙인다
+        body_sections += f'<section class="detail-section">{figures}</section>'
     return f"""<article class="case-study detail-main case-study--scroll case-study--seamless">
   <header class="ov">
     <h1 class="detail-title">{escape(project["title"])}</h1>
