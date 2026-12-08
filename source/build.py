@@ -104,17 +104,52 @@ def works_content(prefix):
 
 
 def gallery_html(prefix):
-    """로컬 프로젝트와 수상 이력의 작은 썸네일 줄. 이미지: images/local/<id>.png, images/awards/<id>.png"""
+    """로컬 프로젝트와 수상 이력의 작은 썸네일 줄. 이미지: images/local/<id>.png, images/awards/<id>.png
+
+    사진 파일이 없는 항목은 <img>를 만들지 않는다(빈 프레임만 남겨 404를 없앤다).
+    """
     data = json.loads((SOURCE / "gallery.json").read_text(encoding="utf-8"))
     def group(key, label, folder):
-        tiles = "".join(
-            f'<li class="mini"><span class="mini-thumb"><img src="{prefix}images/{folder}/{escape(i, quote=True)}.png" alt="" loading="lazy" '
-            f'onerror="this.remove()"></span><strong class="mini-name">{escape(name)}</strong>'
-            f'<span class="mini-note">{escape(note)}</span></li>'
-            for i, name, note in data[key])
+        def tile(i, name, note):
+            src = f"{prefix}images/{folder}/{escape(i, quote=True)}.png"
+            has_image = (ROOT / "images" / folder / f"{i}.png").exists()
+            img = f'<img src="{src}" alt="" loading="lazy">' if has_image else ""
+            return (f'<li class="mini"><span class="mini-thumb">{img}</span>'
+                    f'<strong class="mini-name">{escape(str(name))}</strong>'
+                    f'<span class="mini-note">{escape(str(note))}</span></li>')
+        tiles = "".join(tile(*item) for item in data[key])
         return f'<section class="mini-group mini-group--{key}"><h2 class="mini-title">{label}</h2><ul class="mini-list">{tiles}</ul></section>'
     return ('<div class="mini-gallery">' + group("awards", "Awards", "awards")
             + group("local", "Activities", "local") + '</div>')
+
+
+def _dots(pct):
+    """기여도 5점 도트 미터 (10% 단위는 반쪽 도트로)."""
+    try:
+        value = max(0, min(100, int(round(float(pct)))))
+    except (TypeError, ValueError):
+        value = 0
+    full, remainder = divmod(value, 20)
+    marks = ["on"] * full
+    if remainder >= 10:
+        marks.append("half")
+    marks += [""] * (5 - len(marks))
+    return "".join(f'<i class="{m}"></i>' for m in marks)
+
+
+def contrib_html(project):
+    """기여도: 팀/개인 표시 + 항목별 도트 미터 + 퍼센트."""
+    items = project.get("contrib") or []
+    if not items:
+        return ""
+    team = project.get("team")
+    head = f'<span class="contrib-team">{escape(team)}</span>' if team else ""
+    rows = "".join(
+        f'<span class="contrib-row"><span class="contrib-label">{escape(str(label))}</span>'
+        f'<span class="dots" role="img" aria-label="{escape(str(pct))}%">{_dots(pct)}</span>'
+        f'<span class="contrib-pct">{escape(str(pct))}%</span></span>'
+        for label, pct in items)
+    return f'<span class="contrib">{head}{rows}</span>'
 
 
 def detail_content(project):
@@ -125,18 +160,24 @@ def detail_content(project):
         for n, (label, url) in enumerate(project.get("links", [])))
     point = _row(project, "핵심")
     result_label = "결과물" if _row(project, "결과물") else "성과"
-    result = _row(project, "성과", "결과물")
+    result = project.get("result") or _row(project, "성과", "결과물")
     rest = [[k, v] for k, v in project.get("rows", []) if k not in ("핵심", "성과", "결과물")]
     lead = point or result                      # 맨 위 큰 문장: 핵심(없으면 성과)
     pairs = [["분야", project["category"]]] + ([[result_label, result]] if point else []) + [["역할", project["role"]]] + rest
     meta = "".join(
         f'<div class="ov-item"><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k, v in pairs)
     seam = " case-study--seamless" if project.get("seamless") else ""   # 긴 상세페이지 한 장을 나눠 넣은 경우: 틈 없이 붙인다
-    if project.get("oneline"):              # 개요 → 기여도·기간·역할·스킬(·성과) → 특이사항(가장 작게)
-        rows = [("기여도", project.get("contribution")), ("작업 기간", project.get("period")), ("역할", project.get("role")),
-                ("사용 스킬", project.get("skills")), ("성과", project.get("result"))]
+    if project.get("oneline"):              # 개요 → 기여도(도트)·기간·역할·스킬·결과 → 특이사항(가장 작게)
+        facts = []                          # (라벨, 이미 만들어진 HTML)
+        contribution = contrib_html(project)
+        if contribution:
+            facts.append(("기여도", contribution))
+        for label, value in (("작업 기간", project.get("period")), ("역할", project.get("role")),
+                             ("사용 스킬", project.get("skills")), (result_label, result)):
+            if value:
+                facts.append((label, escape(value)))
         body = (f'<p class="ov-lead">{escape(project["oneline"])}</p><dl class="ov-facts">'
-                + "".join(f'<div class="ov-fact"><dt>{k}</dt><dd>{escape(v)}</dd></div>' for k, v in rows if v) + "</dl>"
+                + "".join(f'<div class="ov-fact"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts) + "</dl>"
                 + (f'<p class="ov-note">{escape(project["note"])}</p>' if project.get("note") else ""))
     elif project.get("points"):               # 간략판: 한 줄 성과(있으면) + 항목 몇 개
         head = f'<p class="ov-lead">{escape(project["headline"])}</p>' if project.get("headline") else ""
@@ -145,12 +186,14 @@ def detail_content(project):
         body = f'<p class="ov-lead">{escape(lead)}</p><dl class="ov-meta">{meta}</dl>'
     count = project.get("images", 3)       # 이미지 장수 (projects.json 의 images)
     ext = project.get("image_ext", "png")
+    numbers = [n for n in range(1, count + 1)
+               if (ROOT / "images" / "projects" / project["slug"] / f"{n:02d}.{ext}").exists()]
     figures = "".join(
         f'<figure class="case-figure">'
         f'<img class="case-img" src="../images/projects/{slug}/{n:02d}.{ext}" alt="{escape(project["title"])} 이미지 {n}" '
         + ('' if n < 3 else 'loading="lazy" ') +
         f'onerror="this.closest(\'figure\').classList.add(\'case-figure--missing\')"></figure>'
-        for n in range(1, count + 1))
+        for n in numbers)
     return f"""<article class="case-study detail-main case-study--scroll case-study--seamless">
   <header class="ov">
     <h1 class="detail-title">{escape(project["title"])}</h1>
@@ -256,7 +299,7 @@ def render(path, theme, title, content, *, detail=False):
     )), encoding="utf-8")
 
 
-VERSION = "20261208c"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
+VERSION = "20261209a"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
 
 
 def _stamp(html):

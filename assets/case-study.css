@@ -883,3 +883,17 @@ html[data-layout="detail"] .ov-note { margin: 0; font: 400 .75rem/1.4 -apple-sys
 html[data-layout="detail"] .ov-note::before { content: '* '; }
 /* 이미지 묶음: 전 프로젝트 틈 없이 */
 html[data-layout="detail"] .case-study--seamless .detail-section { gap: 0; max-width: none; }
+
+/* ── 기여도: 팀/개인 표시 + 항목별 5점 도트 미터 ── */
+html[data-layout="detail"] .contrib { display: grid; gap: 8px; justify-items: start; }
+html[data-layout="detail"] .contrib-team { display: inline-block; padding: 2px 9px 1px; border-radius: 999px; background: color-mix(in srgb, var(--works, #5C6788) 15%, transparent); color: color-mix(in srgb, var(--ink) 80%, transparent); font: 500 .6875rem/1.5 var(--mono); letter-spacing: .06em; }
+html[data-layout="detail"] .contrib-row { display: grid; grid-template-columns: 7.5em max-content max-content; align-items: center; column-gap: 10px; }
+html[data-layout="detail"] .contrib-label { color: var(--ink); }
+html[data-layout="detail"] .dots { display: inline-flex; align-items: center; gap: 4px; }
+html[data-layout="detail"] .dots i { display: block; width: 8px; height: 8px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--ink) 38%, transparent); }
+html[data-layout="detail"] .dots i.on { background: var(--works, #5C6788); border-color: var(--works, #5C6788); }
+html[data-layout="detail"] .dots i.half { border-color: var(--works, #5C6788); background: linear-gradient(90deg, var(--works, #5C6788) 50%, transparent 50%); }
+html[data-layout="detail"] .contrib-pct { font: 600 .8125rem/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  html[data-layout="detail"] .contrib-row { grid-template-columns: 5.5em max-content max-content; column-gap: 8px; }
+}

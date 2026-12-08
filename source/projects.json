@@ -37,11 +37,29 @@
       "프로토타입 제작"
     ],
     "oneline": "커플 간 기록 참여의 비대칭 문제를 해결하는 링크 기반 다이어리",
-    "contribution": "팀 프로젝트 · 기획 100% · UX/UI 디자인 50% · 브랜드 디자인 100% · 바이브코딩 10%",
     "period": "2026.06 – 2026.07",
     "skills": "Figma · Photoshop · HTML · CSS · Cursor",
     "result": "프로토타입 제작",
-    "note": "학원 은상"
+    "note": "학원 은상",
+    "team": "팀 프로젝트",
+    "contrib": [
+      [
+        "기획",
+        100
+      ],
+      [
+        "UX/UI 디자인",
+        50
+      ],
+      [
+        "브랜드 디자인",
+        100
+      ],
+      [
+        "바이브코딩",
+        10
+      ]
+    ]
   },
   {
     "slug": "danggo",
@@ -75,12 +93,17 @@
       "HTML/CSS 구현 경험"
     ],
     "oneline": "반려가족 이동 서비스 댕고(DangGO) 랜딩페이지 디자인",
-    "contribution": "기여도 100%",
     "period": "",
     "skills": "HTML · CSS",
     "result": "",
     "note": "",
-    "thumb": "thumb.webp"
+    "thumb": "thumb.webp",
+    "contrib": [
+      [
+        "전체",
+        100
+      ]
+    ]
   },
   {
     "slug": "poppi",
@@ -119,11 +142,17 @@
       "브랜드 아이덴티티의 디지털 경험 전환"
     ],
     "oneline": "프리미엄 도넛 브랜드 경험 디자인",
-    "contribution": "팀 프로젝트 · 기획 30%",
     "period": "2026.05 – 2026.06",
     "skills": "Figma · Photoshop · HTML · CSS · Cursor",
     "result": "",
-    "note": "학원 최우수상"
+    "note": "학원 최우수상",
+    "team": "팀 프로젝트",
+    "contrib": [
+      [
+        "기획",
+        30
+      ]
+    ]
   },
   {
     "slug": "muda",
@@ -154,7 +183,6 @@
       "성신여대 창업지원사업 선정"
     ],
     "oneline": "감정 기반 AI 음악 추천 일기 앱",
-    "contribution": "",
     "period": "",
     "skills": "",
     "result": "크라우드펀딩 목표 대비 266% 달성 (후원자 62명 · 130만 원 이상)",
@@ -193,11 +221,16 @@
       "제작 기간 2주"
     ],
     "oneline": "양양 로컬 맥주 SWELL 상세페이지 디자인",
-    "contribution": "기여도 100%",
     "period": "2주",
     "skills": "Figma · Photoshop",
     "result": "",
-    "note": ""
+    "note": "",
+    "contrib": [
+      [
+        "전체",
+        100
+      ]
+    ]
   },
   {
     "slug": "bradingo",
@@ -219,6 +252,10 @@
       [
         "▶ Play BRADINGO ↗",
         "https://yazii4362.github.io/BRADINGO-2026/"
+      ],
+      [
+        "GitHub ↗",
+        "https://github.com/Yazii4362/BRADINGO-2026"
       ]
     ],
     "summary": "1인 토이 프로젝트. 5일간 AI 활용 기획·디자인·개발 및 반응형 웹 배포",
@@ -231,10 +268,16 @@
     ],
     "thumb": "thumb.webp",
     "oneline": "AI 도구를 활용해 5일 만에 배포한 반응형 웹",
-    "contribution": "기여도 100% (1인 프로젝트)",
     "period": "5일",
     "skills": "Figma (Community UI 활용) · Cursor AI",
     "result": "",
-    "note": ""
+    "note": "",
+    "team": "1인 프로젝트",
+    "contrib": [
+      [
+        "전체",
+        100
+      ]
+    ]
   }
 ]
