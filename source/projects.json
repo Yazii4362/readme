@@ -59,7 +59,12 @@
         "모바일 앱 UI · 지도 기반 탐색 화면 · 랜딩페이지"
       ]
     ],
-    "links": [],
+    "links": [
+      [
+        "▶ Live Site ↗",
+        "https://yazii4362.github.io/DangGO-responsive/"
+      ]
+    ],
     "summary": "반려동물 이동 서비스 UX/UI 및 랜딩페이지 디자인. 경쟁사 분석 · 포지셔닝 · HTML/CSS 구현",
     "headline": "",
     "points": [
@@ -96,7 +101,7 @@
     "links": [
       [
         "▶ Live Site ↗",
-        "https://poppidonuts.netlify.app/"
+        "https://yazii4362.github.io/readme/poppi-donuts/"
       ],
       [
         "Figma ↗",
