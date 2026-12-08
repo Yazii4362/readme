@@ -318,7 +318,7 @@ PAGE_META = {
         "임예지 프로필 사진"),
     "works.html": (
         "Works — 6개의 프로젝트 | 임예지",
-        "커플 다이어리 PAIRCHIVE, 도넛 브랜드 사이트 POPPI DONUTS, 펫택시 DANGGO, 음악 일기 MUDA, 로컬 맥주 SWELL, 졸업 퀘스트 BRADINGO. 기획·디자인·퍼블리싱 6개 프로젝트.",
+        "커플 링크 아카이브 PAIRCHIVE, 도넛 브랜드 사이트 POPPI DONUTS, 펫택시 DANGGO, 음악 일기 MUDA, 로컬 맥주 SWELL, 졸업 퀘스트 BRADINGO. 기획·디자인·퍼블리싱 6개 프로젝트.",
         "임예지 프로필 사진"),
     "peerreview.html": (
         "Reviews — 함께 일한 사람들이 본 임예지",
@@ -391,7 +391,7 @@ def render(path, theme, title, content, *, detail=False, meta_title=None, meta_d
     )), encoding="utf-8")
 
 
-VERSION = "20261209e"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
+VERSION = "20261209f"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
 
 
 def _stamp(html):
