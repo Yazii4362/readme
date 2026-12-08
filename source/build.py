@@ -347,7 +347,7 @@ def render(path, theme, title, content, *, detail=False):
     )), encoding="utf-8")
 
 
-VERSION = "20261209c"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
+VERSION = "20261209d"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
 
 
 def _stamp(html):
