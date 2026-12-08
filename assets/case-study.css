@@ -961,3 +961,17 @@ html[data-layout="detail"] .case-study--scroll .detail-section--prose .case-quot
 @media (max-width: 809px) {
   html[data-layout="detail"] .case-study--scroll .detail-section--prose { margin-top: clamp(32px, 5vh, 48px); }
 }
+
+/* 전체 화면 두 장을 나란히: 인트로 · 엔딩 (BRADINGO) */
+.case-figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 36px 0;
+  align-items: start;
+}
+.case-figure-grid .case-figure { margin: 0; }
+.case-figure-grid .case-img { width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .case-figure-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}

@@ -144,6 +144,8 @@ html[data-page="main"] .profile-photo { max-width: none; }
 .ab-name, html .memo-title { font: 700 clamp(1.75rem, 4.4vh, 2.5rem)/1.1 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif; letter-spacing: -.03em; color: var(--ab-ink); }
 .ab-lead, html .memo-about-desc { font: 400 .9375rem/1.6 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: var(--ab-ink); }
 .ab-lead mark.hl, html .memo-about-desc mark.hl { font-weight: 700; font-size: 1.0625rem; background: linear-gradient(transparent 55%, rgb(244 128 176 / .42) 55% 94%, transparent 94%); padding: 0 .1em; }
+.ab-intro { margin: 10px 0 0; font: 400 .8125rem/1.65 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif; color: color-mix(in srgb, var(--ab-ink) 82%, transparent); word-break: keep-all; }
+@media (max-width: 900px) { .ab-intro { font-size: .78rem; line-height: 1.7; } }
 
 /* Core Strengths: 번호 · 이름 · 키워드 한 줄 (상자와 알약 없음) */
 .core-list { gap: 12px; }

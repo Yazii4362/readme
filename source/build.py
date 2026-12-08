@@ -38,8 +38,8 @@ MEMO_OVERLAY_HTML = (
 '</div>'
 '<div class="memo-about-intro">'
 '<h4 class="memo-title">임예지</h4>'
-'<p class="memo-about-role">UI/UX Designer</p>'
-'<p class="memo-about-desc"><mark class="hl">생각의 속도로 만듭니다.</mark><br>AI를 손에 익은 도구로 삼아, 떠오른 생각을 빠르게 화면으로 옮깁니다.</p>'
+'<p class="memo-about-role">Web · UI/UX Designer</p>'
+'<p class="memo-about-desc"><mark class="hl">생각의 속도로 만듭니다.</mark><br>서울시립대 도시행정학과를 졸업하고, SeSAC에서 서비스 기획을, 이젠아카데미에서 UX/UI를 배웠습니다.<br>Figma로 설계한 화면을 HTML·CSS로 직접 만들어 배포까지 합니다.</p>'
 '</div>'
 '</div>'
 
@@ -49,7 +49,7 @@ MEMO_OVERLAY_HTML = (
 '</div>'  # memo-overlay
 )
 
-ABOUT_PAGE_HTML = '<div class="about-page"><div class="about-col"><div class="ab-head"><figure class="ab-photo"><span class="ab-tape" aria-hidden="true"></span><img src="./images/author-photo.jpg" width="1085" height="1449" alt="임예지 프로필"></figure><div class="ab-id"><h2 class="ab-name">임예지</h2><p class="ab-role">UI/UX Designer</p><p class="ab-lead"><mark class="hl">생각의 속도로 만듭니다.</mark></p></div></div><section class="ab-sec ab-edu"><h3 class="ab-sec-title">Experience · Education</h3><ul class="edu-list"><li class="edu-row"><strong>이젠아카데미 UX/UI 과정 수료</strong><span>2026.02 – 2026.07</span></li><li class="edu-row"><strong>임팩트스퀘어 로컬부문 인턴</strong><span>2025.06</span></li><li class="edu-row"><strong>서울시립대학교 도시행정학과 졸업</strong><span>2024.02</span></li><li class="edu-row"><strong>SeSAC(새싹) 데이터 드리븐 AI서비스 기획 과정 수료</strong><span>2023.12</span></li></ul></section></div><div class="about-col"><section class="ab-sec ab-focus"><h3 class="ab-sec-title">Focus</h3><ul class="focus-list"><li>Service Planning</li><li>UI/UX Design</li><li>Responsive Web/App</li><li>Brand Experience</li></ul></section><section class="ab-sec ab-core"><h3 class="ab-sec-title">Core Strengths</h3><ul class="core-rings"><li><span class="ring">Product<br>Thinking</span><span class="ring-kr">제품 관점의 사고</span></li><li><span class="ring">Ownership</span><span class="ring-kr">주도성 및 오너십</span></li><li><span class="ring">Problem<br>Solving</span><span class="ring-kr">문제 해결력</span></li></ul></section><section class="ab-sec ab-kit" aria-label="Toolkit"><h3 class="ab-sec-title">Toolkit</h3><div class="kit-rows"><div class="kit-row"><span class="kit-label">Design</span><ul><li title="Figma"><img src="./images/tools/figma.png" alt="Figma" loading="lazy"></li><li title="Adobe Photoshop"><img src="./images/tools/photoshop.png" alt="Adobe Photoshop" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">Development</span><ul><li title="HTML / CSS"><img src="./images/tools/html-css.png" alt="HTML / CSS" loading="lazy"></li><li title="GitHub"><img src="./images/tools/github.png" alt="GitHub" loading="lazy"></li><li title="Vercel v0"><img src="./images/tools/vercel.png" alt="Vercel v0" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">AI / Build</span><ul><li title="ChatGPT"><img src="./images/tools/chatgpt.png" alt="ChatGPT" loading="lazy"></li><li title="Claude"><img src="./images/tools/claude.png" alt="Claude" loading="lazy"></li><li title="Codex"><img src="./images/tools/codex.png" alt="Codex" loading="lazy"></li><li title="Cursor"><img src="./images/tools/cursor.png" alt="Cursor" loading="lazy"></li><li title="Higgsfield"><img src="./images/tools/tool-06.png" alt="Higgsfield" loading="lazy"></li></ul></div></div></section></div></div>'
+ABOUT_PAGE_HTML = '<div class="about-page"><div class="about-col"><div class="ab-head"><figure class="ab-photo"><span class="ab-tape" aria-hidden="true"></span><img src="./images/author-photo.jpg" width="1085" height="1449" alt="임예지 프로필"></figure><div class="ab-id"><h2 class="ab-name">임예지</h2><p class="ab-role">Web · UI/UX Designer</p><p class="ab-lead"><mark class="hl">생각의 속도로 만듭니다.</mark></p><p class="ab-intro">서울시립대 도시행정학과를 졸업하고, SeSAC에서 서비스 기획을, 이젠아카데미에서 UX/UI를 배웠습니다.<br>Figma로 설계한 화면을 HTML·CSS로 직접 만들어 배포까지 합니다.<br>브랜드 웹과 앱 UI를 만드는 디자이너로 일하고 싶습니다.</p></div></div><section class="ab-sec ab-edu"><h3 class="ab-sec-title">Experience · Education</h3><ul class="edu-list"><li class="edu-row"><strong>이젠아카데미 UX/UI 과정 수료</strong><span>2026.02 – 2026.07</span></li><li class="edu-row"><strong>임팩트스퀘어 로컬부문 인턴</strong><span>2025.06</span></li><li class="edu-row"><strong>서울시립대학교 도시행정학과 졸업</strong><span>2024.02</span></li><li class="edu-row"><strong>SeSAC(새싹) 데이터 드리븐 AI서비스 기획 과정 수료</strong><span>2023.12</span></li></ul></section></div><div class="about-col"><section class="ab-sec ab-focus"><h3 class="ab-sec-title">Focus</h3><ul class="focus-list"><li>Service Planning</li><li>UI/UX Design</li><li>Responsive Web/App</li><li>Brand Experience</li></ul></section><section class="ab-sec ab-core"><h3 class="ab-sec-title">Core Strengths</h3><ul class="core-rings"><li><span class="ring">Product<br>Thinking</span><span class="ring-kr">제품 관점의 사고</span></li><li><span class="ring">Ownership</span><span class="ring-kr">주도성 및 오너십</span></li><li><span class="ring">Problem<br>Solving</span><span class="ring-kr">문제 해결력</span></li></ul></section><section class="ab-sec ab-kit" aria-label="Toolkit"><h3 class="ab-sec-title">Toolkit</h3><div class="kit-rows"><div class="kit-row"><span class="kit-label">Design</span><ul><li title="Figma"><img src="./images/tools/figma.png" alt="Figma" loading="lazy"></li><li title="Adobe Photoshop"><img src="./images/tools/photoshop.png" alt="Adobe Photoshop" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">Development</span><ul><li title="HTML / CSS"><img src="./images/tools/html-css.png" alt="HTML / CSS" loading="lazy"></li><li title="GitHub"><img src="./images/tools/github.png" alt="GitHub" loading="lazy"></li><li title="Vercel v0"><img src="./images/tools/vercel.png" alt="Vercel v0" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">AI / Build</span><ul><li title="ChatGPT"><img src="./images/tools/chatgpt.png" alt="ChatGPT" loading="lazy"></li><li title="Claude"><img src="./images/tools/claude.png" alt="Claude" loading="lazy"></li><li title="Codex"><img src="./images/tools/codex.png" alt="Codex" loading="lazy"></li><li title="Cursor"><img src="./images/tools/cursor.png" alt="Cursor" loading="lazy"></li><li title="Higgsfield"><img src="./images/tools/tool-06.png" alt="Higgsfield" loading="lazy"></li></ul></div></div></section></div></div>'
 SPREAD_LEFT_HTML = '<div class="doodles"><p class="doodle d-slogan">생각의 속도로<br>만듭니다.<svg class="d-line" viewBox="0 0 120 14" aria-hidden="true"><path d="M3 8c14-5 24 5 38 0s22-6 36-1 22 3 40-2"/></svg></p><a class="doodle d-works" href="./works.html"><svg class="d-arrow" viewBox="0 0 70 40" aria-hidden="true"><path d="M66 30C50 34 30 30 10 14"/><path d="M8 26 9 13l13 3"/></svg>작업은<br>여기!</a></div>'
 
 CHAPTERS = (
@@ -187,8 +187,13 @@ def sections_html(project):
             cols = " section-list--two" if section.get("list_cols") == 2 else ""
             inner.append(f'<ul class="section-list{cols}">'
                          + "".join(f'<li>{_rich(item)}</li>' for item in section["list"]) + '</ul>')
-        for n, fig in enumerate(section.get("figures", [])):
-            inner.append(_figure(project, fig, lazy=bool(blocks) or n > 0))
+        figs = [_figure(project, fig, lazy=bool(blocks) or n > 0)
+                for n, fig in enumerate(section.get("figures", []))]
+        if figs:
+            if section.get("grid"):
+                inner.append('<div class="case-figure-grid">' + "".join(figs) + "</div>")
+            else:
+                inner.extend(figs)
         if section.get("quote"):
             inner.append(f'<blockquote class="case-quote">{_rich(section["quote"])}</blockquote>')
         kind = " detail-section--figures" if section.get("figures") and not section.get("text") else ""
@@ -300,8 +305,41 @@ def liquid_title(text: str) -> str:
     )
 
 
-def render(path, theme, title, content, *, detail=False):
+SITE_URL = "https://yazii4362.github.io/readme/"
+SITE_DEFAULT_OG = SITE_URL + "images/author-photo.jpg"
+PAGE_META = {
+    "index.html": (
+        "임예지 · Web · UI/UX Designer 포트폴리오",
+        "기획부터 디자인, 퍼블리싱까지 한 사람이 끝까지. PAIRCHIVE·POPPI DONUTS·DANGGO·MUDA·SWELL·BRADINGO 6개 프로젝트를 담은 임예지의 웹 포트폴리오.",
+        "임예지 프로필 사진"),
+    "about.html": (
+        "About — 임예지 | Web · UI/UX Designer",
+        "서울시립대 도시행정학과 졸업, SeSAC 데이터 기반 서비스 기획, 이젠아카데미 UX/UI 수료. Figma로 설계하고 HTML·CSS로 직접 구현하는 신입 웹·UI/UX 디자이너 임예지입니다.",
+        "임예지 프로필 사진"),
+    "works.html": (
+        "Works — 6개의 프로젝트 | 임예지",
+        "커플 다이어리 PAIRCHIVE, 도넛 브랜드 사이트 POPPI DONUTS, 펫택시 DANGGO, 음악 일기 MUDA, 로컬 맥주 SWELL, 졸업 퀘스트 BRADINGO. 기획·디자인·퍼블리싱 6개 프로젝트.",
+        "임예지 프로필 사진"),
+    "peerreview.html": (
+        "Reviews — 함께 일한 사람들이 본 임예지",
+        "팀 프로젝트에서 함께한 동료들이 남긴 임예지의 협업·소통·실행력에 대한 리뷰.",
+        "임예지 프로필 사진"),
+    "contact.html": (
+        "Contact — 임예지 | Web · UI/UX Designer",
+        "신입 웹디자이너 · 앱·웹 UI/UX 디자이너 지원 포트폴리오. 이메일과 GitHub로 연락할 수 있습니다.",
+        "임예지 프로필 사진"),
+}
+
+
+def render(path, theme, title, content, *, detail=False, meta_title=None, meta_description=None, og_image=None, og_type="website"):
     prefix = "../" if detail else "./"
+    if meta_title is None or meta_description is None:
+        page_title, page_desc, page_alt = PAGE_META.get(path, (title, "", "임예지 프로필 사진"))
+        meta_title = meta_title or page_title
+        meta_description = meta_description or page_desc
+        og_image_alt = page_alt
+    else:
+        og_image_alt = "프로젝트 대표 이미지"
     nav = navigation(theme, prefix) + "\n      " + navigation(theme, prefix, mobile=True)
     if detail:
         heading = re.search(r"<h1\b[^>]*>.*?</h1>", content, re.DOTALL)
@@ -341,13 +379,19 @@ def render(path, theme, title, content, *, detail=False):
     destination.write_text(_stamp(SHELL.substitute(
         theme=theme, title=escape(title, quote=True), prefix=prefix, nav=nav, page_kind="detail" if detail else theme,
         header=header, content=content, intro=intro, page_turn=page_turn,
+        meta_title=escape(meta_title or title, quote=True),
+        meta_description=escape(meta_description or "", quote=True),
+        canonical=escape(SITE_URL + ("" if path == "index.html" else path), quote=True),
+        og_type=og_type,
+        og_image=escape(og_image or SITE_DEFAULT_OG, quote=True),
+        og_image_alt=escape(og_image_alt, quote=True),
         spread=SPREAD_LEFT_HTML if path == "index.html" else "",
         about_clip="",
         memo_overlay="",
     )), encoding="utf-8")
 
 
-VERSION = "20261209d"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
+VERSION = "20261209e"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
 
 
 def _stamp(html):
@@ -368,5 +412,10 @@ if __name__ == "__main__":
         body = works_content("./") if path == "works" else ABOUT_PAGE_HTML if path == "about" else fragment(path)
         render("index.html" if path == "main" else path + ".html", path, heading, body)
     for project in PROJECTS:
+        category = project.get("category", "").strip()
         render("work/" + project["slug"] + ".html", "works", project["title"],
-               detail_content(project), detail=True)
+               detail_content(project), detail=True,
+               meta_title=f'{project["title"]} — {category} | 임예지' if category else f'{project["title"]} | 임예지',
+               meta_description=project.get("summary", ""),
+               og_image=SITE_URL + f'images/projects/{project["slug"]}/{project.get("thumb", "thumb.webp")}',
+               og_type="article")
