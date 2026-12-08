@@ -152,8 +152,54 @@ def contrib_html(project):
     return f'<span class="contrib">{head}{rows}</span>'
 
 
+def _rich(text):
+    """문단 문자열: HTML은 escape하고 **강조**만 <strong>으로."""
+    parts = escape(str(text)).split("**")
+    return "".join(f"<strong>{p}</strong>" if i % 2 else p for i, p in enumerate(parts))
+
+
+def _figure(project, fig, lazy=True):
+    """섹션 안의 그림. 파일이 없으면 아무것도 그리지 않는다(404 방지)."""
+    slug = project["slug"]
+    src = fig["src"]
+    if not (ROOT / "images" / "projects" / slug / src).exists():
+        return ""
+    alt = escape(fig.get("alt", ""))
+    caption = fig.get("caption")
+    cap = f'<figcaption>{_rich(caption)}</figcaption>' if caption else ""
+    return (f'<figure class="case-figure"><img class="case-img" '
+            f'src="../images/projects/{escape(slug, quote=True)}/{escape(src, quote=True)}" alt="{alt}" '
+            + ('loading="lazy" ' if lazy else '')
+            + 'onerror="this.closest(\'figure\').classList.add(\'case-figure--missing\')">'
+            + cap + '</figure>')
+
+
+def sections_html(project):
+    """projects.json 의 sections: 짧은 문단·목록·그림으로 이루어진 본문."""
+    blocks = []
+    for section in project.get("sections", []):
+        inner = []
+        if section.get("label"):
+            inner.append(f'<p class="section-label-inline">{_rich(section["label"])}</p>')
+        for para in section.get("text", []):
+            inner.append(f'<p class="section-text">{_rich(para)}</p>')
+        if section.get("list"):
+            cols = " section-list--two" if section.get("list_cols") == 2 else ""
+            inner.append(f'<ul class="section-list{cols}">'
+                         + "".join(f'<li>{_rich(item)}</li>' for item in section["list"]) + '</ul>')
+        for n, fig in enumerate(section.get("figures", [])):
+            inner.append(_figure(project, fig, lazy=bool(blocks) or n > 0))
+        if section.get("quote"):
+            inner.append(f'<blockquote class="case-quote">{_rich(section["quote"])}</blockquote>')
+        kind = " detail-section--figures" if section.get("figures") and not section.get("text") else ""
+        blocks.append(f'<section class="detail-section detail-section--prose{kind}">'
+                      f'<h2 class="section-title">{_rich(section["title"])}</h2>'
+                      f'<div class="section-content">{"".join(inner)}</div></section>')
+    return "".join(blocks)
+
+
 def detail_content(project):
-    """상세 페이지(간략판). 자세한 내용은 images/projects/<slug>/01~03.png 이미지로 넣는다."""
+    """상세 페이지. sections 가 있으면 그 본문을, 없으면 01~03 이미지 묶음을 그린다."""
     slug = escape(project["slug"], quote=True)
     links = "".join(
         f'<a class="project-link-badge project-link-badge--{"primary" if n == 0 else "secondary"}" href="{escape(url, quote=True)}" target="_blank" rel="noopener">{escape(label)}</a>'
@@ -194,6 +240,10 @@ def detail_content(project):
         + ('' if n < 3 else 'loading="lazy" ') +
         f'onerror="this.closest(\'figure\').classList.add(\'case-figure--missing\')"></figure>'
         for n in numbers)
+    if project.get("sections"):
+        body_sections = sections_html(project)
+    else:
+        body_sections = f'<section class="detail-section">{figures}</section>'
     return f"""<article class="case-study detail-main case-study--scroll case-study--seamless">
   <header class="ov">
     <h1 class="detail-title">{escape(project["title"])}</h1>
@@ -203,9 +253,7 @@ def detail_content(project):
       {f'<div class="project-links">{links}</div>' if links else ''}
     </div>
   </header>
-  <section class="detail-section">
-    {figures}
-  </section>
+  {body_sections}
 </article>"""
 
 
@@ -299,7 +347,7 @@ def render(path, theme, title, content, *, detail=False):
     )), encoding="utf-8")
 
 
-VERSION = "20261209b"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
+VERSION = "20261209c"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
 
 
 def _stamp(html):
