@@ -314,7 +314,7 @@ PAGE_META = {
         "임예지 프로필 사진"),
     "about.html": (
         "About — 임예지 | 웹·UI/UX 디자이너",
-        "서울시립대 도시행정학과 졸업, SeSAC 데이터 드리봄 AI서비스 기획, 이젠아카데미 UX/UI 수료. Figma로 설계하고 HTML·CSS로 직접 구현하는 신입 웹·UI/UX 디자이너 임예지입니다.",
+        "서울시립대 도시행정학과 졸업, SeSAC 데이터 드리븐 AI서비스 기획, 이젠아카데미 UX/UI 수료. Figma로 설계하고 HTML·CSS로 직접 구현하는 신입 웹·UI/UX 디자이너 임예지입니다.",
         "임예지 프로필 사진"),
     "works.html": (
         "Works — 프로젝트 6개 | 임예지",
@@ -391,7 +391,7 @@ def render(path, theme, title, content, *, detail=False, meta_title=None, meta_d
     )), encoding="utf-8")
 
 
-VERSION = "20261211b"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
+VERSION = "20261211c"   # 고칠 때마다 바꾸면 브라우저가 예전 CSS·JS·이미지를 다시 쓰지 않는다
 
 
 def _stamp(html):
