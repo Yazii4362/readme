@@ -174,6 +174,33 @@ def _figure(project, fig, lazy=True):
             + cap + '</figure>')
 
 
+def node_rows_html(project, section):
+    """모바일 노드별 캡처 로우: [노드명 · 문제/해결(또는 기획/설계) · 콘텐츠] + 화면 캡처."""
+    slug = escape(project["slug"], quote=True)
+    rows = []
+    for item in section.get("nodes") or []:
+        shots = []
+        for shot in item.get("shots", []):
+            src = shot["src"] if isinstance(shot, dict) else shot
+            alt = shot.get("alt", "") if isinstance(shot, dict) else ""
+            if not (ROOT / "images" / "projects" / project["slug"] / src).exists():
+                continue
+            shots.append(f'<li class="node-shot"><img src="../images/projects/{slug}/{escape(src, quote=True)}" '
+                         f'alt="{escape(alt)}" loading="lazy" width="700" height="1515"></li>')
+        if not shots:
+            continue
+        facts = "".join(
+            f'<div><dt>{escape(str(k))}</dt><dd>{_rich(v)}</dd></div>' for k, v in item.get("facts", []))
+        tag = f'<span class="node-tag">{escape(item["tag"])}</span>' if item.get("tag") else ""
+        rows.append(f'<li class="node-row">'
+                    f'<div class="node-copy"><p class="node-head"><span class="node-no">{escape(item["no"])}</span>'
+                    f'<span class="node-name">{escape(item["name"])}</span>{tag}</p>'
+                    f'<dl class="node-facts">{facts}</dl></div>'
+                    f'<ul class="node-shots node-shots--{min(len(shots), 2)}">{"".join(shots)}</ul>'
+                    f'</li>')
+    return '<ol class="node-rows">' + "".join(rows) + '</ol>'
+
+
 def sections_html(project):
     """projects.json 의 sections: 짧은 문단·목록·그림으로 이루어진 본문."""
     blocks = []
@@ -194,9 +221,12 @@ def sections_html(project):
                 inner.append('<div class="case-figure-grid">' + "".join(figs) + "</div>")
             else:
                 inner.extend(figs)
+        if section.get("nodes"):
+            inner.append(node_rows_html(project, section))
         if section.get("quote"):
             inner.append(f'<blockquote class="case-quote">{_rich(section["quote"])}</blockquote>')
-        kind = " detail-section--figures" if section.get("figures") and not section.get("text") else ""
+        kind = " detail-section--nodes" if section.get("nodes") else (
+            " detail-section--figures" if section.get("figures") and not section.get("text") else "")
         blocks.append(f'<section class="detail-section detail-section--prose{kind}">'
                       f'<h2 class="section-title">{_rich(section["title"])}</h2>'
                       f'<div class="section-content">{"".join(inner)}</div></section>')
