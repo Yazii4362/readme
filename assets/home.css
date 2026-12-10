@@ -38,9 +38,12 @@ html[data-page="main"] .home .hero-slogan { margin: 0; font-size: clamp(2.2rem, 
 }
 html[data-page="main"] .page-turn-label { display: none; }
 
-/* ── About ── */
-html[data-layout="about"] .folder-scroll { display: flex; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
-.about-page { width: 100%; min-width: 0; box-sizing: border-box; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 5.5fr) minmax(0, 6fr); column-gap: clamp(20px, 4.5cqi, 48px); align-items: start; color: #1B1718; padding: 4px 4px 16px; }
+/* ── About ──
+   본문은 flex 로 늘리지 않고 보통 흐름(block)으로 쌓는다.
+   iOS Safari(WebKit)에서 flex item 의 폭이 0 으로 풀리며 본문이 오른쪽 끝으로
+   밀리던 문제가 있어, 부모 폭에 의존하는 flex/align-self 계산을 쓰지 않는다. */
+html[data-layout="about"] .folder-scroll { display: block; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.about-page { width: auto; max-width: 100%; min-width: 0; box-sizing: border-box; flex: none; min-height: 0; display: grid; grid-template-columns: minmax(0, 5.5fr) minmax(0, 6fr); column-gap: clamp(20px, 4.5cqi, 48px); align-items: start; color: #1B1718; padding: 4px 4px 16px; }
 .about-col { display: grid; gap: clamp(14px, 2.4vh, 24px); align-content: start; min-width: 0; }
 .about-page .ab-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; gap: 14px; justify-items: start; margin: 0; min-width: 0; }
 .about-page .ab-id { min-width: 0; max-width: 100%; }
@@ -62,8 +65,8 @@ html[data-page="about"] .folder-paper { background-image: url(./paper/grain.svg)
   .about-page .proc-list li { grid-template-columns: auto auto; }
 }
 @media (max-width: 809px) {
-  html[data-layout="about"] .folder-scroll { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .about-page { flex: none; grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding: 2px 2px 16px; }
+  html[data-layout="about"] .folder-scroll { overflow-y: auto; overflow-x: hidden; }
+  .about-page { grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding: 2px 2px 16px; }
   .about-col { gap: 16px; }
   .about-page .ab-head { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; }
   .about-page .ab-photo { height: clamp(88px, 14vh, 120px); }
@@ -422,7 +425,7 @@ html[data-page="contact"] #folder-scroll a[href^="mailto:"]::after, html[data-pa
    아주 낮은 화면(예: 667px)에서는 넘치는 만큼만 자연스럽게 스크롤된다. */
 @media (max-width: 600px) {
   html[data-layout="about"] .folder-scroll { padding-bottom: 2px; }
-  .about-page { align-self: flex-start; row-gap: 10px; padding: 2px 2px 14px; }
+  .about-page { row-gap: 10px; padding: 2px 2px 14px; }
   .about-col { gap: 10px; }
   .about-page .ab-sec { padding-top: 8px; gap: 7px; }
   .about-page .ab-head { column-gap: 12px; gap: 8px; }
