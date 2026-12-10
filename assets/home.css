@@ -40,9 +40,11 @@ html[data-page="main"] .page-turn-label { display: none; }
 
 /* ── About ── */
 html[data-layout="about"] .folder-scroll { display: flex; overflow: hidden; scrollbar-width: none; }
-.about-page { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(24px, 6cqi, 56px); align-items: start; color: #1B1718; padding: 4px 4px 16px; }
+.about-page { width: 100%; min-width: 0; box-sizing: border-box; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 5.5fr) minmax(0, 6fr); column-gap: clamp(20px, 4.5cqi, 48px); align-items: start; color: #1B1718; padding: 4px 4px 16px; }
 .about-col { display: grid; gap: clamp(16px, 3.2vh, 32px); align-content: start; min-width: 0; }
-.about-page .ab-head { display: grid; gap: 16px; justify-items: start; margin: 0; }
+.about-page .ab-head { display: grid; gap: 14px; justify-items: start; margin: 0; min-width: 0; }
+.about-page .ab-id { min-width: 0; max-width: 100%; }
+.about-page .ab-role { font-size: clamp(.65rem, 1.15cqi, .75rem); letter-spacing: .1em; }
 .about-page .ab-photo { height: clamp(110px, 22vh, 200px); aspect-ratio: 3 / 4; margin: 0; filter: drop-shadow(0 4px 8px rgb(0 0 0 / .18)); position: relative; }
 .about-page .ab-photo img { width: 100%; height: 100%; }
 .about-page .ab-name { margin: 0 0 4px; }
@@ -60,20 +62,22 @@ html[data-page="about"] .folder-paper { background-image: url(./paper/grain.svg)
   .about-page .proc-list li { grid-template-columns: auto auto; }
 }
 @media (max-width: 809px) {
-  .about-page { grid-template-columns: 1fr; row-gap: clamp(10px, 2vh, 20px); }
-  .about-col { gap: clamp(10px, 2vh, 20px); }
-  .about-page .ab-head { grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; }
-  .about-page .ab-photo { height: clamp(84px, 14vh, 130px); }
-  .about-page .ab-lead { max-width: none; margin-top: 8px; font-size: .875rem; }
+  html[data-layout="about"] .folder-scroll { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .about-page { flex: none; grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding: 2px 2px 16px; }
+  .about-col { gap: 16px; }
+  .about-page .ab-head { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; }
+  .about-page .ab-photo { height: clamp(88px, 14vh, 120px); }
+  .about-page .ab-role { font-size: .6875rem; letter-spacing: .08em; }
+  .about-page .ab-lead { max-width: none; margin-top: 6px; font-size: .875rem; }
   .about-page .ab-lead br { display: none; }
-  .about-page .ab-sec { padding-top: clamp(8px, 1.6vh, 16px); gap: clamp(6px, 1.2vh, 12px); }
-  .about-page .core-list, .about-page .proc-list, .about-page .kit-rows { gap: clamp(4px, 1vh, 12px); }
+  .about-page .ab-intro { margin-top: 6px; font-size: .78rem; line-height: 1.55; }
+  .about-page .ab-sec { padding-top: 12px; gap: 10px; }
+  .about-page .core-list, .about-page .proc-list, .about-page .kit-rows { gap: 8px; }
   .about-page .proc-list p { display: none; }
   .about-page .proc-list { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 20px; }
   .about-page .proc-list li { grid-template-columns: auto auto; }
-  .about-page .kit-row { grid-template-columns: 6.5rem auto; }
-  .about-page .kit-row img { height: clamp(20px, 3.2vh, 28px); }
-  .about-page .core-kr { display: none; }
+  .about-page .kit-row { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .about-page .kit-row img { height: 22px; }
 }
 @media (max-width: 809px) and (max-height: 720px) { .about-page .core-keys { display: none; } }
 
@@ -311,12 +315,12 @@ html[data-layout="works"] .project-cover:has(.project-thumb) .cover-name { visib
 .about-page .focus-list li + li::before { content: none; }
 .about-page .ab-links { flex-direction: column; gap: 0; }
 @media (max-width: 809px) {
-  .about-page .kit-row img { height: 22px; } .about-page .kit-row ul { gap: 8px; flex-wrap: nowrap; } .about-page .kit-rows { gap: 4px; }
+  .about-page .kit-row img { height: 22px; } .about-page .kit-row ul { gap: 8px; flex-wrap: wrap; } .about-page .kit-rows { gap: 8px; }
   .about-page .ab-links { flex-direction: row; gap: 0 16px; }
 }
 @media (min-width: 810px) and (max-height: 800px) {
-  .about-page .ab-head { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; }
-  .about-page .ab-photo { height: 104px; }
+  .about-page .ab-head { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; }
+  .about-page .ab-photo { height: 96px; }
   .about-page .ab-lead { margin-top: 6px; font-size: .8125rem; line-height: 1.5; }
   .about-col { gap: 12px; }
 }
@@ -375,9 +379,9 @@ html[data-layout="works"] .cover-acts { z-index: 2; }
 html, body { overflow: hidden; overscroll-behavior: none; }
 
 /* About: 이력 (최근 순, 이름 + 시기 한 줄씩) */
-.about-page .edu-list { display: grid; gap: clamp(4px, 1vh, 10px); }
-.about-page .edu-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin: 0; }
-.about-page .edu-row strong { font: 500 clamp(.8125rem, 1.8vh, .9375rem)/1.4 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif; color: var(--ab-ink); word-break: keep-all; }
+.about-page .edu-list { display: grid; gap: clamp(6px, 1.1vh, 10px); }
+.about-page .edu-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; margin: 0; }
+.about-page .edu-row strong { font: 500 clamp(.8125rem, 1.7vh, .9375rem)/1.4 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif; color: var(--ab-ink); word-break: keep-all; min-width: 0; }
 .about-page .edu-row span { white-space: nowrap; }
 
 /* 아주 작은 휴대폰 (320×568 급) */
@@ -387,33 +391,27 @@ html, body { overflow: hidden; overscroll-behavior: none; }
   html[data-page="main"] .home .hero-slogan { font-size: 1.75rem; }
   .home-intro { font-size: .875rem; line-height: 1.45; }
   html .home-cta img { width: 52px; }
-  .about-page .ab-kit { display: none; }
-  .about-page .ring { width: 60px; font-size: .625rem; }
-  .about-page .ring-kr { display: none; }
 }
 .about-page .about-col > .ab-sec:first-child { border-top: 0; padding-top: 0; }
 @media (max-width: 809px) {
-  .about-page .about-col > .ab-sec:first-child { border-top: 1px solid var(--ab-line); padding-top: clamp(8px, 1.6vh, 16px); }
+  .about-page .about-col > .ab-sec:first-child { border-top: 1px solid var(--ab-line); padding-top: 12px; }
   .about-page .edu-row strong { font-size: .8125rem; }
-  .about-page .edu-list { gap: 3px; }
-  .about-page .ring { width: clamp(60px, 9vh, 84px); font-size: .6875rem; }
-  .about-page .core-rings { gap: 4px 10px; } .about-page .core-rings li { gap: 4px; }
+  .about-page .edu-list { gap: 6px; }
+  .about-page .core-rings { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; justify-items: center; gap: 8px; }
+  .about-page .core-rings li { gap: 6px; }
+  .about-page .ring { width: clamp(68px, 21vw, 96px); font-size: clamp(.6875rem, 2.8vw, .8125rem); }
+  .about-page .ring-kr { font-size: clamp(.65rem, 2.6vw, .75rem); }
+  .about-page .focus-list { font-size: .875rem; }
 }
-@media (max-width: 809px) and (max-height: 900px) { .about-page .ring-kr { display: none; } .about-page .core-flow { display: none; } .about-page .focus-list { font-size: .8125rem; } }
-@media (max-width: 809px) and (max-height: 700px) { .about-page .ab-focus { display: none !important; } .about-page .ring { width: 56px; font-size: .625rem; } }
-@media (max-width: 809px) and (max-height: 600px) { .about-page .ab-core { display: none; } .about-page .ab-kit { display: grid; } .about-page .edu-row strong { font-size: .75rem; } }
-@media (min-width: 810px) and (max-height: 900px) { .about-page .ring { width: clamp(72px, 11vh, 96px); } .about-page .edu-list { gap: 4px; } }
+@media (min-width: 810px) and (max-height: 900px) { .about-page .ring { width: clamp(72px, 11vh, 96px); } .about-page .edu-list { gap: 6px; } }
 
-/* Reviews: 두 건 — 위아래로 전체 폭 */
-.pr-grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, auto) minmax(0, auto); }
+/* Reviews: 위아래로 전체 폭 (상단 짧은 리뷰 둘, 하단 긴 리뷰) */
+.pr-grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, auto) minmax(0, auto) minmax(0, auto); }
 .pr-card:nth-child(2) { grid-row: auto; grid-column: 1 / -1; }
-@media (max-width: 699px) { .pr-grid { grid-template-rows: minmax(0, 1fr) auto; } }
-.about-page .ring { min-width: 60px; }
-@media (max-width: 809px) and (max-height: 700px) { .about-page .ring { width: 62px; font-size: .6875rem; } }
-@media (max-width: 809px) and (max-height: 600px) { .about-page .ring { font-size: .6875rem; } }
+@media (max-width: 699px) { .pr-grid { grid-template-rows: auto auto minmax(0, 1fr); } }
 
 /* Contact: 링크 누르는 영역을 44px 이상으로 (보이는 크기는 그대로) */
 html[data-page="contact"] #folder-scroll a[href^="mailto:"], html[data-page="contact"] #folder-scroll a[href*="github.com"] { position: relative; }
 html[data-page="contact"] #folder-scroll a[href^="mailto:"]::after, html[data-page="contact"] #folder-scroll a[href*="github.com"]::after { content: ''; position: absolute; left: -8px; right: -8px; top: 50%; height: 44px; transform: translateY(-50%); }
-@media (max-width: 340px) { .about-page .kit-row { grid-template-columns: 5.6rem minmax(0, 1fr); } .about-page .kit-row img { height: 18px; } .about-page .kit-row ul { gap: 6px; } }
-@media (max-width: 809px) and (max-height: 700px) { .about-page .ab-lead { display: block; } }
+@media (max-width: 340px) { .about-page .kit-row { grid-template-columns: 5rem minmax(0, 1fr); } .about-page .kit-row img { height: 18px; } .about-page .kit-row ul { gap: 6px; } }
+@media (max-width: 809px) and (max-height: 700px) { .about-page .ab-lead { display: block; } .about-page .ab-focus { display: grid !important; } }

@@ -34,9 +34,11 @@
   const KEY = 'portfolio:intro';
   const root = document.documentElement;
   const isMain = root.dataset.page === 'main';
+  const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  const isReload = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
   let played = false;
   try { played = !!sessionStorage.getItem(KEY); sessionStorage.setItem(KEY, 'played'); } catch { /* 저장소가 막혀 있어도 계속 */ }
-  if (!isMain || played || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!isMain || (!isReload && played) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const base = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
   const NS = 'http://www.w3.org/2000/svg';
