@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>모바일 진단 — About · Intro</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 10px 12px 40px; background: #111; color: #fff;
+         font: 13px/1.45 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 15px; letter-spacing: -.01em; }
+  h2 { margin: 16px 0 5px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8c9; }
+  table { border-collapse: collapse; width: 100%; font: 12px/1.42 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  td { padding: 2px 4px; vertical-align: top; border-bottom: 1px solid #262626; }
+  td:first-child { color: #98a; white-space: nowrap; padding-right: 8px; }
+  .ok { color: #6f6; font-weight: 700; }
+  .bad { color: #f77; font-weight: 700; }
+  .verdict { margin: 6px 0 0; padding: 7px 9px; border-radius: 7px; font-size: 13px; font-weight: 700; }
+  .verdict.ok { background: #123a12; color: #9f9; }
+  .verdict.bad { background: #3a1212; color: #f99; }
+  iframe { border: 1px solid #333; display: block; width: 100%; height: 210px; background: #000; }
+  .note { color: #8a8a8a; font-size: 11px; margin: 4px 0 0; }
+</style>
+</head>
+<body>
+<h1>모바일 진단 — About · Intro</h1>
+<p class="note">이 화면을 그대로 캡처해서 보내 주세요. 위에서부터 읽으면 원인이 확정됩니다.</p>
+
+<h2>1. 지금 이 기기</h2>
+<table id="dev"></table>
+
+<h2>2. 이 페이지가 실제로 받은 CSS</h2>
+<table id="css"></table>
+
+<h2>3. about.html을 이 기기 폭에서 직접 열어 본 값</h2>
+<table id="ta"><tr><td>측정 중…</td><td></td></tr></table>
+
+<h2>4. 같은 구조를 이 페이지에서 다시 만들어 본 값</h2>
+<table id="tl"></table>
+
+<div id="host" style="position:absolute;left:-9999px;width:100%"></div>
+<iframe id="frame" title="about.html 미리보기"></iframe>
+<p class="note">아래는 about.html입니다. 여기서도 본문이 오른쪽으로 밀리면 위 숫자와 함께 원인이 확정됩니다.</p>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const box = (el) => {
+  if (!el) return '없음';
+  const r = el.getBoundingClientRect();
+  return `${Math.round(r.x)},${Math.round(r.y)} · ${Math.round(r.width)}×${Math.round(r.height)}`;
+};
+const cs = (el, p) => el ? getComputedStyle(el)[p] : '없음';
+const row = (k, v, cls = '') => `<tr><td>${k}</td><td class="${cls}">${v}</td></tr>`;
+
+$('dev').innerHTML = (() => {
+  const vv = window.visualViewport;
+  return [
+    row('innerWidth×Height', innerWidth + '×' + innerHeight),
+    row('visualViewport', vv ? `${Math.round(vv.width)}×${Math.round(vv.height)} · scale=${vv.scale}` : '없음'),
+    row('documentElement', document.documentElement.clientWidth + '×' + document.documentElement.clientHeight),
+    row('screen / dpr', screen.width + '×' + screen.height + ' / ' + devicePixelRatio),
+    row('userAgent', navigator.userAgent),
+  ].join('');
+})();
+
+$('css').innerHTML = [...document.styleSheets].map((s) => {
+  const name = s.href ? s.href.split('/').slice(-1)[0] : 'inline';
+  let n = '?';
+  try { n = s.cssRules.length; } catch (e) { n = '가져올 수 없음'; }
+  return row('link', name + ' · 규칙 ' + n + '개');
+}).join('');
+
+/* 같은 구조를 이 페이지 안에서 재현: 종이(container) → 스크롤 → 본문 그리드 */
+$('host').innerHTML =
+  '<div id="l1" style="display:flex;flex-direction:column;width:100%;min-width:0;padding:10px;container-type:inline-size;background:#223">'
+  + '<div id="l2" style="display:flex;min-width:0;overflow:hidden">'
+  + '<div id="l3" style="display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;min-height:40px;background:#334">'
+  + '<span id="l4" style="display:block;min-width:0">재현</span></div></div></div>';
+$('tl').innerHTML = (() => {
+  const w = (id) => Math.round($(id).getBoundingClientRect().width);
+  return [
+    row('① 종이 폭', w('l1') + 'px'),
+    row('② 스크롤 폭', w('l2') + 'px'),
+    row('③ 본문 grid 폭', w('l3') + 'px', w('l3') > 100 ? 'ok' : 'bad'),
+    row('④ 텍스트 폭', w('l4') + 'px'),
+    row('해석', w('l3') > 100 ? '구조 자체는 정상' : '이 기기에서 grid 폭이 0으로 붕괴', w('l3') > 100 ? 'ok' : 'bad'),
+  ].join('');
+})();
+
+const frame = $('frame');
+frame.addEventListener('load', () => {
+  try {
+    const win = frame.contentWindow, d = win.document;
+    const paper = d.querySelector('.folder-paper');
+    if (!paper) throw new Error('about.html 구조를 찾지 못함');
+    const scroll = d.querySelector('.folder-scroll');
+    const page = d.querySelector('.about-page');
+    const col = d.querySelector('.about-col');
+    const scrollW = scroll.getBoundingClientRect().width;
+    const pageW = page.getBoundingClientRect().width;
+    const good = pageW > scrollW * 0.6;
+    $('ta').innerHTML = [
+      row('뷰포트', win.innerWidth + '×' + win.innerHeight),
+      row('종이 .folder-paper', box(paper) + ' · container-type=' + cs(paper, 'containerType')),
+      row('스크롤 .folder-scroll', box(scroll) + ' · display=' + cs(scroll, 'display')),
+      row('본문 .about-page', box(page) + ' · width=' + cs(page, 'width'), good ? 'ok' : 'bad'),
+      row('컬럼 .about-col', box(col)),
+      row('grid-template-columns', cs(page, 'gridTemplateColumns')),
+      row('판정', good ? '정상 ' + Math.round(pageW) + 'px' : '붕괴 ' + Math.round(pageW) + 'px', good ? 'ok' : 'bad'),
+    ].join('');
+    const v = document.createElement('p');
+    v.className = 'verdict ' + (good ? 'ok' : 'bad');
+    v.textContent = good ? '✔ 이 기기에서는 About 본문이 정상 폭으로 나옵니다'
+                         : '✖ 이 기기에서 About 본문 폭이 무너집니다 (위 숫자 참고)';
+    $('ta').after(v);
+  } catch (e) {
+    $('ta').innerHTML = row('오류', e.message, 'bad');
+  }
+});
+frame.src = './about.html?diag=' + Date.now();
+</script>
+</body>
+</html>
