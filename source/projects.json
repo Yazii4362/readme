@@ -4,7 +4,7 @@
     "title": "PAIRCHIVE",
     "number": "01",
     "category": "Couple Archive · UX/UI Design",
-    "role": "PO · 서비스 기획 · UX/UI 디자인 · BI 디자인",
+    "role": "서비스 기획 100%, 디자인·퍼블리싱 소량 기여",
     "rows": [
       [
         "핵심",
@@ -37,7 +37,7 @@
       "프로토타입 제작"
     ],
     "oneline": "글을 쓰지 않아도 링크와 리액션만으로 기록이 쌓이는 커플 아카이브",
-    "period": "2026.06 – 2026.07",
+    "period": "2026.06 – 2026.07 · 약 2주",
     "skills": "Figma · Photoshop · HTML · CSS · Cursor",
     "result": "프로토타입 완성 · 학원 은상",
     "note": "4인 팀 프로젝트 · 미출시",
@@ -89,7 +89,7 @@
     "slug": "danggo",
     "title": "DANGGO",
     "number": "02",
-    "category": "Pet Mobility · UX/UI · Brand Experience",
+    "category": "Detail Page · Landing / Responsive Web",
     "role": "서비스 기획 · 브랜드 디자인 · UX/UI · 퍼블리싱",
     "rows": [
       [
@@ -98,7 +98,7 @@
       ],
       [
         "결과물",
-        "모바일 앱 UI · 지도 기반 탐색 화면 · 랜딩페이지"
+        "지도 기반 탐색 화면 · 랜딩페이지"
       ]
     ],
     "links": [
@@ -113,7 +113,7 @@
       "반려가족 이동 인프라 서비스",
       "경쟁사 분석 및 서비스 포지셔닝",
       "지도 기반 장소 탐색 UX/UI",
-      "모바일 UI 및 랜딩페이지 제작",
+      "랜딩페이지·반응형 웹 제작",
       "HTML/CSS 구현 경험"
     ],
     "oneline": "반려가족의 이동을 돕는 펫택시 브랜드 랜딩페이지",
@@ -246,7 +246,7 @@
     "title": "MUDA",
     "number": "04",
     "category": "AI Music · Product Planning · Branding",
-    "role": "기획자 · 서비스 기획 · 브랜딩 · 마케팅 PM · 펀딩 운영 및 사용자 커뮤니케이션",
+    "role": "펀딩 운영 · 서비스 기획 약 80%, UI 와이어프레임",
     "rows": [
       [
         "성과",
