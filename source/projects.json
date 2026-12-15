@@ -4,7 +4,7 @@
     "title": "PAIRCHIVE",
     "number": "01",
     "category": "Couple Archive · UX/UI Design",
-    "role": "서비스 기획 100%, 디자인·퍼블리싱 소량 기여",
+    "role": "PO · 서비스 기획 100% · 디자인·퍼블리싱 소량 기여",
     "rows": [
       [
         "핵심",
@@ -28,36 +28,24 @@
     "images": 12,
     "image_ext": "webp",
     "thumb": "thumb.webp",
-    "summary": "링크와 리액션만으로 기록이 쌓이는 커플 아카이브. 4인 팀에서 PO로 기획·UX/UI·BI를 맡아 프로토타입까지 완성, 학원 은상",
+    "summary": "링크와 리액션만으로 기록이 쌓이는 커플 아카이브. 4인 팀에서 PO로 서비스 기획을 맡아 프로토타입까지 완성, 학원 은상",
     "headline": "학원 은상",
     "points": [
       "커플 간 기록 참여의 비대칭 문제에 주목",
       "글쓰기 없이 링크 공유와 리액션만으로 쌓이는 기록",
-      "PO 및 UX/UI 디자인 · 서비스 기획 · 브랜딩(로고 디자인)",
+      "PO · 서비스 기획 100% · 디자인·퍼블리싱 소량 기여",
       "프로토타입 제작"
     ],
     "oneline": "글을 쓰지 않아도 링크와 리액션만으로 기록이 쌓이는 커플 아카이브",
-    "period": "2026.06 – 2026.07 · 약 2주",
+    "period": "2026.06 – 2026.07",
     "skills": "Figma · Photoshop · HTML · CSS · Cursor",
     "result": "프로토타입 완성 · 학원 은상",
     "note": "4인 팀 프로젝트 · 미출시",
     "team": "팀 프로젝트",
     "contrib": [
       [
-        "기획",
+        "서비스 기획",
         100
-      ],
-      [
-        "UX/UI 디자인",
-        50
-      ],
-      [
-        "브랜드 디자인",
-        100
-      ],
-      [
-        "퍼블리싱",
-        10
       ]
     ],
     "sections": [
@@ -89,7 +77,7 @@
     "slug": "danggo",
     "title": "DANGGO",
     "number": "02",
-    "category": "Detail Page · Landing / Responsive Web",
+    "category": "Pet Mobility · Detail Page · Landing / Responsive Web",
     "role": "서비스 기획 · 브랜드 디자인 · UX/UI · 퍼블리싱",
     "rows": [
       [
@@ -98,7 +86,7 @@
       ],
       [
         "결과물",
-        "지도 기반 탐색 화면 · 랜딩페이지"
+        "상세·랜딩페이지 · 1025/768/390px 3단 반응형 웹"
       ]
     ],
     "links": [
@@ -113,7 +101,7 @@
       "반려가족 이동 인프라 서비스",
       "경쟁사 분석 및 서비스 포지셔닝",
       "지도 기반 장소 탐색 UX/UI",
-      "랜딩페이지·반응형 웹 제작",
+      "상세·랜딩페이지 3단 반응형 제작",
       "HTML/CSS 구현 경험"
     ],
     "oneline": "반려가족의 이동을 돕는 펫택시 브랜드 랜딩페이지",
@@ -246,7 +234,7 @@
     "title": "MUDA",
     "number": "04",
     "category": "AI Music · Product Planning · Branding",
-    "role": "펀딩 운영 · 서비스 기획 약 80%, UI 와이어프레임",
+    "role": "펀딩 운영·서비스 기획 약 80% · UI 와이어프레임",
     "rows": [
       [
         "성과",
@@ -299,8 +287,8 @@
     ],
     "contrib": [
       [
-        "기획",
-        100
+        "펀딩 운영·서비스 기획",
+        80
       ]
     ]
   },
