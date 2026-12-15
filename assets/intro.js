@@ -18,12 +18,12 @@
     jitterFps: 9,         // 글자가 덜컹거리는 속도(스톱모션)
     jitter: { x: 1.4, y: 2.2, rot: 4.5 },   // 글자별 흔들림 범위(px, px, 도)
     fps: 12,              // 스톱모션 프레임 속도
-    startDelay: 180,      // 첫 글자 전 대기(ms)
-    typeDelay: [28, 62], // 글자 사이 간격 범위(ms) — 사람이 치는 것처럼 불규칙하게
-    holdAfterType: 380,   // 다 찍고 멈춰 있는 시간(ms)
+    startDelay: 60,      // 첫 글자 전 대기(ms)
+    typeDelay: [10, 24], // 글자 사이 간격 범위(ms) — 사람이 치는 것처럼 불규칙하게
+    holdAfterType: 120,   // 다 찍고 멈춰 있는 시간(ms)
     exit: 'star',         // 퇴장 방식: 'star' = 가운데 별 구멍이 커지며 본문이 드러남(레퍼런스) / 'crumple' = 구겨져 네 모서리로 빠짐
     // ── star ──
-    starDuration: 1150,   // 별이 화면을 다 열 때까지(ms) — 레퍼런스에서 확인하지 못한 값
+    starDuration: 550,   // 별이 화면을 다 열 때까지(ms) — 레퍼런스에서 확인하지 못한 값
     starEase: [0.7, 0, 0.2, 1],   // 이징(cubic-bezier) — 확인하지 못한 값
     starRotate: [-16, 34],        // 시작·끝 각도(도) — 정지 화면 두 장으로 어림한 값
     starInner: 0.4,       // 별의 안쪽 반지름 비율(뾰족한 정도)
