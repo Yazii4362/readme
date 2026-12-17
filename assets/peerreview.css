@@ -116,7 +116,6 @@
   }
 }
 
-/* Playground의 가로 전시 배치를 동료 리뷰에 적용합니다. */
 .peer-review-list {
   display: grid;
   grid-auto-flow: column;

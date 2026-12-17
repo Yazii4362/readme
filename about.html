@@ -36,6 +36,31 @@
   <script src="./assets/animations.js?v=20261211d" defer></script>
   <script src="./assets/main-memo.js?v=20261211d" defer></script>
   <script src="./assets/liquid-melt.js?v=20261211d" defer></script>
+  <style>
+  /* ── Awards & Certificates: 수상·수료증 썸네일 + 원본 크게 보기 (2026-12-17) ── */
+  .ab-certs .cert-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+  .ab-certs .cert{display:flex;flex-direction:column;gap:5px;min-width:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:zoom-in;}
+  .ab-certs .cert-thumb{display:block;width:100%;aspect-ratio:210/297;background:#fff;border:1px solid var(--ab-line,rgba(27,23,24,.18));border-radius:5px;overflow:hidden;box-shadow:0 2px 6px rgba(27,23,24,.07);transition:box-shadow .18s,transform .18s;}
+  .ab-certs .cert-thumb img{display:block;width:100%;height:100%;object-fit:contain;}
+  .ab-certs .cert:hover .cert-thumb,.ab-certs .cert:focus-visible .cert-thumb{box-shadow:0 6px 16px rgba(27,23,24,.16);transform:translateY(-2px);}
+  .ab-certs .cert:focus-visible{outline:2px solid var(--ink,#1b1718);outline-offset:3px;border-radius:5px;}
+  .ab-certs .cert-name{font-size:.72rem;font-weight:700;line-height:1.3;letter-spacing:-.01em;word-break:keep-all;}
+  .ab-certs .cert-note{font-size:.63rem;line-height:1.35;color:var(--ab-ink-2,#6b6466);}
+  @media (max-width:600px){
+    .ab-certs .cert-list{gap:7px;}
+    .ab-certs .cert-name{font-size:.66rem;}
+    .ab-certs .cert-note{font-size:.58rem;}
+  }
+  /* 원본 크게 보기 모달 */
+  .cert-modal{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .cert-modal[hidden]{display:none;}
+  .cert-modal__backdrop{position:absolute;inset:0;background:rgba(18,15,14,.82);}
+  .cert-modal__box{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:min(92vw,820px);}
+  .cert-modal__box img{display:block;max-width:100%;max-height:calc(92vh - 64px);width:auto;height:auto;border-radius:6px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+  .cert-modal__caption{margin:0;color:#fff;font-size:.82rem;line-height:1.45;text-align:center;word-break:keep-all;}
+  .cert-modal__close{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#1b1718;font-size:16px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);}
+  .cert-modal__close:hover{background:#f1efee;}
+  </style>
 </head>
 <body>
   <!-- SVG Liquid Melt 필터 — 화면에 보이지 않음 -->
@@ -97,7 +122,31 @@
         
         <header class="folder-header"><h1 class="lm-title" aria-label="ABOUT"><span class="lm-char" aria-hidden="true">A</span><span class="lm-char" aria-hidden="true">B</span><span class="lm-char" aria-hidden="true">O</span><span class="lm-char" aria-hidden="true">U</span><span class="lm-char" aria-hidden="true">T</span></h1></header>
         <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="ABOUT 본문">
-          <div class="about-page"><div class="about-col"><div class="ab-head"><figure class="ab-photo"><span class="ab-tape" aria-hidden="true"></span><img src="./images/author-photo.jpg?v=20261211d" width="1085" height="1449" alt="임예지 프로필"></figure><div class="ab-id"><h2 class="ab-name">임예지</h2><p class="ab-role">Web · UI/UX Designer</p><p class="ab-lead"><mark class="hl">빠르게 생각하고, 더 빠르게 구현합니다.</mark></p><p class="ab-intro">창업학 수업에서 기획은 아이디어를 실행하는 일이라는 걸 알았고, 서비스 기획 수업에서 구현에는 디자인 역량이 필요하다는 걸 알고 디자인을 시작했습니다.</p><p class="ab-intro">Figma로 설계하고 HTML·CSS로 직접 구현해 배포까지 합니다. 왜 이 구조인지 설명할 수 있는 화면을 만듭니다.</p></div></div><section class="ab-sec ab-kit" aria-label="Toolkit"><h3 class="ab-sec-title">Toolkit</h3><div class="kit-rows"><div class="kit-row"><span class="kit-label">Design</span><ul><li title="Figma"><img src="./images/tools/figma.png?v=20261211d" alt="Figma" loading="lazy"></li><li title="Adobe Photoshop"><img src="./images/tools/photoshop.png?v=20261211d" alt="Adobe Photoshop" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">Development</span><ul><li title="HTML / CSS"><img src="./images/tools/html-css.png?v=20261211d" alt="HTML / CSS" loading="lazy"></li><li title="GitHub"><img src="./images/tools/github.png?v=20261211d" alt="GitHub" loading="lazy"></li><li title="Vercel v0"><img src="./images/tools/vercel.png?v=20261211d" alt="Vercel v0" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">AI / Build</span><ul><li title="ChatGPT"><img src="./images/tools/chatgpt.png?v=20261211d" alt="ChatGPT" loading="lazy"></li><li title="Claude"><img src="./images/tools/claude.png?v=20261211d" alt="Claude" loading="lazy"></li><li title="Codex"><img src="./images/tools/codex.png?v=20261211d" alt="Codex" loading="lazy"></li><li title="Cursor"><img src="./images/tools/cursor.png?v=20261211d" alt="Cursor" loading="lazy"></li><li title="Higgsfield"><img src="./images/tools/tool-06.png?v=20261211d" alt="Higgsfield" loading="lazy"></li></ul></div></div></section><section class="ab-sec ab-edu"><h3 class="ab-sec-title">Experience · Education</h3><ul class="edu-list"><li class="edu-row"><strong>이젠아카데미 UX/UI 과정 수료</strong><span>2026.02 – 2026.07</span></li><li class="edu-row"><strong>임팩트스퀘어 로컬부문 인턴</strong><span>2025.06 – 2025.12</span></li><li class="edu-row"><strong>서울시립대학교 도시행정학과 졸업</strong><span>2024.02</span></li><li class="edu-row"><strong>SeSAC(새싹) 데이터 드리븐 AI서비스 기획 과정 수료</strong><span>2023.12</span></li></ul></section></div><div class="about-col"><section class="ab-sec ab-focus"><h3 class="ab-sec-title">Focus</h3><ul class="focus-list"><li>Service Planning</li><li>UI/UX Design</li><li>Responsive Web · App</li><li>Brand Experience</li></ul></section><section class="ab-sec ab-core"><h3 class="ab-sec-title">Core Strengths</h3><ul class="core-rings"><li><span class="ring">Problem<br>Definition</span><span class="ring-kr">문제를 다시 정의하기</span></li><li><span class="ring">Build &amp;<br>Ship</span><span class="ring-kr">직접 구현해 배포하기</span></li><li><span class="ring">Design<br>System</span><span class="ring-kr">기준 세워 통일하기</span></li></ul></section></div></div>
+          <div class="about-page"><div class="about-col"><div class="ab-head"><figure class="ab-photo"><span class="ab-tape" aria-hidden="true"></span><img src="./images/author-photo.jpg?v=20261211d" width="1085" height="1449" alt="임예지 프로필"></figure><div class="ab-id"><h2 class="ab-name">임예지</h2><p class="ab-role">Web · UI/UX Designer</p><p class="ab-lead"><mark class="hl">빠르게 생각하고, 더 빠르게 구현합니다.</mark></p><p class="ab-intro">창업학 수업에서 기획은 아이디어를 실행하는 일이라는 걸 알았고, 서비스 기획 수업에서 구현에는 디자인 역량이 필요하다는 걸 알고 디자인을 시작했습니다.</p><p class="ab-intro">Figma로 설계하고 HTML·CSS로 직접 구현해 배포까지 합니다. 왜 이 구조인지 설명할 수 있는 화면을 만듭니다.</p></div></div><section class="ab-sec ab-kit" aria-label="Toolkit"><h3 class="ab-sec-title">Toolkit</h3><div class="kit-rows"><div class="kit-row"><span class="kit-label">Design</span><ul><li title="Figma"><img src="./images/tools/figma.png?v=20261211d" alt="Figma" loading="lazy"></li><li title="Adobe Photoshop"><img src="./images/tools/photoshop.png?v=20261211d" alt="Adobe Photoshop" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">Development</span><ul><li title="HTML / CSS"><img src="./images/tools/html-css.png?v=20261211d" alt="HTML / CSS" loading="lazy"></li><li title="GitHub"><img src="./images/tools/github.png?v=20261211d" alt="GitHub" loading="lazy"></li><li title="Vercel v0"><img src="./images/tools/vercel.png?v=20261211d" alt="Vercel v0" loading="lazy"></li></ul></div><div class="kit-row"><span class="kit-label">AI / Build</span><ul><li title="ChatGPT"><img src="./images/tools/chatgpt.png?v=20261211d" alt="ChatGPT" loading="lazy"></li><li title="Claude"><img src="./images/tools/claude.png?v=20261211d" alt="Claude" loading="lazy"></li><li title="Codex"><img src="./images/tools/codex.png?v=20261211d" alt="Codex" loading="lazy"></li><li title="Cursor"><img src="./images/tools/cursor.png?v=20261211d" alt="Cursor" loading="lazy"></li><li title="Higgsfield"><img src="./images/tools/tool-06.png?v=20261211d" alt="Higgsfield" loading="lazy"></li></ul></div></div></section><section class="ab-sec ab-edu"><h3 class="ab-sec-title">Experience · Education</h3><ul class="edu-list"><li class="edu-row"><strong>이젠아카데미 UX/UI 과정 수료</strong><span>2026.02 – 2026.07</span></li><li class="edu-row"><strong>임팩트스퀘어 로컬부문 인턴</strong><span>2025.06 – 2025.12</span></li><li class="edu-row"><strong>서울시립대학교 도시행정학과 졸업</strong><span>2024.02</span></li><li class="edu-row"><strong>SeSAC(새싹) 데이터 드리븐 AI서비스 기획 과정 수료</strong><span>2023.12</span></li></ul></section></div><div class="about-col"><section class="ab-sec ab-focus"><h3 class="ab-sec-title">Focus</h3><ul class="focus-list"><li>Service Planning</li><li>UI/UX Design</li><li>Responsive Web · App</li><li>Brand Experience</li></ul></section><section class="ab-sec ab-core"><h3 class="ab-sec-title">Core Strengths</h3><ul class="core-rings"><li><span class="ring">Problem<br>Definition</span><span class="ring-kr">문제를 다시 정의하기</span></li><li><span class="ring">Build &amp;<br>Ship</span><span class="ring-kr">직접 구현해 배포하기</span></li><li><span class="ring">Design<br>System</span><span class="ring-kr">기준 세워 통일하기</span></li></ul></section><section class="ab-sec ab-certs" aria-label="Awards &amp; Certificates">
+  <h3 class="ab-sec-title">Awards &amp; Certificates</h3>
+  <ul class="cert-list">
+    <li><button type="button" class="cert" data-cert-src="./images/awards/cert-swyp.webp?v=20261217" data-cert-caption="스위프(SWYP) 3기 1위 수상 · Babpool(밥풀) · 2024.03.23 · (주)스위그">
+      <span class="cert-thumb"><img src="./images/awards/cert-swyp.webp?v=20261217" alt="스위프(SWYP) 3기 1위 상장" width="1600" height="1132" loading="lazy"></span>
+      <strong class="cert-name">스위프(SWYP) 3기 1위</strong>
+      <span class="cert-note">2024.03 · (주)스위그</span>
+    </button></li>
+    <li><button type="button" class="cert" data-cert-src="./images/awards/cert-kgirlsday.webp?v=20261217" data-cert-caption="「K-Girls’ Day」 공모전 우수작 부문 최우수상 · 산업통상자원부장관상 · 2022.12.21">
+      <span class="cert-thumb"><img src="./images/awards/cert-kgirlsday.webp?v=20261217" alt="「K-Girls’ Day」 공모전 우수작 부문 최우수상 상장" width="1200" height="1861" loading="lazy"></span>
+      <strong class="cert-name">K-Girls’ Day 최우수상</strong>
+      <span class="cert-note">2022.12 · 산업통상자원부장관</span>
+    </button></li>
+    <li><button type="button" class="cert" data-cert-src="./images/awards/cert-ezen.webp?v=20261217" data-cert-caption="이젠아카데미컴퓨터학원 수료증 · [기업실무프로젝트] SEO 최적화 디지털 브랜딩 UI/UX 웹서비스 구현 · 2026.02.11 ~ 2026.07.07">
+      <span class="cert-thumb"><img src="./images/awards/cert-ezen.webp?v=20261217" alt="이젠아카데미컴퓨터학원 수료증" width="1200" height="1688" loading="lazy"></span>
+      <strong class="cert-name">이젠아카데미 수료증</strong>
+      <span class="cert-note">2026.07 · UX/UI 과정</span>
+    </button></li>
+    <li><button type="button" class="cert" data-cert-src="./images/awards/cert-pairchive.webp?v=20261217" data-cert-caption="PAIRCHIVE 프로젝트 우수 표창장 · 이젠아카데미컴퓨터학원 · 2026.07.07">
+      <span class="cert-thumb"><img src="./images/awards/cert-pairchive.webp?v=20261217" alt="PAIRCHIVE 프로젝트 우수 표창장" width="1200" height="1694" loading="lazy"></span>
+      <strong class="cert-name">PAIRCHIVE 우수 표창</strong>
+      <span class="cert-note">2026.07 · 이젠아카데미</span>
+    </button></li>
+  </ul>
+</section></div></div>
         </div>
         <a class="page-turn" data-next="works" href="./works.html" aria-label="다음 장: Works"><span class="page-turn-label">Works →</span></a>
       </main>
@@ -105,5 +154,47 @@
   </div>
   
   
+  <div class="cert-modal" id="cert-modal" aria-hidden="true" hidden>
+    <div class="cert-modal__backdrop" data-cert-close></div>
+    <figure class="cert-modal__box" role="dialog" aria-modal="true" aria-labelledby="cert-modal-caption">
+      <button type="button" class="cert-modal__close" data-cert-close aria-label="닫기">✕</button>
+      <img id="cert-modal-img" src="" alt="">
+      <figcaption class="cert-modal__caption" id="cert-modal-caption"></figcaption>
+    </figure>
+  </div>
+  <script>
+  (() => {
+    const modal = document.getElementById('cert-modal');
+    if (!modal) return;
+    const img = document.getElementById('cert-modal-img');
+    const caption = document.getElementById('cert-modal-caption');
+    const buttons = [...document.querySelectorAll('.cert[data-cert-src]')];
+    let last = null;
+    const open = (btn) => {
+      last = btn;
+      img.src = btn.dataset.certSrc;
+      const thumb = btn.querySelector('img');
+      img.alt = thumb ? thumb.alt : '';
+      caption.textContent = btn.dataset.certCaption || '';
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      modal.querySelector('.cert-modal__close').focus();
+    };
+    const close = () => {
+      modal.hidden = true;
+      modal.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      if (last) last.focus();
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => open(b)));
+    modal.addEventListener('click', (e) => { if (e.target.closest('[data-cert-close]')) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+      else if (e.key.startsWith('Arrow') || e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp') e.stopPropagation();
+    }, true);
+  })();
+  </script>
 </body>
 </html>
