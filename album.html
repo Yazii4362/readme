@@ -1,175 +1,24 @@
 <!doctype html>
-<html lang="ko" data-page="album" data-layout="album">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="커플 링크 아카이브 PAIRCHIVE, 도넛 브랜드 사이트 POPPI DONUTS, 펫택시 DANGGO, 음악 일기 MUDA, 로컬 맥주 SWELL, 졸업 퀘스트 BRADINGO. 기획·디자인·퍼블리싱을 직접 맡은 6개 프로젝트.">
-  <title>Album — 실무·사이드 빌드·수상 | 임예지</title>
-  <link rel="canonical" href="https://yazii4362.github.io/readme/album.html">
-  <meta name="author" content="임예지">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="임예지 포트폴리오">
-  <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="Works — 프로젝트 6개 | 임예지">
-  <meta property="og:description" content="커플 링크 아카이브 PAIRCHIVE, 도넛 브랜드 사이트 POPPI DONUTS, 펫택시 DANGGO, 음악 일기 MUDA, 로컬 맥주 SWELL, 졸업 퀘스트 BRADINGO. 기획·디자인·퍼블리싱을 직접 맡은 6개 프로젝트.">
-  <meta property="og:url" content="https://yazii4362.github.io/readme/album.html">
-  <meta property="og:image" content="https://yazii4362.github.io/readme/images/author-photo.jpg">
-  <meta property="og:image:alt" content="임예지 프로필 사진">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Works — 프로젝트 6개 | 임예지">
-  <meta name="twitter:description" content="커플 링크 아카이브 PAIRCHIVE, 도넛 브랜드 사이트 POPPI DONUTS, 펫택시 DANGGO, 음악 일기 MUDA, 로컬 맥주 SWELL, 졸업 퀘스트 BRADINGO. 기획·디자인·퍼블리싱을 직접 맡은 6개 프로젝트.">
-  <meta name="twitter:image" content="https://yazii4362.github.io/readme/images/author-photo.jpg">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261211d">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Switzer:wght@600&display=swap">
-  <link rel="stylesheet" href="./assets/common.css?v=20261211d">
-  <link rel="stylesheet" href="./assets/works.css?v=20261211d">
-  <link rel="stylesheet" href="./assets/case-study.css?v=20261211d">
-  <link rel="stylesheet" href="./assets/fit.css?v=20261211d">
-  <link rel="stylesheet" href="./assets/doodles.css?v=20261211d">
-  <link rel="stylesheet" href="./assets/home.css?v=20261211d">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="./assets/intro.js?v=20261211d"></script>
-  <script src="./assets/portfolio.js?v=20261211d" defer></script>
-  <script src="./assets/animations.js?v=20261211d" defer></script>
-  <script src="./assets/main-memo.js?v=20261211d" defer></script>
-  <script src="./assets/liquid-melt.js?v=20261211d" defer></script>
+  <!-- 2026-12-17: Album 페이지 비공개 처리. 원본은 git 히스토리(커밋 f1226aa)에 남아 있다.
+       되살리려면: git show f1226aa:album.html > album.html  그리고 각 페이지의 Album 탭 주석을 해제. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>임예지 포트폴리오</title>
+  <link rel="canonical" href="https://yazii4362.github.io/readme/">
+  <meta http-equiv="refresh" content="0; url=./">
+  <script>location.replace('./');</script>
+  <style>
+    html,body{margin:0;height:100%}
+    body{display:grid;place-items:center;background:#f7f3ea;color:#2a2620;
+         font:400 15px/1.6 -apple-system,BlinkMacSystemFont,'Pretendard',sans-serif}
+    a{color:#2a2620}
+  </style>
 </head>
 <body>
-  <!-- SVG Liquid Melt 필터 — 화면에 보이지 않음 -->
-  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
-    <defs>
-      <!-- PC hover: blur 최소, 겹치는 획만 살짝 붙음 -->
-      <filter id="lm-filter" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
-        <feColorMatrix in="blur" type="matrix"
-          values="1 0 0 0 0
-                  0 1 0 0 0
-                  0 0 1 0 0
-                  0 0 0 22 -7"
-          result="sharp"/>
-      </filter>
-      <!-- 작은 화면 / 터치: 약한 blur, 획이 살짝만 붙음 -->
-      <filter id="lm-filter-always" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="1.3" result="blur"/>
-        <feColorMatrix in="blur" type="matrix"
-          values="1 0 0 0 0
-                  0 1 0 0 0
-                  0 0 1 0 0
-                  0 0 0 18 -6"
-          result="sharp"/>
-      </filter>
-      <!-- Title FX: 흐린 글자 × 무늬 마스크의 알파를 잘라 망점으로 만든다 -->
-      <filter id="tfx-cut" color-interpolation-filters="sRGB" x="-5%" y="-25%" width="110%" height="150%">
-        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 12 -3.6" result="cut"/>
-        <!-- 잉크 번짐: 넓고 옅은 번짐 + 살짝 흐린 본체, 전체를 연하게 -->
-        <feGaussianBlur in="cut" stdDeviation="3.2" result="halo"/>
-        <feComponentTransfer in="halo" result="haloSoft"><feFuncA type="linear" slope=".42"/></feComponentTransfer>
-        <feGaussianBlur in="cut" stdDeviation=".7" result="body"/>
-        <feMerge result="ink"><feMergeNode in="haloSoft"/><feMergeNode in="body"/></feMerge>
-        <feComponentTransfer in="ink"><feFuncA type="linear" slope=".74"/></feComponentTransfer>
-      </filter>
-    </defs>
-  </svg>
-
-  <div class="folder-stage">
-    <div class="folder-frame">
-      <div class="star-deco" aria-hidden="true"><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><span class="star s4"></span></div>
-      <nav class="folder-nav folder-nav--desktop" aria-label="포트폴리오">
-        <a class="folder-tab" data-chapter="about" href="./about.html"><span>About</span></a>
-        <a class="folder-tab" data-chapter="works" href="./album.html" ><span>Works</span></a>
-        <a class="folder-tab" data-chapter="album" href="./album.html" aria-current="page"><span>Album</span></a>
-        <a class="folder-tab" data-chapter="peerreview" href="./peerreview.html"><span>Reviews</span></a>
-        <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>Contact</span></a>
-      </nav>
-      <nav class="folder-nav folder-nav--mobile" aria-label="포트폴리오">
-        <a class="folder-tab" data-chapter="about" href="./about.html"><span>About</span></a>
-        <a class="folder-tab" data-chapter="works" href="./album.html" ><span>Works</span></a>
-        <a class="folder-tab" data-chapter="album" href="./album.html" aria-current="page"><span>Album</span></a>
-        <a class="folder-tab" data-chapter="peerreview" href="./peerreview.html"><span>Reviews</span></a>
-        <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>Contact</span></a>
-      </nav>
-      
-      <main class="folder-paper" id="content">
-        <div class="paper-deco" aria-hidden="true"><span class="flower f1"></span><span class="flower f2"></span><span class="ostars"></span><span class="script"></span></div>
-        
-        <header class="folder-header"><h1 class="lm-title" aria-label="ALBUM"><span class="lm-char" aria-hidden="true">A</span><span class="lm-char" aria-hidden="true">L</span><span class="lm-char" aria-hidden="true">B</span><span class="lm-char" aria-hidden="true">U</span><span class="lm-char" aria-hidden="true">M</span></h1></header>
-        <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="ALBUM 본문">
-          <style>
-            .album-intro{font-size:1rem;line-height:1.7;max-width:520px;margin:4px 0 24px;color:#333}
-            .album-intro strong{color:#0284c7}
-            .album-rail{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-            .sticker{flex:0 0 min(300px,82vw);scroll-snap-align:start;background:#fff;border:1.5px solid #1e1e1e;border-radius:18px;padding:16px;text-align:left;cursor:pointer;font:inherit;color:#1e1e1e}
-            .sticker img{width:100%;height:180px;object-fit:cover;border-radius:12px;display:block;background:#f4f1ea;margin-bottom:14px}
-            .sticker__tag{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#0284c7;color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.06em}
-            .sticker__tag--orange{background:#f97316}
-            .sticker h2{font-size:1.3rem;font-weight:900;margin:0 0 8px;letter-spacing:-.01em}
-            .sticker p{margin:0;line-height:1.65;color:#555;font-size:.93rem}
-            .sticker__more{display:none;margin-top:14px;padding-top:14px;border-top:1.5px solid #eee;line-height:1.7;font-size:.9rem;color:#333}
-            .sticker.open .sticker__more{display:block}
-            .sticker__more a{font-weight:800;color:#0284c7}
-            .sticker__more img{height:auto;margin-top:12px}
-            .album-deco{display:none}
-          </style>
-          <p class="album-intro">프로젝트 밖에서 실제로 해본 것들을 붙여둔 앨범입니다. <strong>실무, 사이드 빌드, 수상</strong>을 한곳에, 스티커를 누르면 내용이 열립니다. 좌우로 넘겨보세요.</p>
-          <div class="album-rail">
-            <button type="button" class="sticker" aria-expanded="false">
-              <img src="./images/album/strawberry-store.webp" alt="Strawberry Fields 매장 외관">
-              <h2>Strawberry Fields</h2>
-              <p>경북 영주 STAXX 1층, 100일 편집숍 실험. 이사님과 2인으로 기획·운영했고 로컬 브랜드 8팀이 함께했습니다.</p>
-              <span class="sticker__more">이사님과 단둘이 출장 40번씩 다니며 프로그램 기획·모집, 그룹 운영, 지역 프로그램 홍보, 지역 창업가 모집·관리, 격주 타운홀 미팅 운영까지 맡았습니다. 오픈 첫 달 방문자 약 540명, 프로그램 9건·참여자 45명. <a href="https://staxx.tistory.com/m/269" target="_blank" rel="noopener">오픈 스토리 보기 ↗</a> · <a href="https://www.instagram.com/strawberryfields.pjt/" target="_blank" rel="noopener">인스타그램 @strawberryfields.pjt ↗</a><img src="./images/album/strawberry-display.webp" alt="브랜드 디스플레이" style="margin-top:12px"><img src="./images/album/strawberry-class.webp" alt="자개공예 원데이클래스 안내" style="margin-top:10px"></span>
-            </button>
-            <div class="album-deco" aria-hidden="true">✿</div>
-            <button type="button" class="sticker" aria-expanded="false">
-              <img src="./images/projects/bradingo/thumb.webp" alt="BRADINGO 화면">
-              <span class="sticker__tag">SIDE BUILD</span>
-              <h2>BRADINGO</h2>
-              <p>친구의 졸업을 퀘스트로 바꾼 인터랙티브 웹. 기획부터 배포까지 5일.</p>
-              <span class="sticker__more">Figma Community 리소스를 커스터마이징하고 AI 파이프라인으로 구현했습니다. <a href="https://yazii4362.github.io/BRADINGO-2026/" target="_blank" rel="noopener">플레이하기 ↗</a> · <a href="./work/bradingo.html">프로젝트 보기</a></span>
-            </button>
-            <button type="button" class="sticker" aria-expanded="false">
-              <img src="./images/awards/poppi.png" alt="POPPI DONUTS 최우수상 상장">
-              <span class="sticker__tag--orange sticker__tag">AWARD</span>
-              <h2>POPPI DONUTS</h2>
-              <p>학원 최우수상. 5인 팀에서 디자인 시스템과 반응형 정리를 맡았습니다.</p>
-              <span class="sticker__more"><a href="./work/poppi.html">프로젝트 보기</a></span>
-            </button>
-            <div class="album-deco" aria-hidden="true">★</div>
-            <button type="button" class="sticker" aria-expanded="false">
-              <img src="./images/awards/pairchive.png" alt="PAIRCHIVE 은상 상장">
-              <span class="sticker__tag--orange sticker__tag">AWARD</span>
-              <h2>PAIRCHIVE</h2>
-              <p>학원 은상. 4인 팀에서 서비스 기획 100%를 맡았습니다.</p>
-              <span class="sticker__more"><a href="./work/pairchive.html">프로젝트 보기</a></span>
-            </button>
-            <button type="button" class="sticker" aria-expanded="false">
-              <span class="sticker__tag">CARD NEWS</span>
-              <h2>데일리 UI/UX 카드뉴스</h2>
-              <p>날짜별 UI/UX 개념과 이슈를 카드뉴스로 정리하는 시리즈를 준비 중입니다.</p>
-              <span class="sticker__more">3~5개가 쌓이면 블로그 링크를 여기에 연결합니다.</span>
-            </button>
-            <button type="button" class="sticker" aria-expanded="false">
-              <span class="sticker__tag">FEED ARCHIVE</span>
-              <h2>인스타그램 피드</h2>
-              <p>Strawberry Fields 인스타그램 계정을 직접 만들어 모집·오픈·프로그램 홍보 피드를 운영했습니다.</p>
-              <span class="sticker__more"><a href="https://www.instagram.com/strawberryfields.pjt/" target="_blank" rel="noopener">@strawberryfields.pjt 보기 ↗</a></span>
-            </button>
-          </div>
-          <script>
-            document.querySelectorAll('.sticker').forEach(function(s){
-              s.addEventListener('click',function(e){
-                if(e.target.closest('a'))return;
-                var open=s.classList.toggle('open');
-                s.setAttribute('aria-expanded',open);
-              });
-            });
-          </script>
-        </div>
-        <a class="page-turn" data-next="peerreview" href="./peerreview.html" aria-label="다음 장: Reviews"><span class="page-turn-label">Reviews →</span></a>
-      </main>
-    </div>
-  </div>
+  <p><a href="./">임예지 포트폴리오로 이동</a></p>
 </body>
 </html>
