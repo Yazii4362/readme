@@ -58,17 +58,19 @@
 
   // ── 스크롤 상태 ──
   let scroller = null;
-  let scrollable = false;
   let scrollableX = null;                      // 가로로 넘기는 영역(케이스 스터디 등)은 건드리지 않는다
   let lastScroll = 0;
   let locked = false;
 
   const measure = () => {
     scroller = document.querySelector('.folder-scroll');
-    scrollable = !!scroller && scroller.scrollHeight - scroller.clientHeight > 4;
   };
+  // 넘칠 만큼 내용이 있는지는 그때그때 잰다.
+  // (처음 잰 값을 계속 쓰면, 이미지·폰트가 늦게 붙어 높이가 커진 뒤에도
+  //  "스크롤할 게 없다"고 판단해 한 칸만 굴러도 다음 장으로 넘어가 버린다)
+  const canScroll = () => !!scroller && scroller.scrollHeight - scroller.clientHeight > 4;
   const atEdge = (dir) => {
-    if (!scrollable || !scroller) return true;
+    if (!canScroll()) return true;
     const max = scroller.scrollHeight - scroller.clientHeight;
     return dir > 0 ? scroller.scrollTop >= max - 2 : scroller.scrollTop <= 2;
   };
