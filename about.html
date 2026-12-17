@@ -40,18 +40,29 @@
   <script src="./assets/liquid-melt.js?v=20261211d" defer></script>
   <style>
   /* ── Awards & Certificates: 수상·수료증 썸네일 + 원본 크게 보기 (2026-12-17) ── */
-  .ab-certs .cert-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+  .ab-certs .cert-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,0.9vh,9px) 8px;}
   .ab-certs .cert{display:flex;flex-direction:column;gap:5px;min-width:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:zoom-in;}
-  .ab-certs .cert-thumb{display:block;width:100%;aspect-ratio:210/297;background:#fff;border:1px solid var(--ab-line,rgba(27,23,24,.18));border-radius:5px;overflow:hidden;box-shadow:0 2px 6px rgba(27,23,24,.07);transition:box-shadow .18s,transform .18s;}
+  .ab-certs .cert-thumb{display:block;width:100%;aspect-ratio:4/5;background:#fff;border:1px solid var(--ab-line,rgba(27,23,24,.18));border-radius:5px;overflow:hidden;box-shadow:0 2px 6px rgba(27,23,24,.07);transition:box-shadow .18s,transform .18s;}
   .ab-certs .cert-thumb img{display:block;width:100%;height:100%;object-fit:contain;}
   .ab-certs .cert:hover .cert-thumb,.ab-certs .cert:focus-visible .cert-thumb{box-shadow:0 6px 16px rgba(27,23,24,.16);transform:translateY(-2px);}
   .ab-certs .cert:focus-visible{outline:2px solid var(--ink,#1b1718);outline-offset:3px;border-radius:5px;}
-  .ab-certs .cert-name{font-size:.72rem;font-weight:700;line-height:1.3;letter-spacing:-.01em;word-break:keep-all;}
-  .ab-certs .cert-note{font-size:.63rem;line-height:1.35;color:var(--ab-ink-2,#6b6466);}
+  .ab-certs .cert-name{font-size:.7rem;font-weight:700;line-height:1.2;letter-spacing:-.01em;word-break:keep-all;}
+  .ab-certs .cert-note{font-size:.62rem;line-height:1.3;color:var(--ab-ink-2,#6b6466);}
+  /* 상장 6장으로 늘면서 오른쪽 칸이 길어졌다 — 칸 간격과 원 크기를 조금 당긴다 */
+  .about-page .about-col{gap:clamp(8px,1.3vh,12px);}
+  .about-page .ab-core .ring{width:min(100%,80px);}
+  .about-page .ab-certs{padding-top:clamp(6px,1.1vh,9px);padding-bottom:6px;}
+  .ab-certs .cert-thumb{border-radius:4px;}
   @media (max-width:600px){
-    .ab-certs .cert-list{gap:7px;}
+    .ab-certs .cert-list{gap:7px 6px;}
+    .ab-certs .cert-name{font-size:.64rem;}
+    .ab-certs .cert-note{font-size:.56rem;}
+  }
+  /* 상장이 6장이 되면서 오른쪽 칸이 길어졌다 — 아주 낮은 화면에서는 썸네일을 조금 줄인다 */
+  @media (max-height:820px) and (min-width:810px){
+    .ab-certs .cert-list{gap:6px;}
     .ab-certs .cert-name{font-size:.66rem;}
-    .ab-certs .cert-note{font-size:.58rem;}
+    .ab-certs .cert-note{font-size:.57rem;}
   }
   /* 원본 크게 보기 모달 */
   .cert-modal{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:24px;}
@@ -168,6 +179,7 @@
         <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>Contact</span></a>
       </nav>
       
+      <a class="bookmark-ribbon" href="./archive.html" aria-label="Playground 아카이브 — 폴라로이드 기록"><span class="bm-ribbon"><span class="bm-label">Archive</span></span></a>
       <main class="folder-paper" id="content">
         <div class="paper-deco" aria-hidden="true"><span class="flower f1"></span><span class="flower f2"></span><span class="ostars"></span><span class="script"></span></div>
         
@@ -195,6 +207,16 @@
       <span class="cert-thumb"><img src="./images/awards/cert-pairchive.webp?v=20261217" alt="PAIRCHIVE 프로젝트 우수 표창장" width="1200" height="1694" loading="lazy"></span>
       <strong class="cert-name">PAIRCHIVE 우수 표창</strong>
       <span class="cert-note">2026.07 · 이젠아카데미</span>
+    </button></li>
+    <li><button type="button" class="cert" data-cert-src="./images/awards/cert-maparchive.webp?v=20261218" data-cert-caption="마을예술창작소 서포터즈 활동 인증서 · 서울특별시 마을예술창작소 Map &amp; Archiving 프로그램 · 2020.12.31">
+      <span class="cert-thumb"><img src="./images/awards/cert-maparchive.webp?v=20261218" alt="마을예술창작소 서포터즈 활동 인증서" width="1240" height="1754" loading="lazy"></span>
+      <strong class="cert-name">마을예술창작소 서포터즈</strong>
+      <span class="cert-note">2020.12 · 서울특별시</span>
+    </button></li>
+    <li><button type="button" class="cert" data-cert-src="./images/awards/cert-urbanscience.webp?v=20261218" data-cert-caption="도시과학상 분석부문 상장 · 서울시립대학교 도시과학대학 · 2020.12.18 · 제2020-39호">
+      <span class="cert-thumb"><img src="./images/awards/cert-urbanscience.webp?v=20261218" alt="도시과학상 분석부문 상장" width="1240" height="1754" loading="lazy"></span>
+      <strong class="cert-name">도시과학상 분석부문</strong>
+      <span class="cert-note">2020.12 · 서울시립대</span>
     </button></li>
   </ul>
 </section></div></div>

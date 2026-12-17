@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko" data-page="archive" data-layout="archive">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="플레이그라운드 기록 — 경북 영주 스트로베리 필드 편집숍, 부평 현대사 플로깅 코스, 도시과학상·마을예술창작소 활동. 폴라로이드로 붙여 둔 임예지의 아카이브.">
+  <title>Archive — Playground | 임예지</title>
+  <link rel="canonical" href="https://yazii4362.github.io/readme/archive.html">
+  <meta name="author" content="임예지">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="임예지 포트폴리오">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="Archive — Playground | 임예지">
+  <meta property="og:description" content="플레이그라운드 기록 — 경북 영주 스트로베리 필드 편집숍, 도시과학상·마을예술창작소 활동, 학술대회 참가. 폴라로이드로 붙여 둔 임예지의 아카이브.">
+  <meta property="og:url" content="https://yazii4362.github.io/readme/archive.html">
+  <meta property="og:image" content="https://yazii4362.github.io/readme/images/author-photo.jpg">
+  <meta property="og:image:alt" content="임예지 프로필 사진">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Archive — Playground | 임예지">
+  <meta name="twitter:description" content="플레이그라운드 기록 — 경북 영주 스트로베리 필드 편집숍, 도시과학상·마을예술창작소 활동, 학술대회 참가.">
+  <meta name="twitter:image" content="https://yazii4362.github.io/readme/images/author-photo.jpg">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261211d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Switzer:wght@600&display=swap">
+  <link rel="stylesheet" href="./assets/common.css?v=20261211d">
+  <link rel="stylesheet" href="./assets/about.css?v=20261211d">
+  <link rel="stylesheet" href="./assets/case-study.css?v=20261211d">
+  <link rel="stylesheet" href="./assets/fit.css?v=20261211d">
+  <link rel="stylesheet" href="./assets/doodles.css?v=20261211d">
+  <link rel="stylesheet" href="./assets/home.css?v=20261218b">
+  <link rel="stylesheet" href="./assets/section-nav.css?v=20261218d">
+  <link rel="stylesheet" href="./assets/archive.css?v=20261218a">
+  <script src="./assets/section-nav.js?v=20261218d"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./assets/intro.js?v=20261211d"></script>
+  <script src="./assets/portfolio.js?v=20261211d" defer></script>
+  <script src="./assets/animations.js?v=20261211d" defer></script>
+  <script src="./assets/main-memo.js?v=20261211d" defer></script>
+  <script src="./assets/liquid-melt.js?v=20261211d" defer></script>
+</head>
+<body>
+  <!-- SVG Liquid Melt 필터 — 화면에 보이지 않음 -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <filter id="lm-filter" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
+        <feColorMatrix in="blur" type="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 22 -7"
+          result="sharp"/>
+      </filter>
+      <filter id="lm-filter-always" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.3" result="blur"/>
+        <feColorMatrix in="blur" type="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 18 -6"
+          result="sharp"/>
+      </filter>
+      <filter id="tfx-cut" color-interpolation-filters="sRGB" x="-5%" y="-25%" width="110%" height="150%">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 12 -3.6" result="cut"/>
+        <feGaussianBlur in="cut" stdDeviation="3.2" result="halo"/>
+        <feComponentTransfer in="halo" result="haloSoft"><feFuncA type="linear" slope=".42"/></feComponentTransfer>
+        <feGaussianBlur in="cut" stdDeviation=".7" result="body"/>
+        <feMerge result="ink"><feMergeNode in="haloSoft"/><feMergeNode in="body"/></feMerge>
+        <feComponentTransfer in="ink"><feFuncA type="linear" slope=".74"/></feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="folder-stage">
+    <div class="folder-frame">
+      <div class="star-deco" aria-hidden="true"><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><span class="star s4"></span></div>
+      <nav class="folder-nav folder-nav--desktop" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="about" href="./about.html"><span>About</span></a>
+        <a class="folder-tab" data-chapter="works" href="./works.html"><span>Works</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="./peerreview.html"><span>Reviews</span></a>
+        <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>Contact</span></a>
+      </nav>
+      <nav class="folder-nav folder-nav--mobile" aria-label="포트폴리오">
+        <a class="folder-tab" data-chapter="about" href="./about.html"><span>About</span></a>
+        <a class="folder-tab" data-chapter="works" href="./works.html"><span>Works</span></a>
+        <a class="folder-tab" data-chapter="peerreview" href="./peerreview.html"><span>Reviews</span></a>
+        <a class="folder-tab" data-chapter="contact" href="./contact.html"><span>Contact</span></a>
+      </nav>
+      <a class="bookmark-ribbon" href="./archive.html" aria-current="page" aria-label="Playground 아카이브 — 폴라로이드 기록"><span class="bm-ribbon"><span class="bm-label">Archive</span></span></a>
+
+      <main class="folder-paper" id="content">
+        <div class="paper-deco" aria-hidden="true"><span class="flower f1"></span><span class="flower f2"></span><span class="ostars"></span><span class="script"></span></div>
+
+        <header class="folder-header">
+          <h1 class="lm-title" aria-label="ARCHIVE"><span class="lm-char" aria-hidden="true">A</span><span class="lm-char" aria-hidden="true">R</span><span class="lm-char" aria-hidden="true">C</span><span class="lm-char" aria-hidden="true">H</span><span class="lm-char" aria-hidden="true">I</span><span class="lm-char" aria-hidden="true">V</span><span class="lm-char" aria-hidden="true">E</span></h1>
+          <p class="arc-kicker">Playground<br><b>2020 — NOW</b></p>
+        </header>
+        <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="ARCHIVE 본문">
+          <p class="arc-lead">수업 밖에서 직접 만들고 운영한 일들을 폴라로이드로 붙여 두었습니다. 테이프 위 흰 글씨는 그때 적어 둔 메모입니다.</p>
+
+          <div class="arc-board">
+            <!-- 01 · 마을예술창작소 서포터즈 활동 인증서 -->
+            <figure class="arc-card">
+              <div class="polaroid">
+                <a class="pol-photo pol-photo--contain" href="./images/awards/cert-maparchive.webp" data-zoom data-caption="마을예술창작소 서포터즈 활동 인증서 · 서울특별시 마을예술창작소 · 2020.12.31">
+                  <img src="./images/awards/cert-maparchive.webp?v=20261218" width="1240" height="1754" alt="마을예술창작소 서포터즈 활동 인증서 (서울특별시 마을예술창작소, 2020.12)" loading="lazy">
+                </a>
+                <span class="pol-tape" aria-hidden="true"><span class="hand">마을예술창작소</span><span class="hand hand--sub">2020.12 · 서포터즈</span></span>
+                <span class="pol-date">Map &amp; Archiving 프로그램<em> · 활동 인증서</em></span>
+              </div>
+            </figure>
+
+            <!-- 02 · 도시과학상 분석부문 -->
+            <figure class="arc-card">
+              <div class="polaroid">
+                <a class="pol-photo pol-photo--contain" href="./images/awards/cert-urbanscience.webp" data-zoom data-caption="도시과학상 분석부문 상장 · 서울시립대학교 도시과학대학 · 2020.12.18 · 제2020-39호">
+                  <img src="./images/awards/cert-urbanscience.webp?v=20261218" width="1240" height="1754" alt="도시과학상 분석부문 상장 (서울시립대학교 도시과학대학, 2020.12)" loading="lazy">
+                </a>
+                <span class="pol-tape" aria-hidden="true"><span class="hand">도시과학상</span><span class="hand hand--sub">2020.12 · 분석부문</span></span>
+                <span class="pol-date">도시과학대학<em> · 제2020-39호</em></span>
+              </div>
+            </figure>
+
+            <!-- 03 · SWYP 3기 1위 Babpool -->
+            <figure class="arc-card">
+              <div class="polaroid">
+                <a class="pol-photo" href="./images/archive/babpool-swyp.webp" data-zoom data-caption="SWYP 3기 1위 · 대학생 오프라인 네트워킹 서비스 Babpool(밥풀) · 2024.03.23 · (주)스위그">
+                  <img src="./images/archive/babpool-swyp.webp?v=20261218" width="1080" height="1350" alt="SWYP 3기 1위 Babpool(밥풀) 앱 화면 목업" loading="lazy">
+                  <span class="pol-dot" aria-hidden="true"></span>
+                </a>
+                <span class="pol-tape" aria-hidden="true"><span class="hand">Babpool</span><span class="hand hand--sub">SWYP 3기 1위 · 2024.03</span></span>
+                <span class="pol-date">대학생 오프라인 네트워킹 서비스
+                  <span class="pol-links"><a href="./about.html">상장 보기</a></span>
+                </span>
+              </div>
+            </figure>
+
+            <!-- 04 · 스트로베리 필드 편집숍 (경북 영주) -->
+            <figure class="arc-card">
+              <div class="polaroid">
+                <a class="pol-photo" href="https://www.instagram.com/strawberryfields.pjt/" target="_blank" rel="noopener">
+                  <img src="./images/archive/strawberry-fields.webp?v=20261218" width="524" height="655" alt="스트로베리 필드 편집숍 외관 — 경북 영주 (인스타그램 @strawberryfields.pjt)" loading="lazy">
+                  <span class="pol-dot" aria-hidden="true"></span>
+                </a>
+                <span class="pol-tape" aria-hidden="true"><span class="hand">Strawberry Fields</span><span class="hand hand--sub">경북 영주 · at STAXX</span></span>
+                <span class="pol-date">8개 로컬 브랜드 편집숍 · @strawberryfields.pjt<br>팔로워 2,542 · 최근 30일 조회 24.6만
+                  <span class="pol-links"><a href="https://www.instagram.com/strawberryfields.pjt/" target="_blank" rel="noopener">Instagram</a><a href="https://staxx.tistory.com/269" target="_blank" rel="noopener">글 읽기</a><a href="https://www.staxx.co.kr/strawberryfields" target="_blank" rel="noopener">STAXX</a></span>
+                </span>
+              </div>
+            </figure>
+
+            <!-- 05 · 대한민국 플로깅 코스 공모전 최우수상 (2022.11) -->
+            <figure class="arc-card">
+              <div class="polaroid">
+                <a class="pol-photo pol-photo--contain" href="./images/archive/plogging-bupyeong.webp" data-zoom data-caption="「무기여, 잘 있거라」 부평 현대사 플로깅 코스 · 대한민국 플로깅 코스 공모전 최우수상 · 2022.11">
+                  <img src="./images/archive/plogging-bupyeong.webp?v=20261218" width="990" height="1400" alt="「무기여, 잘 있거라」 부평 현대사 플로깅 코스 지도 (2022.11 최우수상)" loading="lazy">
+                </a>
+                <span class="pol-tape" aria-hidden="true"><span class="hand">플로깅 코스 공모전</span><span class="hand hand--sub">2022.11 · 최우수상</span></span>
+                <span class="pol-date">「무기여, 잘 있거라」<em> · 부평 현대사 플로깅</em>
+                  <span class="pol-links"><a href="https://archives.v1365.or.kr/items/show/17685" target="_blank" rel="noopener">수상 기록</a></span>
+                </span>
+              </div>
+            </figure>
+
+            <!-- 06 · 이젠아카데미 Slack — 동료 프로덕트 피드백 공유 -->
+            <figure class="arc-card">
+              <div class="polaroid">
+                <a class="pol-photo" href="./images/archive/ezen-slack.webp" data-zoom data-caption="이젠아카데미 수강 중 Slack — 동료 프로덕트 'meview'를 공유하고 서로 피드백을 주고받은 기록 · 2026">
+                  <img src="./images/archive/ezen-slack.webp?v=20261218" width="1080" height="1350" alt="이젠아카데미 Slack에서 동료 프로덕트 피드백을 공유한 대화 캡처" loading="lazy">
+                  <span class="pol-dot" aria-hidden="true"></span>
+                </a>
+                <span class="pol-tape" aria-hidden="true"><span class="hand">적응력 · 주도적 소통</span><span class="hand hand--sub">이젠아카데미 · 2026</span></span>
+                <span class="pol-date">동료 프로덕트 'meview' 피드백 공유<em> · 팀 케미</em></span>
+              </div>
+            </figure>
+
+            <!-- 07 · 학술대회 참가 — 사진이 오면 아래 img 주소만 바꾸면 됩니다.
+                 <a class="pol-photo"><img src="./images/archive/conference.webp" alt="학술대회 참가"></a> -->
+            <figure class="arc-card">
+              <div class="polaroid">
+                <span class="pol-photo pol-photo--soon"><span>Photo</span><span>Coming Soon</span></span>
+                <span class="pol-tape" aria-hidden="true"><span class="hand">학술대회 참가</span><span class="hand hand--sub">PHOTO SOON</span></span>
+                <span class="pol-date">사진 준비 중</span>
+              </div>
+            </figure>
+
+            <!-- 08 · 프로그램 운영 1 — 사진 자리 -->
+            <figure class="arc-card">
+              <div class="polaroid">
+                <span class="pol-photo pol-photo--soon"><span>Photo</span><span>Coming Soon</span></span>
+                <span class="pol-tape" aria-hidden="true"><span class="hand">프로그램 운영 1</span><span class="hand hand--sub">PHOTO SOON</span></span>
+                <span class="pol-date">사진 준비 중</span>
+              </div>
+            </figure>
+
+            <!-- 09 · 프로그램 운영 2 — 사진 자리 -->
+            <figure class="arc-card">
+              <div class="polaroid">
+                <span class="pol-photo pol-photo--soon"><span>Photo</span><span>Coming Soon</span></span>
+                <span class="pol-tape" aria-hidden="true"><span class="hand">프로그램 운영 2</span><span class="hand hand--sub">PHOTO SOON</span></span>
+                <span class="pol-date">사진 준비 중</span>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="cert-modal" id="cert-modal" aria-hidden="true" hidden>
+    <div class="cert-modal__backdrop" data-cert-close></div>
+    <figure class="cert-modal__box" role="dialog" aria-modal="true" aria-labelledby="cert-modal-caption">
+      <button type="button" class="cert-modal__close" data-cert-close aria-label="닫기">✕</button>
+      <img id="cert-modal-img" src="" alt="">
+      <figcaption class="cert-modal__caption" id="cert-modal-caption"></figcaption>
+    </figure>
+  </div>
+  <script>
+  (() => {
+    const modal = document.getElementById('cert-modal');
+    if (!modal) return;
+    const img = document.getElementById('cert-modal-img');
+    const caption = document.getElementById('cert-modal-caption');
+    const links = [...document.querySelectorAll('[data-zoom]')];
+    let last = null;
+    const open = (a) => {
+      last = a;
+      img.src = a.getAttribute('href');
+      const thumb = a.querySelector('img');
+      img.alt = thumb ? thumb.alt : '';
+      caption.textContent = a.dataset.caption || '';
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      modal.querySelector('.cert-modal__close').focus();
+    };
+    const close = () => {
+      modal.hidden = true;
+      modal.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      if (last) last.focus();
+    };
+    links.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(a); }));
+    modal.addEventListener('click', (e) => { if (e.target.closest('[data-cert-close]')) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+      else if (e.key.startsWith('Arrow') || e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp') e.stopPropagation();
+    }, true);
+  })();
+  </script>
+</body>
+</html>

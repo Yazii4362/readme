@@ -18,11 +18,15 @@
     peerreview: './peerreview.html',
     contact: './contact.html',
   };
+  // ORDER 밖에서 리본 책갈피로만 들어가는 장(아카이브). 스크롤로 넘기는 순서에는 넣지 않고,
+  // 들어오고 나가는 전환만 같은 방식으로 맞춘다.
+  const EXTRA = { archive: './archive.html' };
   const dirKey = 'pf-dir';
   const root = document.documentElement;
   const chapter = root.dataset.page;
   const index = ORDER.indexOf(chapter);
-  if (index < 0) return;                       // 상세 페이지(work/*)에서는 쓰지 않는다
+  const extra = chapter in EXTRA;              // 아카이브에서만 true
+  if (index < 0 && !extra) return;             // 상세 페이지(work/*)에서는 쓰지 않는다
 
   // ── 들어오는 전환: 새 장이 첫 페인트부터 살짝 아래(위)에서 올라온다 ──
   let entered = null;
@@ -84,6 +88,7 @@
   const QUIET = 220;      // 안쪽 스크롤이 멈춘 뒤 이만큼 지나야 "한 번 더"로 센다
   const NEED = 70;        // 이만큼 굴려야 넘어간다(마우스 휠 한 칸 ≈ 100)
 
+  const addScrollNav = () => {
   window.addEventListener('wheel', (event) => {
     if (locked || blocked() || event.ctrlKey) return;
     const d = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
@@ -119,6 +124,8 @@
     if (performance.now() - lastScroll < 240) return;
     go(dir);
   }, { passive: true });
+  };
+  if (index >= 0) addScrollNav();
 
   // ── 탭 · 모서리 링크도 같은 전환으로 ──
   const chapterOfLink = (a) => {
@@ -132,6 +139,14 @@
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (event.button !== 0) return;
+    // 빨간 리본 책갈피 → 아카이브. 같은 전환으로 넘어간다.
+    const ribbon = event.target.closest('a.bookmark-ribbon');
+    if (ribbon) {
+      if (chapter === 'archive') return;       // 아카이브에서는 그대로 둔다
+      event.preventDefault();
+      go(1, ribbon.getAttribute('href'));
+      return;
+    }
     const a = event.target.closest('a.folder-tab, a.page-turn');
     if (!a) return;
     const ch = chapterOfLink(a);
@@ -147,7 +162,7 @@
     if (!scroller) return;
     scroller.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
     // 키보드로도: 안쪽 끝에서 PageDown/Space, 위에서 PageUp (입력 중이면 무시)
-    document.addEventListener('keydown', (event) => {
+    const keyboardNav = (event) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || locked) return;
       const tag = (event.target && event.target.tagName) || '';
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || event.target.isContentEditable) return;
@@ -161,7 +176,8 @@
         if (performance.now() - lastScroll < QUIET) return;
         event.preventDefault(); go(-1);
       }
-    });
+    };
+    if (!extra) document.addEventListener('keydown', keyboardNav);
     window.addEventListener('resize', measure, { passive: true });
     // 섹션으로 들어왔을 때는 늘 그 장의 처음부터 보여 준다
     if (entered) { scroller.scrollTop = 0; }
@@ -182,6 +198,7 @@
       document.head.append(link);
     });
   };
+  if (index < 0) return;
   if (document.readyState === 'complete') prefetch();
   else window.addEventListener('load', prefetch, { once: true });
 })();

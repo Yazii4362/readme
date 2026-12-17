@@ -35,6 +35,77 @@ html.pf-leave[data-pf-dir="prev"] .folder-frame {
   html.pf-leave .folder-frame { transition: opacity .12s linear; transform: none; }
 }
 
+/* ── 빨간 리본 책갈피 — Playground 아카이브로 가는 길 (2026-12-18) ────────
+   종이 위쪽 오른쪽에 책 사이에 꽂힌 리본처럼 늘어뜨린다. 살짝 흔들리고,
+   누르면 아래로 한 번 잦아들었다가 폴라로이드 아카이브로 넘어간다. */
+.bookmark-ribbon {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  z-index: 4;
+  display: block;
+  width: 26px;
+  height: clamp(118px, 19vh, 168px);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.bookmark-ribbon .bm-ribbon {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: top center;
+  animation: bm-sway 6.4s ease-in-out infinite alternate;
+  transition: transform .32s cubic-bezier(.2, .8, .2, 1);
+  filter: drop-shadow(-2px 3px 5px rgb(40 6 10 / .30));
+}
+.bookmark-ribbon .bm-ribbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .26), transparent 20%, rgb(255 255 255 / .26) 44%,
+      transparent 60%, rgb(0 0 0 / .28)),
+    linear-gradient(180deg, #C4382B, #A0201A 62%, #8A1A15);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+}
+html .bookmark-ribbon .bm-label {
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  writing-mode: vertical-rl;
+  font: 500 9px/1 var(--mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / .95);
+  text-shadow: 0 1px 1px rgb(90 10 8 / .45);
+}
+.bookmark-ribbon:hover .bm-ribbon,
+.bookmark-ribbon:focus-visible .bm-ribbon {
+  animation-play-state: paused;
+  transform: rotate(0deg) translateY(5px) scaleY(1.02);
+}
+.bookmark-ribbon:focus-visible { outline: none; }
+.bookmark-ribbon:focus-visible .bm-ribbon { outline: 2px solid #fff; outline-offset: 3px; border-radius: 2px; }
+.bookmark-ribbon[aria-current] .bm-ribbon::before {
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .28), transparent 20%, rgb(255 255 255 / .22) 44%,
+      transparent 60%, rgb(0 0 0 / .3)),
+    linear-gradient(180deg, #A3201B, #7E1712 62%, #6B120E);
+}
+@keyframes bm-sway {
+  from { transform: rotate(.85deg); }
+  to   { transform: rotate(-1.15deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bookmark-ribbon .bm-ribbon { animation: none; }
+}
+@media (max-width: 1199px) {
+  .bookmark-ribbon { top: 28px; right: 10px; width: 23px; height: clamp(92px, 13vh, 128px); }
+  html .bookmark-ribbon .bm-label { font-size: 8.5px; letter-spacing: .14em; top: 7px; }
+}
+
 /* ── 안쪽 스크롤 ────────────────────────────────────────────────────────
    다른 장은 한 화면에 맞춰 넘치지 않지만 Works 는 카드 6장이라 다 들어가지
    않는다. fit.css 의 `overflow: hidden`(한 화면 맞춤)을 Works 에서만 풀어서
