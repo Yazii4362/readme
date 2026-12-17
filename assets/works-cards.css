@@ -51,7 +51,15 @@
 .wk-thumb { position: relative; }
 .wk-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .wk-face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.wk-face--back { transform: rotateY(180deg); }
+.wk-face--back {
+  transform: rotateY(180deg);
+  display: grid; place-items: center;
+  background: var(--tint, #111); color: var(--tint-ink, #fff);
+}
+.wk-back { display: grid; gap: 7px; justify-items: center; padding: 0 14px; text-align: center; }
+.wk-back-no { font: 600 clamp(7.5px, 1vh, 8.5px)/1 var(--mono); letter-spacing: .22em; opacity: .68; }
+.wk-back-name { font: 800 clamp(15px, 3.6cqi, 22px)/1.1 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; letter-spacing: -.03em; word-break: keep-all; }
+.wk-back-note { font: 500 clamp(8.5px, 1.4cqi, 10px)/1.4 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; opacity: .74; word-break: keep-all; }
 .wk-thumb[aria-pressed="true"] .wk-flip,
 .wk-thumb.is-flipped .wk-flip { transform: rotateY(180deg); }
 @media (hover: hover) and (pointer: fine) {
