@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pairchive-landing.vercel.app/sitemap.xml
