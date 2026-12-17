@@ -4,16 +4,21 @@
 
   /* nav background once the page moves */
   const nav = document.getElementById('nav');
+  const dock = document.getElementById('dock');
   const onScroll = () => {
-    nav.classList.toggle('is-scrolled', window.scrollY > 12);
+    const y = window.scrollY;
+    if (nav) nav.classList.toggle('is-scrolled', y > 12);
+    if (dock) dock.classList.toggle('is-on', y > 620);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* reveal on view */
   const items = Array.from(document.querySelectorAll('.reveal'));
+  const revealAll = () => items.forEach((el) => el.classList.add('in'));
+
   if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('in'));
+    revealAll();
   } else {
     const io = new IntersectionObserver(
       (entries) => {
@@ -27,30 +32,15 @@
           io.unobserve(el);
         });
       },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.12 }
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
     );
     items.forEach((el) => io.observe(el));
-  }
-
-  /* gentle hero parallax */
-  const device = document.querySelector('.hero__device');
-  if (device && !reduce) {
-    let ticking = false;
-    const update = () => {
-      const y = Math.min(window.scrollY, 700);
-      device.style.setProperty('--par', (y * 0.06).toFixed(1) + 'px');
-      ticking = false;
-    };
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(update);
-        }
-      },
-      { passive: true }
-    );
-    update();
+    /* safety net: nothing stays invisible if the observer misses */
+    window.setTimeout(() => {
+      items.forEach((el) => {
+        const box = el.getBoundingClientRect();
+        if (box.top < window.innerHeight && box.bottom > 0) el.classList.add('in');
+      });
+    }, 2200);
   }
 })();
