@@ -261,7 +261,9 @@ html .project-cover--swell { background: #F2C9B8; background-color: #F2C9B8; }
 @media (min-width: 900px) {
   html[data-layout="works"] .project-directory[data-view="grid"] { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); column-gap: clamp(16px, 2.6cqi, 32px); row-gap: clamp(12px, 2.6vh, 28px); }
   html[data-layout="works"] .project-directory[data-view="grid"] .project-link { display: flex; flex-direction: column; transform: none !important; }
-  html[data-layout="works"] .project-directory[data-view="grid"] .project-cover { flex: 1 1 0; min-height: 0; width: 100%; height: auto; transform: none !important; rotate: none !important; border-radius: 4px; font-size: clamp(1.2rem, 2.4vw, 2.2rem); }
+  html[data-layout="works"] .project-directory[data-view="grid"] .project-cover { flex: 0 1 auto; aspect-ratio: 16 / 10; min-height: 0; width: 100%; height: auto; transform: none !important; rotate: none !important; border-radius: 4px; font-size: clamp(1.2rem, 2.4vw, 2.2rem); }
+  /* 설명이 두 줄인 카드도 세 줄 높이를 잡아 줘서 썸네일 높이·카드 밑선이 맞는다 */
+  html[data-layout="works"] .project-directory[data-view="grid"] .project-summary { min-height: 4.5em; }
   html[data-layout="works"] .project-directory[data-view="grid"] .project, html[data-layout="works"] .project-directory[data-view="grid"] .project-caption { transform: none !important; rotate: none !important; }
   html[data-layout="works"] .project-directory[data-view="grid"] .project-caption { padding-top: clamp(14px, 2.4vh, 22px); }
   html[data-layout="works"] .project-directory[data-view="grid"] .project-name { font-size: clamp(1rem, 2.3vh, 1.25rem); }
@@ -373,9 +375,12 @@ html[data-layout="works"] .project-directory[data-view="grid"] .project-link:hov
 html[data-layout="works"] .project-summary { display: block; margin-top: 2px; font: 400 clamp(.75rem, 1.6vh, .875rem)/1.5 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif; color: color-mix(in srgb, var(--ink) 82%, transparent); word-break: keep-all; }
 @media (max-width: 899px) { html[data-layout="works"] .project-summary { font-size: clamp(.6875rem, 1.45vh, .8125rem); line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } html[data-layout="works"] .project-directory[data-view="grid"] .project-name { font-size: clamp(.9375rem, 2.2vh, 1.125rem); } }
 
-/* 썸네일: 자르지 않고 통째로 — 남는 자리는 같은 그림을 흐리게 깔아 채운다 */
-.project-thumb { object-fit: contain; z-index: 1; }
-.project-thumb-bg { position: absolute; inset: -24px; background-size: cover; background-position: center; filter: blur(22px) saturate(1.05); transform: scale(1.1); }
+/* 썸네일: 카드에 꽉 채운다.
+   데스크톱은 카드 비율(16:10)에 맞춘 넓은 썸네일(cover-wide), 휴대폰은 목록용
+   세로 썸네일(cover-tall)을 <picture>로 받아 온다. 두 파일 모두 목업이 잘리지 않게
+   여백을 배경으로 이어 붙여 만든 것이라 cover로 채워도 내용이 잘리지 않는다. */
+.project-thumb { object-fit: cover; object-position: center; z-index: 1; }
+html[data-layout="works"] .project-cover picture { display: contents; }
 html[data-layout="works"] .cover-acts { z-index: 2; }
 
 /* 장식(별·꽃)이 화면 밖으로 몇 px 나가도 페이지가 밀리지 않게 */
