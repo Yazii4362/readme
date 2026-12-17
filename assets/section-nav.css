@@ -34,3 +34,18 @@ html.pf-leave[data-pf-dir="prev"] .folder-frame {
   html.pf-enter .folder-frame { animation: none; }
   html.pf-leave .folder-frame { transition: opacity .12s linear; transform: none; }
 }
+
+/* ── 안쪽 스크롤 ────────────────────────────────────────────────────────
+   다른 장은 한 화면에 맞춰 넘치지 않지만 Works 는 카드 6장이라 다 들어가지
+   않는다. fit.css 의 `overflow: hidden`(한 화면 맞춤)을 Works 에서만 풀어서
+   휠·손가락으로 끝까지 내려갈 수 있게 한다. 끝에 닿은 뒤 한 번 더 굴리면
+   위 스크립트가 다음 장으로 넘긴다(overscroll-behavior: contain 이라
+   끝에서 튕길 때 페이지가 아니라 이 규칙이 먼저 받는다). */
+html[data-layout="works"] .folder-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+html[data-layout="works"] .folder-scroll::-webkit-scrollbar { width: 0; height: 0; }

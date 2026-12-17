@@ -1,34 +1,18 @@
 /* ══ Works — 프로젝트 카드 (2026-12-18 개편) ══════════════════════════════
    참고 이미지 스타일에 맞춘 카드 그리드. 이 파일은 works.html 에서만 불러온다. */
 
-/* ── 머리: 02 — WORK / 프로젝트가 이야기를 하게. / HOVER OR TAP… ── */
-.wk-head { display: block; flex: 0 0 auto; padding: 2px 4px 10px; }
-.wk-eyebrow {
-  margin: 0 0 8px;
-  font: 500 clamp(8px, 1.05vh, 9.5px)/1 var(--mono);
-  letter-spacing: .2em; text-transform: uppercase;
-  color: rgb(27 23 24 / .6);
-}
-.wk-title {
-  margin: 0;
-  font: 800 clamp(1.35rem, 4.6cqi, 2.05rem)/1.15 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
-  letter-spacing: -.045em; color: var(--ink);
-  word-break: keep-all;
-}
-.wk-title em { font-style: normal; color: #D8382C; }
-.wk-hint {
-  margin: 8px 0 0;
-  font: 500 clamp(7.5px, 1vh, 9px)/1.3 var(--mono);
-  letter-spacing: .16em; text-transform: uppercase;
-  color: rgb(27 23 24 / .5);
-}
-
-/* ── 카드 그리드 ── */
+/* ── 카드 그리드: 휴대폰 1열 · 태블릿 2열 · 데스크톱 3열 ── */
 .wk-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(12px, 2.2cqi, 18px);
-  margin: 0; padding: 2px 4px 10px; list-style: none;
+  margin: 0; padding: 8px 4px 18px; list-style: none;
+}
+@media (min-width: 810px) {
+  .wk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .wk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .wk-card {
   display: flex; flex-direction: column; min-width: 0;
@@ -133,15 +117,38 @@
 .wk-group span { max-width: 68%; font: 400 clamp(8.5px, 1.3cqi, 9.5px)/1.45 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: rgb(27 23 24 / .6); text-align: right; word-break: keep-all; }
 
 /* ── 좁은 화면: 한 줄 카드 ── */
-@media (max-width: 1199px) {
-  .wk-grid { grid-template-columns: minmax(0, 1fr); }
-  .wk-thumb { aspect-ratio: 16 / 9; }
-}
 @media (max-width: 809px) {
+  .wk-thumb { aspect-ratio: 16 / 9; }
   .wk-extra { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .wk-card { border-radius: 18px; }
   .wk-body { padding: 12px 13px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .wk-flip { transition: none; }
+}
+
+/* ── 데스크톱 3열 (1200px~) ─────────────────────────────────────────────
+   카드 6장이 3×2로 한 화면에 들어오게: 두 줄이 스크롤 영역 높이를 나눠 갖고,
+   모자란 높이는 썸네일이 줄어서 맞춘다. 카드 폭이 좁아지는 만큼 글자·여백도
+   조금 조이되, 내용(요약·역할·기간·버튼)은 그대로 둔다. */
+@media (min-width: 1200px) {
+  .wk-grid {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6cqi, 16px);
+    min-height: 100%;
+    padding: 6px 4px 8px;
+  }
+  .wk-card { min-height: 0; }
+  .wk-thumb { aspect-ratio: auto; flex: 1 1 0; min-height: 108px; }
+  .wk-body { padding: 10px 12px 11px; gap: 6px; }
+  .wk-tags { gap: 3px; }
+  .wk-tags li { padding: 2px 7px 2px; letter-spacing: .06em; }
+  .wk-name { font-size: clamp(13px, 1.35cqi, 15px); }
+  .wk-sum { -webkit-line-clamp: 2; line-height: 1.5; font-size: clamp(9.5px, 1.02cqi, 10.5px); }
+  .wk-meta { gap: 2px; padding-top: 6px; }
+  .wk-meta div { grid-template-columns: 22px minmax(0, 1fr); column-gap: 6px; }
+  .wk-acts { gap: 5px; padding-top: 2px; }
+  .wk-btn { padding: 5px 9px 4px; font-size: clamp(8px, .82cqi, 9px); }
+  .wk-back-name { font-size: clamp(14px, 2cqi, 19px); }
 }
