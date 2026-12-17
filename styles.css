@@ -259,8 +259,8 @@ em{font-style:normal;color:var(--green-glow)}
   display:block;font-size:.7rem;letter-spacing:.22em;font-weight:700;
   color:rgba(61,220,132,.8);margin-bottom:12px;
 }
-.pain b{display:block;font-size:clamp(1rem,1.5vw,1.12rem);letter-spacing:-0.03em;font-weight:700}
-.pain p{margin-top:8px;font-size:.92rem;line-height:1.7;color:rgba(242,244,239,.66)}
+.pain b{display:block;font-size:clamp(1.04rem,1.6vw,1.2rem);letter-spacing:-0.03em;font-weight:700}
+.pain p{margin-top:9px;font-size:.93rem;line-height:1.7;color:rgba(242,244,239,.66)}
 .band__close{
   margin-top:clamp(38px,5vw,64px);
   font-size:clamp(1rem,2vw,1.32rem);font-weight:700;letter-spacing:-0.03em;
@@ -294,19 +294,39 @@ em{font-style:normal;color:var(--green-glow)}
   transform:rotate(-45deg) translateY(-2px);border-radius:1px;
 }
 .feature__visual{display:flex;justify-content:center;position:relative}
+.feature__visual::before{
+  content:"";position:absolute;left:50%;top:50%;z-index:0;
+  width:min(560px,88%);aspect-ratio:1;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(3,154,67,.13),rgba(3,154,67,0) 65%);
+  pointer-events:none;
+}
+.feature__visual>*{position:relative;z-index:1}
 .device--feature{width:min(312px,66vw)}
 .feature--paper .device,.feature--shelf .device{
   box-shadow:0 0 0 1px rgba(16,32,25,.08) inset, 0 40px 70px -40px rgba(16,32,25,.55);
   filter:drop-shadow(0 22px 34px rgba(16,32,25,.16));
 }
 
+/* product-shot cards (supplied mockups) */
+.shot{margin:0;overflow:hidden;border-radius:clamp(18px,2.4vw,26px);background:#fff}
+.shot img{width:100%;height:auto;display:block}
+.shot--reactions{
+  width:min(100%,470px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.10), 0 46px 80px -46px rgba(0,0,0,.95);
+}
+.feature--shelf .shot--mint,
+.shot--mint{
+  width:min(100%,452px);
+  box-shadow:0 0 0 1px rgba(16,32,25,.07), 0 40px 70px -46px rgba(16,32,25,.6);
+}
 /* shelf visual */
-.feature__visual--shelf{align-items:center;justify-content:center;gap:clamp(10px,2.2vw,26px)}
-.device--pair{width:min(48%,232px)}
-.device--pair-2{transform:translateY(7%)}
+.feature__visual--shelf{position:relative;align-items:center;justify-content:center}
+.device--peek{
+  position:absolute;right:0;bottom:-7%;width:min(38%,188px);
+  transform:rotate(3.5deg);z-index:3;
+}
 @media(max-width:520px){
-  .feature__visual--shelf{gap:8px}
-  .device--pair{width:48%}
+  .device--peek{width:36%;right:-1%;bottom:-6%}
 }
 
 /* steps */
