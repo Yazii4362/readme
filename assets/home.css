@@ -477,3 +477,39 @@ html[data-page="contact"] #folder-scroll a[href^="mailto:"]::after, html[data-pa
   .about-page .ab-photo { width: 100% !important; height: auto !important; aspect-ratio: 4/3 !important; }
   .about-page .ab-photo img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: top; }
 }
+
+/* ══ Reviews: 리뷰가 잘리지 않게 (2026-12-17) ═══════════════════════════════
+   리뷰 페이지는 종이 한 장에 담으려고 리뷰 칸 높이를 화면 높이에 맞춰 고정했고,
+   넘치는 글은 overflow:hidden 으로 잘라 냈다. 그래서 김주은 님처럼 긴 리뷰는
+   휴대폰(390×844)에서 첫 문단이 통째로 사라지고, 노트북(1366×768)에서는 둘째
+   단이 잘렸다. 이제 칸은 내용 높이만큼 늘어나고, 종이가 모자라면 종이 안에서
+   스크롤된다. 끝을 흐리게 덮던 mask 도 없앤다 — 글은 언제나 끝까지 읽힌다. */
+html[data-layout="peerreview"] .folder-scroll {
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+}
+html[data-layout="peerreview"] .pr-grid {
+  flex: 0 0 auto; min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none; grid-auto-rows: auto;
+  align-content: start; gap: 0;
+  padding-bottom: clamp(36px, 6vh, 64px);   /* 접힌 모서리(다음 장 버튼) 아래로 마지막 줄이 숨지 않게 */
+}
+html[data-layout="peerreview"] .pr-card,
+html[data-layout="peerreview"] .pr-card:nth-child(2),
+html[data-layout="peerreview"] .pr-card--long {
+  grid-column: 1 / -1; grid-row: auto; min-height: 0; overflow: visible;
+}
+html[data-layout="peerreview"] .pr-quote {
+  flex: 0 0 auto; min-height: 0; overflow: visible;
+  -webkit-mask-image: none; mask-image: none;
+}
+html[data-layout="peerreview"] .pr-card--long .pr-quote { column-count: 1; flex: 0 0 auto; }
+@media (min-width: 700px) {
+  html[data-layout="peerreview"] .pr-card--long .pr-quote { column-count: 2; column-gap: clamp(20px, 4cqi, 48px); }
+}
+/* 휴대폰: 한 장에 최대한 담되, 모자라면 스크롤 */
+@media (max-width: 699px) {
+  html[data-layout="peerreview"] .pr-grid { grid-template-rows: none; }
+  html[data-layout="peerreview"] .pr-quote { font-size: clamp(.8125rem, 3.6vw, .9rem); line-height: 1.62; }
+  html[data-layout="peerreview"] .pr-card { padding-block: 12px; gap: 8px; }
+}
