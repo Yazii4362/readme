@@ -68,7 +68,7 @@
 }
 
 /* 본문 */
-.wk-body { display: grid; gap: 8px; padding: 12px 14px 13px; }
+.wk-body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 12px 14px 13px; }
 .wk-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .wk-tags li {
   padding: 3px 8px 2px; border: 1px solid #E5E7EB; border-radius: 999px; background: #fff;
@@ -92,7 +92,7 @@
 .wk-meta div { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
 .wk-meta dt { font: 600 clamp(7.5px, .95vh, 8.5px)/1.5 var(--mono); letter-spacing: .06em; color: rgb(27 23 24 / .45); }
 .wk-meta dd { margin: 0; font: 400 clamp(9px, 1.45cqi, 10px)/1.5 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: rgb(27 23 24 / .7); word-break: keep-all; }
-.wk-acts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+.wk-acts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 3px; }
 .wk-btn {
   display: inline-flex; align-items: center; gap: .3em;
   padding: 6px 10px 5px; border: 1px solid #E5E7EB; border-radius: 999px; background: #fff;
