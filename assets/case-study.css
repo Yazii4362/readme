@@ -864,6 +864,12 @@ html[data-layout="detail"] .case-study--scroll .detail-section { display: grid; 
 html[data-layout="detail"] .case-study--scroll .case-figure { display: block; margin: 0; padding: 0; border: 0; background: none; height: auto; min-height: 0; }
 html[data-layout="detail"] .case-study--scroll .case-figure::before { content: none; }
 html[data-layout="detail"] .case-study--scroll .case-img { display: block; width: 100%; height: auto; max-width: none; max-height: none; border-radius: 0; box-shadow: none; }
+/* 세로로 긴 광고 이미지(인스타그램 스토리 9:16 등)는 종이 폭을 다 채우지 않고
+   폰 화면 크기로 가운데에 놓는다 — 페이지가 이미지 하나에 잡아먹히지 않게. */
+html[data-layout="detail"] .case-study--scroll .case-figure--story .case-img {
+  width: auto; height: auto; max-width: min(100%, 420px); max-height: 76vh;
+  margin-inline: auto; border-radius: 10px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
+}
 html[data-layout="detail"] .case-study--scroll .case-figure--missing { display: none; }
 /* 긴 상세페이지 한 장: 틈 없이 */
 html[data-layout="detail"] .case-study--seamless .detail-section { gap: 0; max-width: 860px; margin-inline: auto; }
