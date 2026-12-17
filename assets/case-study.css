@@ -864,12 +864,6 @@ html[data-layout="detail"] .case-study--scroll .detail-section { display: grid; 
 html[data-layout="detail"] .case-study--scroll .case-figure { display: block; margin: 0; padding: 0; border: 0; background: none; height: auto; min-height: 0; }
 html[data-layout="detail"] .case-study--scroll .case-figure::before { content: none; }
 html[data-layout="detail"] .case-study--scroll .case-img { display: block; width: 100%; height: auto; max-width: none; max-height: none; border-radius: 0; box-shadow: none; }
-/* 세로로 긴 광고 이미지(인스타그램 스토리 9:16 등)는 종이 폭을 다 채우지 않고
-   폰 화면 크기로 가운데에 놓는다 — 페이지가 이미지 하나에 잡아먹히지 않게. */
-html[data-layout="detail"] .case-study--scroll .case-figure--story .case-img {
-  width: auto; height: auto; max-width: min(100%, 420px); max-height: 76vh;
-  margin-inline: auto; border-radius: 10px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
-}
 html[data-layout="detail"] .case-study--scroll .case-figure--missing { display: none; }
 /* 긴 상세페이지 한 장: 틈 없이 */
 html[data-layout="detail"] .case-study--seamless .detail-section { gap: 0; max-width: 860px; margin-inline: auto; }
@@ -1109,3 +1103,43 @@ html[data-layout="detail"] .case-study--scroll .detail-section--nodes .section-t
   .node-shots { max-width: 100%; gap: 10px; }
   .node-shots--1 { max-width: 240px; }
 }
+
+/* ══ 앱 화면 미리보기 — 가로 스와이프 (앱스토어 미리보기 느낌) ══════════════
+   화면 높이를 기준으로 잡고 폭은 이미지 비율을 따라간다(3:4, 9:16 이 섞여도
+   카드 높이가 같아 줄이 고르게 보인다). 옆 칸이 살짝 걸쳐 보여 넘길 수 있음을
+   알리고, 아래 점 표시가 현재 위치를 보여 준다.                              */
+html[data-layout="detail"] .au-carousel { --auc-h: clamp(228px, 38vh, 336px); }
+html[data-layout="detail"] .auc-track {
+  display: flex; gap: clamp(10px, 1.8cqi, 16px);
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  padding: 2px 0 4px;
+}
+html[data-layout="detail"] .auc-track::-webkit-scrollbar { display: none; }
+html[data-layout="detail"] .auc-slide { flex: 0 0 auto; height: var(--auc-h); margin: 0; scroll-snap-align: center; }
+html[data-layout="detail"] .auc-slide--missing { display: none; }
+html[data-layout="detail"] .auc-img {
+  display: block; width: auto; height: 100%; border-radius: 14px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent),
+              0 10px 26px -16px rgb(0 0 0 / .45);
+}
+html[data-layout="detail"] .auc-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+html[data-layout="detail"] .auc-dot {
+  width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  transition: width .22s ease, background .22s ease;
+  cursor: pointer;
+}
+html[data-layout="detail"] .auc-dot[aria-current="true"] { width: 20px; background: var(--ink); }
+html[data-layout="detail"] .auc-dot:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 699px) {
+  html[data-layout="detail"] .au-carousel { --auc-h: clamp(236px, 33vh, 320px); }
+  html[data-layout="detail"] .auc-dot { width: 7px; height: 7px; }
+  html[data-layout="detail"] .auc-dot[aria-current="true"] { width: 22px; }
+}
+
+/* 피치덱: 장표를 위에서 아래로 이어 붙이는 자리 */
+html[data-layout="detail"] .deck-stack { display: grid; gap: clamp(16px, 2.4vh, 24px); }
+html[data-layout="detail"] .deck-stack .case-figure { margin: 0; }
