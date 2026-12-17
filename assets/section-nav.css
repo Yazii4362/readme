@@ -1,0 +1,36 @@
+/* ══ 섹션 전환 (2026-12-18) ══════════════════════════════════════════════
+   폴더 탭 GNB는 그대로 두고, 한 장(섹션)이 화면에 꽉 찬 채로 다음 장으로 넘어간다.
+   - 스크롤: 안쪽 스크롤이 끝에 닿은 뒤 한 번 더 굴리면 다음/이전 섹션으로
+   - 탭·모서리 링크: 같은 전환으로 이동
+   전환은 폴더 프레임만 살짝 밀고 흐려지게 해서, 페이지가 새로 뜨는 느낌을 지운다. */
+
+@keyframes pf-in-next {
+  from { opacity: 0; transform: translateY(26px) scale(.994); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes pf-in-prev {
+  from { opacity: 0; transform: translateY(-26px) scale(.994); }
+  to   { opacity: 1; transform: none; }
+}
+
+html.pf-enter .folder-frame {
+  animation: pf-in-next .42s cubic-bezier(.22, .7, .2, 1) both;
+}
+html.pf-enter[data-pf-dir="prev"] .folder-frame {
+  animation-name: pf-in-prev;
+}
+
+html.pf-leave .folder-frame {
+  opacity: 0;
+  transform: translateY(-20px) scale(.994);
+  transition: opacity .2s ease-out, transform .24s cubic-bezier(.4, 0, 1, 1);
+  pointer-events: none;
+}
+html.pf-leave[data-pf-dir="prev"] .folder-frame {
+  transform: translateY(20px) scale(.994);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.pf-enter .folder-frame { animation: none; }
+  html.pf-leave .folder-frame { transition: opacity .12s linear; transform: none; }
+}

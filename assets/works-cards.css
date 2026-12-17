@@ -1,0 +1,139 @@
+/* ══ Works — 프로젝트 카드 (2026-12-18 개편) ══════════════════════════════
+   참고 이미지 스타일에 맞춘 카드 그리드. 이 파일은 works.html 에서만 불러온다. */
+
+/* ── 머리: 02 — WORK / 프로젝트가 이야기를 하게. / HOVER OR TAP… ── */
+.wk-head { display: block; flex: 0 0 auto; padding: 2px 4px 10px; }
+.wk-eyebrow {
+  margin: 0 0 8px;
+  font: 500 clamp(8px, 1.05vh, 9.5px)/1 var(--mono);
+  letter-spacing: .2em; text-transform: uppercase;
+  color: rgb(27 23 24 / .6);
+}
+.wk-title {
+  margin: 0;
+  font: 800 clamp(1.35rem, 4.6cqi, 2.05rem)/1.15 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  letter-spacing: -.045em; color: var(--ink);
+  word-break: keep-all;
+}
+.wk-title em { font-style: normal; color: #D8382C; }
+.wk-hint {
+  margin: 8px 0 0;
+  font: 500 clamp(7.5px, 1vh, 9px)/1.3 var(--mono);
+  letter-spacing: .16em; text-transform: uppercase;
+  color: rgb(27 23 24 / .5);
+}
+
+/* ── 카드 그리드 ── */
+.wk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.2cqi, 18px);
+  margin: 0; padding: 2px 4px 10px; list-style: none;
+}
+.wk-card {
+  display: flex; flex-direction: column; min-width: 0;
+  background: #fff;
+  border: 1px solid rgb(27 23 24 / .1);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgb(27 23 24 / .04), 0 14px 26px -22px rgb(27 23 24 / .35);
+  overflow: hidden;
+}
+
+/* 썸네일 — 호버(마우스) 또는 탭으로 뒤집힌다 */
+.wk-thumb {
+  display: block; width: 100%; aspect-ratio: 16 / 10;
+  margin: 0; padding: 0; border: 0; background: #f2efec;
+  cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent;
+  perspective: 1000px;
+}
+.wk-flip { position: absolute; inset: 0; transform-style: preserve-3d;
+  transition: transform .62s cubic-bezier(.4, .05, .2, 1); }
+.wk-thumb { position: relative; }
+.wk-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.wk-face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.wk-face--back { transform: rotateY(180deg); }
+.wk-thumb[aria-pressed="true"] .wk-flip,
+.wk-thumb.is-flipped .wk-flip { transform: rotateY(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .wk-thumb:hover .wk-flip,
+  .wk-thumb:focus-visible .wk-flip { transform: rotateY(180deg); }
+}
+
+/* 본문 */
+.wk-body { display: grid; gap: 8px; padding: 12px 14px 13px; }
+.wk-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.wk-tags li {
+  padding: 3px 8px 2px; border: 1px solid #E5E7EB; border-radius: 999px; background: #fff;
+  font: 600 clamp(7.5px, .95vh, 8.5px)/1.35 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: rgb(27 23 24 / .58);
+}
+.wk-tags li.wk-year { border-color: rgb(216 56 44 / .42); color: #C8372B; font-weight: 700; }
+.wk-name {
+  margin: 1px 0 0;
+  font: 800 clamp(13px, 2.5cqi, 15.5px)/1.25 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  letter-spacing: -.02em; color: var(--ink);
+}
+.wk-sum {
+  margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  overflow: hidden;
+  font: 400 clamp(9.5px, 1.55cqi, 10.5px)/1.6 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
+  color: rgb(27 23 24 / .66);
+  word-break: keep-all;
+}
+.wk-meta { display: grid; gap: 3px; margin: 2px 0 0; padding-top: 8px; border-top: 1px solid rgb(27 23 24 / .08); }
+.wk-meta div { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.wk-meta dt { font: 600 clamp(7.5px, .95vh, 8.5px)/1.5 var(--mono); letter-spacing: .06em; color: rgb(27 23 24 / .45); }
+.wk-meta dd { margin: 0; font: 400 clamp(9px, 1.45cqi, 10px)/1.5 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: rgb(27 23 24 / .7); word-break: keep-all; }
+.wk-acts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+.wk-btn {
+  display: inline-flex; align-items: center; gap: .3em;
+  padding: 6px 10px 5px; border: 1px solid #E5E7EB; border-radius: 999px; background: #fff;
+  font: 700 clamp(8px, 1.05vh, 9px)/1.15 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
+  letter-spacing: -.005em; color: #111; text-decoration: none; white-space: nowrap;
+  transition: border-color .18s, background .18s, color .18s;
+}
+.wk-btn:hover, .wk-btn:focus-visible { border-color: #111; }
+.wk-btn--dark { background: #111; border-color: #111; color: #fff; }
+.wk-btn--dark:hover, .wk-btn--dark:focus-visible { background: #D8382C; border-color: #D8382C; color: #fff; }
+
+/* ── AWARDS · ACTIVITIES ── */
+.wk-extra {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.4cqi, 18px);
+  padding: 8px 4px 22px; margin-top: 4px;
+}
+.wk-group {
+  min-width: 0;
+  padding: 12px 14px 8px;
+  background: rgb(255 255 255 / .72);
+  border: 1px solid rgb(27 23 24 / .09);
+  border-radius: 16px;
+}
+.wk-group h2 {
+  margin: 0; padding: 0 0 8px;
+  font: 600 clamp(8px, 1vh, 9px)/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
+  color: rgb(27 23 24 / .55);
+  border-bottom: 1px solid rgb(27 23 24 / .14);
+}
+.wk-group ul { margin: 0; padding: 0; list-style: none; }
+.wk-group li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding: 7px 0 6px; border-bottom: 1px solid rgb(27 23 24 / .1);
+}
+.wk-group li:last-child { border-bottom: 0; }
+.wk-group strong { font: 600 clamp(10px, 1.6cqi, 11px)/1.4 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: var(--ink); }
+.wk-group span { max-width: 68%; font: 400 clamp(8.5px, 1.3cqi, 9.5px)/1.45 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; color: rgb(27 23 24 / .6); text-align: right; word-break: keep-all; }
+
+/* ── 좁은 화면: 한 줄 카드 ── */
+@media (max-width: 1199px) {
+  .wk-grid { grid-template-columns: minmax(0, 1fr); }
+  .wk-thumb { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 809px) {
+  .wk-extra { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .wk-card { border-radius: 18px; }
+  .wk-body { padding: 12px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk-flip { transition: none; }
+}
