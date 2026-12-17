@@ -1,7 +1,7 @@
 /* ══ Archive — Playground 폴라로이드 기록 (2026-12-18) ═══════════════════
-   빨간 리본 책갈피로 들어오는 장. 검은 마스킹 테이프로 붙인 폴라로이드에
-   흰 겔리롤 펜 손글씨로 제목·날짜를 적는다. 사진이 오면 카드 안의
-   <img> 주소만 바꾸면 되도록 자리를 잡아 두었다.                        */
+   빨간 리본 책갈피로 들어오는 장. 폴라로이드를 두 칸 지그재그로 늘어놓고,
+   아래 흰 여백에 펜으로 적은 듯한 손글씨 캡션을 붙인다.
+   사진이 오면 카드 안의 <img> 주소만 바꾸면 되도록 자리를 잡아 두었다.  */
 
 :root {
   --archive: #D9C4A6;          /* 마닐라 탭 */
@@ -41,52 +41,57 @@ html[data-layout="archive"] .paper-deco .script { display: none; }
 .arc-kicker b { font-weight: 600; color: color-mix(in srgb, var(--ink) 78%, transparent); }
 
 .arc-lead {
-  margin: 0 0 clamp(8px, 1.6vh, 14px);
+  margin: 0 0 clamp(14px, 2.6vh, 24px);
   max-width: 62ch;
   font: 400 clamp(.8125rem, 1.7vh, .9375rem)/1.6 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
   color: color-mix(in srgb, var(--ink) 86%, transparent);
   word-break: keep-all;
 }
 
-/* ── 폴라로이드 진열 ──────────────────────────────────────────────────── */
+/* ── 지그재그 두 칸 진열 ──────────────────────────────────────────────────
+   한 줄에 한 장씩, 왼쪽·오른쪽을 번갈아 놓아 가운데에 여백이 생긴다. */
 .arc-board {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(18px, 3vh, 30px) clamp(16px, 2.6cqi, 26px);
-  padding: 6px 4px clamp(8px, 1.6vh, 14px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(26px, 4.4vh, 50px);
+  padding: 4px 6px clamp(16px, 3vh, 34px);
 }
-
 .arc-card {
   position: relative;
   margin: 0;
+  width: min(100%, 47%);
   min-width: 0;
-  padding-top: 12px;      /* 테이프가 카드 위로 삐져나올 자리 */
 }
+.arc-card:nth-child(even) { align-self: flex-end; }
 
+/* ── 폴라로이드 ───────────────────────────────────────────────────────── */
 .polaroid {
   position: relative;
   margin: 0;
-  padding: 8px 8px 0;
+  padding: 9px 9px 0;
   background: #fff;
   box-shadow:
-    0 1px 2px rgb(61 30 38 / .12),
-    0 10px 18px -10px rgb(61 30 38 / .32);
+    0 1px 2px rgb(61 30 38 / .13),
+    0 12px 22px -12px rgb(61 30 38 / .34);
   transform: rotate(var(--rot, 0deg));
   transition: transform .32s cubic-bezier(.2, .8, .2, 1), box-shadow .32s;
 }
-.arc-card:nth-child(1) .polaroid { --rot: -1.4deg; }
-.arc-card:nth-child(2) .polaroid { --rot: 1.1deg; }
-.arc-card:nth-child(3) .polaroid { --rot: -.7deg; }
-.arc-card:nth-child(4) .polaroid { --rot: 1.5deg; }
+.arc-card:nth-child(1) .polaroid { --rot: -1.3deg; }
+.arc-card:nth-child(2) .polaroid { --rot: 1deg; }
+.arc-card:nth-child(3) .polaroid { --rot: -.9deg; }
+.arc-card:nth-child(4) .polaroid { --rot: 1.2deg; }
 .arc-card:nth-child(5) .polaroid { --rot: -1.1deg; }
-.arc-card:nth-child(6) .polaroid { --rot: .8deg; }
+.arc-card:nth-child(6) .polaroid { --rot: .9deg; }
+.arc-card:nth-child(7) .polaroid { --rot: -1.2deg; }
+.arc-card:nth-child(8) .polaroid { --rot: 1.1deg; }
+.arc-card:nth-child(9) .polaroid { --rot: -.8deg; }
 .arc-card:hover .polaroid,
 .arc-card:focus-within .polaroid {
-  transform: rotate(0deg) translateY(-2px);
+  transform: rotate(0deg) translateY(-3px);
   box-shadow:
-    0 2px 3px rgb(61 30 38 / .14),
-    0 18px 26px -14px rgb(61 30 38 / .38);
+    0 2px 4px rgb(61 30 38 / .15),
+    0 20px 30px -16px rgb(61 30 38 / .4);
 }
 
 .pol-photo {
@@ -94,11 +99,11 @@ html[data-layout="archive"] .paper-deco .script { display: none; }
   display: block;
   aspect-ratio: 4 / 5;
   background: #fff;
-  overflow: visible;      /* 테이프 조각이 사진 밖으로 삐져나온다 */
+  overflow: hidden;
   box-shadow: inset 0 0 0 1px rgb(61 30 38 / .07);
   -webkit-tap-highlight-color: transparent;
 }
-.pol-photo > img, .pol-photo > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.pol-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* 종이·지도처럼 사각형이 중요한 사진은 잘리지 않게 액자 안에 맞춘다 */
 .pol-photo--contain { background: #F1EDE5; }
 .pol-photo--contain img { object-fit: contain; }
@@ -109,8 +114,7 @@ html[data-layout="archive"] .paper-deco .script { display: none; }
   display: grid;
   place-items: center;
   gap: 6px;
-  background:
-    linear-gradient(180deg, #F0EBE1, #E8E2D6);
+  background: linear-gradient(180deg, #F0EBE1, #E8E2D6);
   box-shadow: inset 0 0 0 1px rgb(61 30 38 / .10);
   cursor: default;
 }
@@ -130,79 +134,47 @@ html[data-layout="archive"] .paper-deco .script { display: none; }
   pointer-events: none;
 }
 
-/* 카드 아래 흰 여백: 짧은 인쇄 메모 */
+/* ── 아래 흰 여백: 펜 손글씨 제목 + 인쇄 메모 ──────────────────────────── */
+.pol-note {
+  display: block;
+  padding: 10px 3px 2px;
+  text-align: center;
+}
+.pol-note .hand {
+  display: block;
+  font-family: 'Nanum Pen Script', 'Gaegu', cursive;
+  font-size: clamp(17px, 2.5vh, 22px);
+  line-height: 1.05;
+  letter-spacing: .01em;
+  color: #241D1C;
+  transform: rotate(-.7deg);
+  word-break: keep-all;
+}
+.pol-note .hand--sub {
+  margin-top: 2px;
+  font-size: clamp(12px, 1.6vh, 14px);
+  color: rgb(36 29 28 / .66);
+  transform: rotate(.5deg);
+}
+
 .pol-date {
   display: block;
-  min-height: 40px;
-  padding: 14px 1px 8px;
-  font: 500 clamp(8px, 1.05vh, 9.5px)/1.5 var(--mono);
+  padding: 6px 2px 12px;
+  text-align: center;
+  font: 500 clamp(8px, 1.05vh, 9.5px)/1.55 var(--mono);
   letter-spacing: .05em;
   color: rgb(61 30 38 / .62);
   word-break: keep-all;
 }
 .pol-date em { font-style: normal; color: rgb(61 30 38 / .42); }
 .pol-date a {
-  color: rgb(61 30 38 / .78);
+  color: rgb(61 30 38 / .8);
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-thickness: 1px;
 }
 .pol-date a:hover { color: var(--ink); }
-.pol-links { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 3px; }
-
-/* ── 검은 마스킹 테이프 + 흰 겔리롤 손글씨 ─────────────────────────────── */
-.pol-tape {
-  position: absolute;
-  top: -13px;
-  left: -2%;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  width: 104%;
-  height: clamp(42px, 5.6vh, 54px);
-  padding: 0 8px;
-  background: url(./tape/tape-torn.png) center / 100% 100% no-repeat;
-  filter: drop-shadow(0 2px 2px rgb(20 10 8 / .22));
-  transform: rotate(-1.6deg);
-  pointer-events: none;
-}
-.arc-card:nth-child(even) .pol-tape { transform: rotate(1.4deg); }
-
-.pol-tape .hand {
-  font-family: 'Nanum Pen Script', 'Gaegu', cursive;
-  color: #fff;
-  font-size: clamp(13px, 1.75vh, 16px);
-  line-height: 1.05;
-  letter-spacing: .01em;
-  text-align: center;
-  white-space: nowrap;
-  text-shadow: 0 0 1px rgb(255 255 255 / .55);
-  transform: rotate(-.8deg);
-}
-.pol-tape .hand--sub {
-  font-size: clamp(10px, 1.3vh, 12px);
-  color: rgb(255 255 255 / .88);
-  letter-spacing: .02em;
-  transform: rotate(.7deg);
-}
-
-/* 장식용 도트 테이프 조각 — 사진 아래쪽에 비스듬히 */
-.pol-dot {
-  position: absolute;
-  right: -6%;
-  bottom: -6px;
-  z-index: 3;
-  width: 54%;
-  height: clamp(15px, 2vh, 20px);
-  background: url(./tape/tape-dot-02.png) center / 100% 100% no-repeat;
-  transform: rotate(-6deg);
-  pointer-events: none;
-  filter: drop-shadow(0 1px 1px rgb(20 10 8 / .18));
-}
-.arc-card:nth-child(even) .pol-dot { left: -6%; right: auto; transform: rotate(5deg); background-image: url(./tape/tape-dot-01.png); }
+.pol-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 9px; margin-top: 4px; }
 
 /* ── 원본 크게 보기 ───────────────────────────────────────────────────── */
 .cert-modal { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -216,15 +188,13 @@ html[data-layout="archive"] .paper-deco .script { display: none; }
 
 /* ── 좁은 화면 ────────────────────────────────────────────────────────── */
 @media (max-width: 1099px) {
-  .arc-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arc-card { width: min(100%, 60%); }
 }
-@media (max-width: 620px) {
-  .arc-board { grid-template-columns: minmax(0, 1fr); max-width: 300px; margin-inline: auto; gap: 28px; }
-  .pol-date { min-height: 0; }
+@media (max-width: 700px) {
+  .arc-board { align-items: center; gap: 30px; }
+  .arc-card, .arc-card:nth-child(even) { width: min(100%, 330px); align-self: center; }
   .arc-lead { font-size: .8125rem; }
   .arc-kicker { padding-right: 44px; }
-}
-@media (max-height: 760px) and (min-width: 621px) {
-  .arc-board { gap: 16px 12px; }
-  .pol-date { min-height: 38px; }
+  .pol-note .hand { font-size: 19px; }
+  .pol-note .hand--sub { font-size: 13px; }
 }
