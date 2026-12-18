@@ -31,7 +31,7 @@ html[data-layout="archive"] .paper-deco .script { display: none; }
 .arc-kicker {
   margin: 0;
   align-self: end;
-  padding: 0 34px 6px 0;   /* 오른쪽 빨간 리본 자리를 비워 둔다 */
+  padding: 0 6px 6px 0;   /* 리본을 숨긴 동안(2026-12-19~)은 오른쪽 여백만 남기고 펼침. 리본을 되살리면 34px로 */
   text-align: right;
   font: 500 clamp(8px, 1.1vh, 9.5px)/1.7 var(--mono);
   letter-spacing: .2em;
@@ -194,7 +194,7 @@ html[data-layout="archive"] .paper-deco .script { display: none; }
   .arc-board { align-items: center; gap: 30px; }
   .arc-card, .arc-card:nth-child(even) { width: min(100%, 330px); align-self: center; }
   .arc-lead { font-size: .8125rem; }
-  .arc-kicker { padding-right: 44px; }
+  .arc-kicker { padding-right: 6px; }
   .pol-note .hand { font-size: 19px; }
   .pol-note .hand--sub { font-size: 13px; }
 }

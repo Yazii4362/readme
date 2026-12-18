@@ -37,13 +37,16 @@ html.pf-leave[data-pf-dir="prev"] .folder-frame {
 
 /* ── 빨간 리본 책갈피 — Playground 아카이브로 가는 길 (2026-12-18) ────────
    종이 위쪽 오른쪽에 책 사이에 꽂힌 리본처럼 늘어뜨린다. 살짝 흔들리고,
-   누르면 아래로 한 번 잦아들었다가 폴라로이드 아카이브로 넘어간다. */
+   누르면 아래로 한 번 잦아들었다가 폴라로이드 아카이브로 넘어간다.
+   ※ 2026-12-19 요청: 디자인을 다듬을 때까지 숨김. 되살리려면 아래
+     .bookmark-ribbon 의 display: none 을 display: block 으로 되돌리고
+     archive.css 의 .arc-kicker 오른쪽 여백(리본 자리)도 함께 돌리면 된다. */
 .bookmark-ribbon {
   position: absolute;
   top: 0;
   right: 14px;
   z-index: 4;
-  display: block;
+  display: none;
   width: 26px;
   height: clamp(118px, 19vh, 168px);
   text-decoration: none;
