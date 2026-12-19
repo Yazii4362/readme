@@ -26,7 +26,6 @@
   <link rel="stylesheet" href="../assets/common.css?v=20261211d">
   <link rel="stylesheet" href="../assets/works.css?v=20261211d">
   <link rel="stylesheet" href="../assets/case-study.css?v=20261211d">
-  <link rel="stylesheet" href="../assets/ux-case.css?v=20261220a">
   <link rel="stylesheet" href="../assets/fit.css?v=20261211d">
   <link rel="stylesheet" href="../assets/doodles.css?v=20261211d">
   <link rel="stylesheet" href="../assets/home.css?v=20261218b">
@@ -111,71 +110,7 @@
       <div class="project-links"><a class="project-link-badge project-link-badge--primary" href="https://yazii4362.github.io/readme/poppi-donuts/" target="_blank" rel="noopener">▶ Live Site ↗</a><a class="project-link-badge project-link-badge--secondary" href="https://www.figma.com/design/Ko38FoHslzYMuqKtEKm2ir/Project.Donut?node-id=145-407" target="_blank" rel="noopener">Figma ↗</a></div>
     </div>
   </header>
-  <section class="detail-section detail-section--prose"><h2 class="section-title">문제</h2><div class="section-content"><p class="section-text">5명이 화면을 나눠 맡으면 페이지마다 여백과 글자 크기가 조금씩 달라집니다. 하나씩 보면 괜찮지만 이어서 보면 같은 브랜드로 보이지 않았습니다.</p><p class="section-text">로고와 6색 팔레트는 이미 정해져 있어 바꿀 수 없었고, 데스크톱으로만 그린 화면이 많아 폭이 좁아지면 레이아웃이 깨졌습니다.</p><p class="section-text">POPPI DONUTS는 팝아트처럼 톡톡 튀는 컬러의 프리미엄 도넛 브랜드입니다. 브랜드 스토리, 메뉴, 매장, 이벤트·소식, 창업 안내, 고객 지원까지 여섯 페이지를 5명이 나눠 맡았습니다. 목표는 페이지마다 다른 목소리가 아니라 하나의 브랜드로 읽히는 것이었습니다.</p></div></section><section class="detail-section detail-section--prose"><h2 class="section-title">접근</h2><div class="section-content"><p class="section-text">확정된 6색에 주조·보조·배경·포인트·텍스트의 역할을 다시 붙이고, 반복되는 요소는 컴포넌트로 묶었습니다. ‘전체를 다시 맞추자’는 일은 누구의 업무도 아니었기에, 제가 기준을 문서로 정리하고 어긋난 화면을 직접 고쳤습니다.</p><p class="section-text">발견 → 탐색 → 신뢰 → 구매 → 공유 순서로 저니맵을 그려 메인 페이지의 구성을 정했습니다. 메인 페이지는 기획부터 개발까지 맡았습니다. 종이 위에서 정한 기준이 코드에서도 지켜지는지 직접 확인하고 싶었습니다.</p></div></section>
-  <section class="detail-section detail-section--prose">
-    <h2 class="section-title">UX 전략</h2>
-    <div class="section-content">
-      <p class="section-text">앞에서 그린 ‘발견 → 탐색 → 신뢰 → 구매 → 공유’ 저니맵을 페이지 순서로 옮기면 이렇게 됩니다. 여섯 페이지가 같은 컴포넌트를 쓰도록 묶은 것도, 이 흐름이 페이지마다 끊기지 않게 하려는 것이었습니다.</p>
-      <ol class="ux-flow">
-        <li><span class="ux-flow-no">01</span><span class="ux-flow-name">발견</span><span class="ux-flow-desc"><strong>메인 첫 화면</strong> — “DONUT WORRY, BE POPPI” 한 문장과 ‘도넛 고르러 가기’ 버튼 하나만 둡니다. 바로 아래 메뉴 이름 띠(CORN·PEACH·MELON·BLUEBERRY)로 브랜드의 색을 먼저 보여 줍니다.</span></li>
-        <li><span class="ux-flow-no">02</span><span class="ux-flow-name">탐색</span><span class="ux-flow-desc"><strong>Menu</strong> — 전체·시즌·과일·기본 탭과 BEST 뱃지로 메뉴를 좁힙니다. 도넛을 누르면 설명·원산지·알레르기 정보를 어느 메뉴든 같은 형식으로 확인합니다.</span></li>
-        <li><span class="ux-flow-no">03</span><span class="ux-flow-name">신뢰</span><span class="ux-flow-desc"><strong>Brand Story · Business</strong> — 2010년부터 이어 온 연표, 당일 생산 시스템, 누적 판매량·매장 수·고객 만족도 같은 숫자, 6단계 창업 절차를 그대로 보여 줍니다.</span></li>
-        <li><span class="ux-flow-no">04</span><span class="ux-flow-name">구매</span><span class="ux-flow-desc"><strong>Order · Store · Business</strong> — 온라인 주문, 매장 찾기(도/시·구/군·점포 유형 필터), 창업 문의. 세 갈래 버튼을 목적별로 나눠 둡니다.</span></li>
-        <li><span class="ux-flow-no">05</span><span class="ux-flow-name">공유</span><span class="ux-flow-desc"><strong>Event · SNS</strong> — SNS 인증 이벤트와 ‘POPPI 모먼트’ 섹션으로, 매장에서의 경험이 사이트 밖으로 이어지게 합니다.</span></li>
-      </ol>
-      <p class="section-text">여섯 페이지 모두 오른쪽 위의 같은 원형 버튼을 누르면 전체 화면 메뉴가 열립니다. 페이지가 바뀌어도 메뉴는 늘 같은 자리에서 같은 방식으로 열립니다.</p>
-      <blockquote class="case-quote">페이지가 달라 보인 건 취향이 아니라, 함께 쓰는 규칙이 없었기 때문입니다.</blockquote>
-    </div>
-  </section>
-  <section class="detail-section detail-section--prose">
-    <h2 class="section-title">핵심 의사결정</h2>
-    <div class="section-content">
-      <p class="section-text">디자인 시스템을 문서로 남긴 것도, 메인 페이지의 순서를 정한 것도 같은 질문에서 시작했습니다. 5명이 각자 만들어도 같은 브랜드로 보이게 하려면, 무엇을 정해 둬야 할까요?</p>
-      <ol class="ux-decisions">
-        <li class="ux-decision">
-          <div class="ux-head"><span class="ux-no">01</span><h3 class="ux-title">확정된 6색은 두고, 역할만 나눕니다</h3><span class="ux-chip">디자인 시스템</span></div>
-          <dl class="ux-facts">
-            <div><dt>고민</dt><dd>페이지마다 색이 달라 보이는데, 팔레트를 새로 잡을지 이미 정해진 6색 안에서 풀지.</dd></div>
-            <div><dt>결정</dt><dd>Poppi Orange #ED6325, Poppi Yellow #F8A720, Peach Ivory #FDE2CF, Poppi Pink #FBA5BC, Deep Cacao #452319, Off White Ivory #FFFCF6 여섯 색은 그대로 두고, 주조색·보조색·배경·포인트·텍스트의 역할을 다시 맡겼습니다.</dd></div>
-            <div><dt>근거</dt><dd>로고와 브랜드 컬러는 팀이 함께 쓰는 약속이라, 바꾸면 페이지마다 해석이 또 달라집니다. 역할을 먼저 정해 두면 새 요소를 만들 때도 “이건 배경인지 포인트인지”만 고르면 됩니다.</dd></div>
-          </dl>
-        </li>
-        <li class="ux-decision">
-          <div class="ux-head"><span class="ux-no">02</span><h3 class="ux-title">반복되는 요소는 컴포넌트 하나로 묶습니다</h3><span class="ux-chip">일관성</span></div>
-          <dl class="ux-facts">
-            <div><dt>고민</dt><dd>어긋난 화면을 각자 알아서 고칠지, 기준을 문서로 정해 같은 규칙으로 다시 맞출지.</dd></div>
-            <div><dt>결정</dt><dd>버튼·카드·탭·모달·입력칸·헤더·푸터의 여백과 글자 크기, 모서리, 상태를 컴포넌트로 정하고 문서로 남겼습니다. 기준에 어긋난 화면은 제가 직접 고쳤습니다.</dd></div>
-            <div><dt>근거</dt><dd>“전체를 다시 맞추자”는 말은 누구의 업무도 아니라, 그냥 두면 금세 다시 어긋납니다. 기준이 문서로 있으면 5명이 각자 맡아도 같은 결과가 나오고, 논의도 취향이 아니라 규칙을 두고 짧게 끝납니다.</dd></div>
-          </dl>
-        </li>
-        <li class="ux-decision">
-          <div class="ux-head"><span class="ux-no">03</span><h3 class="ux-title">페이지마다 다음 행동은 하나만 남깁니다</h3><span class="ux-chip">주 버튼</span></div>
-          <dl class="ux-facts">
-            <div><dt>고민</dt><dd>메인에 주문·매장·창업·스토리를 같은 크기로 나열할지, 단계마다 주 버튼을 하나로 정할지.</dd></div>
-            <div><dt>결정</dt><dd>메인은 “도넛 고르러 가기” → 스토리·이벤트 → “창업 문의하기” → 온라인 주문·매장 찾기 순으로, 버튼의 크기와 위치를 나눴습니다. 서브 페이지도 마찬가지입니다. 메뉴는 탭과 BEST 뱃지로, 매장은 도/시·구/군·점포 유형 필터로, 고객 지원은 FAQ와 문의 유형 폼으로 다음 행동을 하나씩 좁힙니다.</dd></div>
-            <div><dt>근거</dt><dd>목적이 다른 버튼이 같은 크기로 나란히 있으면, 어디를 눌러야 할지 고르기 어렵습니다. 단계마다 주 버튼이 하나면 POPPI를 처음 보는 사람도, 가맹을 알아보는 사람도 같은 페이지에서 자기 길을 찾습니다.</dd></div>
-          </dl>
-        </li>
-        <li class="ux-decision">
-          <div class="ux-head"><span class="ux-no">04</span><h3 class="ux-title">좁은 화면까지, 화면 폭 기준으로 다시 짰습니다</h3><span class="ux-chip">반응형</span></div>
-          <dl class="ux-facts">
-            <div><dt>고민</dt><dd>화면이 좁아지면 요소를 숨길지, 기준 폭을 정해 같은 요소를 다시 배치할지.</dd></div>
-            <div><dt>결정</dt><dd>1024px·768px·480px을 기준으로 그리드 칸 수를 줄이고, 가로로 길었던 카드와 메뉴를 세로 흐름으로 바꿨습니다. 여백과 글자 크기도 같은 변수에서 함께 줄어들게 해, 페이지마다 다른 대응이 생기지 않게 했습니다.</dd></div>
-            <div><dt>근거</dt><dd>팀이 나눠 만든 화면 중에는 데스크톱 기준으로만 그린 것이 많았습니다. 반응형을 ‘나중에 덧붙이는 일’이 아니라 같은 컴포넌트의 다른 상태로 보면, 화면 폭마다 예외를 새로 만들지 않아도 됩니다.</dd></div>
-          </dl>
-        </li>
-        <li class="ux-decision">
-          <div class="ux-head"><span class="ux-no">05</span><h3 class="ux-title">브랜드의 신뢰는 문장이 아니라 순서와 숫자로</h3><span class="ux-chip">숫자와 순서</span></div>
-          <dl class="ux-facts">
-            <div><dt>고민</dt><dd>“좋은 브랜드입니다”를 감성 문구로 말할지, 시간과 숫자로 보여 줄지.</dd></div>
-            <div><dt>결정</dt><dd>Brand Story는 2010·2013·2017·2022·2025의 연표로, Business는 누적 판매량·매장 수·당일 생산·고객 만족도 지표와 ‘How POPPI Begins’ 6단계, A·B·C 맞춤 창업 플랜으로 구성했습니다.</dd></div>
-            <div><dt>근거</dt><dd>방문자와 예비 창업자가 궁금한 건 분위기가 아니라 “계속되는 브랜드인가”, “얼마가 드는가”입니다. 숫자와 절차를 먼저 보여 주면, 신뢰는 문구의 말투가 아니라 정보를 대하는 태도에서 생깁니다.</dd></div>
-          </dl>
-        </li>
-      </ol>
-    </div>
-  </section>
-  <section class="detail-section detail-section--prose"><h2 class="section-title">결과</h2><div class="section-content"><p class="section-text">페이지마다 달랐던 스타일이 하나로 맞춰지고, 데스크톱 전용이던 사이트가 좁은 화면에서도 깨지지 않게 됐습니다.</p><p class="section-text">5인 팀 프로젝트로 학원 최우수상을 받았습니다. 갈등을 없애려 애쓰기보다 판단 기준을 함께 쓰는 편이 논의를 줄인다는 것을 이때 배웠습니다.</p></div></section><section class="detail-section"><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/01.webp?v=20261211d" alt="POPPI DONUTS 이미지 1" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/02.webp?v=20261211d" alt="POPPI DONUTS 이미지 2" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/03.webp?v=20261211d" alt="POPPI DONUTS 이미지 3" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/04.webp?v=20261211d" alt="POPPI DONUTS 이미지 4" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/05.webp?v=20261211d" alt="POPPI DONUTS 이미지 5" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/06.webp?v=20261211d" alt="POPPI DONUTS 이미지 6" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/07.webp?v=20261211d" alt="POPPI DONUTS 이미지 7" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure></section>
+  <section class="detail-section detail-section--prose"><h2 class="section-title">문제</h2><div class="section-content"><p class="section-text">5명이 화면을 나눠 맡으면 페이지마다 여백과 글자 크기가 조금씩 달라집니다. 하나씩 보면 괜찮지만 이어서 보면 같은 브랜드로 보이지 않았습니다.</p><p class="section-text">로고와 6색 팔레트는 이미 정해져 있어 바꿀 수 없었고, 데스크톱으로만 그린 화면이 많아 폭이 좁아지면 레이아웃이 깨졌습니다.</p></div></section><section class="detail-section detail-section--prose"><h2 class="section-title">접근</h2><div class="section-content"><p class="section-text">확정된 6색에 주조·보조·배경·포인트·텍스트의 역할을 다시 붙이고, 반복되는 요소는 컴포넌트로 묶었습니다. ‘전체를 다시 맞추자’는 일은 누구의 업무도 아니었기에, 제가 기준을 문서로 정리하고 어긋난 화면을 직접 고쳤습니다.</p><p class="section-text">발견 → 탐색 → 신뢰 → 구매 → 공유 순서로 저니맵을 그려 메인 페이지의 구성을 정했습니다. 메인 페이지는 기획부터 개발까지 맡았습니다. 종이 위에서 정한 기준이 코드에서도 지켜지는지 직접 확인하고 싶었습니다.</p></div></section><section class="detail-section detail-section--prose"><h2 class="section-title">결과</h2><div class="section-content"><p class="section-text">페이지마다 달랐던 스타일이 하나로 맞춰지고, 데스크톱 전용이던 사이트가 좁은 화면에서도 깨지지 않게 됐습니다.</p><p class="section-text">5인 팀 프로젝트로 학원 최우수상을 받았습니다. 갈등을 없애려 애쓰기보다 판단 기준을 함께 쓰는 편이 논의를 줄인다는 것을 이때 배웠습니다.</p></div></section><section class="detail-section"><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/01.webp?v=20261211d" alt="POPPI DONUTS 이미지 1" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/02.webp?v=20261211d" alt="POPPI DONUTS 이미지 2" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/03.webp?v=20261211d" alt="POPPI DONUTS 이미지 3" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/04.webp?v=20261211d" alt="POPPI DONUTS 이미지 4" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/05.webp?v=20261211d" alt="POPPI DONUTS 이미지 5" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/06.webp?v=20261211d" alt="POPPI DONUTS 이미지 6" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure><figure class="case-figure"><img class="case-img" src="../images/projects/poppi/07.webp?v=20261211d" alt="POPPI DONUTS 이미지 7" loading="lazy" onerror="this.closest('figure').classList.add('case-figure--missing')"></figure></section>
 </article>
         </div>
         <a class="page-turn" data-next="works" href="muda.html" aria-label="다음 장: MUDA"><span class="page-turn-label">MUDA →</span></a>
