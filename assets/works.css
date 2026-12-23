@@ -66,7 +66,6 @@
   box-shadow: var(--shadow-photo);
 }
 
-.project-cover--danggo { background: #633311; }
 .project-cover--poppi { background: #fff7b8; color: var(--ink); }
 .project-cover--pairchive { background: #e6ebed; color: var(--ink); }
 
@@ -189,7 +188,6 @@ html .project-directory[data-view="grid"] .project-link:focus-visible { outline:
 
 /* 이미지가 오기 전까지의 임시 커버: 팔레트에 맞춘 파스텔 */
 html .project-cover, html .project-cover--bradingo { background: #AFC0E6; color: var(--ink); }
-html .project-cover--danggo    { background: #EBCDB0; }
 html .project-cover--poppi     { background: #F5ECB4; }
 html .project-cover--pairchive { background: #D8D0EA; }
 
@@ -241,7 +239,6 @@ html .project-directory[data-view="grid"] .project-link:hover .project-cover {
   box-shadow: 1.5px 1.5px 0 rgb(255 255 255 / .85), 0 22px 30px -16px rgb(20 10 30 / .5), 0 1px 2px rgb(20 10 30 / .18);
 }
 html .project-cover, html .project-cover--bradingo { background-color: #BCCBEA; }
-html .project-cover--danggo    { background-color: #F0D6BE; }
 html .project-cover--poppi     { background-color: #F6EFC2; }
 html .project-cover--pairchive { background-color: #DDD5EC; }
 

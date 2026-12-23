@@ -208,7 +208,6 @@ html[data-layout="works"] .project-directory[data-view="grid"] {
 html .project-cover--muda      { background: #C9E4D6; }
 html .project-cover--pairchive { background: #D8D0EA; }
 html .project-cover--poppi     { background: #F5ECB4; }
-html .project-cover--danggo    { background: #EBCDB0; }
 html .project-cover--bradingo  { background: #AFC0E6; }
 html[data-layout="works"] .project-directory[data-view="grid"] .project-cover { font-size: clamp(1.1rem, min(26cqi, 6vh), 2.6rem); }
 
