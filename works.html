@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Switzer:wght@600&display=swap">
   <link rel="stylesheet" href="./assets/common.css?v=20261211d">
   <link rel="stylesheet" href="./assets/works.css?v=20261211d">
-  <link rel="stylesheet" href="./assets/works-cards.css?v=20261218b">
+  <link rel="stylesheet" href="./assets/works-cards.css?v=20261229a">
   <link rel="stylesheet" href="./assets/case-study.css?v=20261211d">
   <link rel="stylesheet" href="./assets/fit.css?v=20261211d">
   <link rel="stylesheet" href="./assets/doodles.css?v=20261211d">
@@ -39,7 +39,7 @@
   <script src="./assets/animations.js?v=20261211d" defer></script>
   <script src="./assets/main-memo.js?v=20261211d" defer></script>
   <script src="./assets/liquid-melt.js?v=20261211d" defer></script>
-  <script src="./assets/works-cards.js?v=20261218" defer></script>
+  <script src="./assets/works-cards.js?v=20261229a" defer></script>
 </head>
 <body>
   <!-- SVG Liquid Melt 필터 — 화면에 보이지 않음 -->
@@ -109,12 +109,28 @@
         <div class="folder-scroll" id="folder-scroll" tabindex="0" aria-label="WORKS 본문">
           <ul class="wk-grid">
             <li class="wk-card">
-              <button type="button" class="wk-thumb" aria-pressed="false" aria-label="POPPI DONUTS 대표 화면 뒤집어 보기">
-                <span class="wk-flip">
+              <div class="wk-media">
+                <button type="button" class="wk-thumb" aria-expanded="false" aria-controls="wk-split-1" aria-label="POPPI DONUTS — 프로젝트 상세 또는 사이트 바로가기 열기">
                   <span class="wk-face"><img src="./images/projects/poppi/cover-wide.webp?v=20261218b" alt="POPPI DONUTS 메인 페이지 대표 화면" loading="lazy"></span>
-                  <span class="wk-face wk-face--back" aria-hidden="true" style="--tint:#F7BFC8;--tint-ink:#1B1718"><span class="wk-back"><span class="wk-back-no">01 / 05</span><strong class="wk-back-name">POPPI DONUTS</strong><span class="wk-back-note">브랜드 · 디자인 시스템</span></span></span>
-                </span>
-              </button>
+                  <span class="wk-cue" aria-hidden="true">상세 <i>/</i> 바로가기</span>
+                </button>
+                <div class="wk-split" id="wk-split-1" role="group" aria-label="POPPI DONUTS 바로가기">
+                  <a class="wk-half wk-half--detail" href="./work/poppi.html">
+                    <span class="wk-half-kicker">Case study</span>
+                    <span class="wk-half-title">프로젝트 상세 <span class="wk-arrow" aria-hidden="true">→</span></span>
+                  </a>
+                  <div class="wk-half wk-half--ext" style="--tint:#F7BFC8;--tint-ink:#1B1718">
+                    <a class="wk-ext-main" href="https://yazii4362.github.io/readme/poppi-donuts/" target="_blank" rel="noopener">
+                      <span class="wk-half-kicker">Live site</span>
+                      <span class="wk-half-title">사이트 <span class="wk-arrow" aria-hidden="true">↗</span></span>
+                    </a>
+                    <div class="wk-subs">
+                      <a class="wk-half-sub" href="https://www.figma.com/design/Ko38FoHslzYMuqKtEKm2ir/Project.Donut?node-id=145-407" target="_blank" rel="noopener">Figma ↗</a>
+                    </div>
+                  </div>
+                  <button type="button" class="wk-split-close" aria-label="닫기"><span aria-hidden="true">×</span></button>
+                </div>
+              </div>
               <div class="wk-body">
                 <ul class="wk-tags"><li>Branding</li><li>Design System</li><li class="wk-year">2026</li></ul>
                 <h2 class="wk-name">POPPI DONUTS</h2>
@@ -131,12 +147,29 @@
               </div>
             </li>
             <li class="wk-card">
-              <button type="button" class="wk-thumb" aria-pressed="false" aria-label="PAIRCHIVE 대표 화면 뒤집어 보기">
-                <span class="wk-flip">
+              <div class="wk-media">
+                <button type="button" class="wk-thumb" aria-expanded="false" aria-controls="wk-split-2" aria-label="PAIRCHIVE — 프로젝트 상세 또는 사이트 바로가기 열기">
                   <span class="wk-face"><img src="./images/projects/pairchive/cover-wide.webp?v=20261218" alt="PAIRCHIVE 서비스 대표 화면" loading="lazy"></span>
-                  <span class="wk-face wk-face--back" aria-hidden="true" style="--tint:#E6ECEF;--tint-ink:#1B1718"><span class="wk-back"><span class="wk-back-no">02 / 05</span><strong class="wk-back-name">PAIRCHIVE</strong><span class="wk-back-note">서비스 기획 · 프로토타입</span></span></span>
-                </span>
-              </button>
+                  <span class="wk-cue" aria-hidden="true">상세 <i>/</i> 바로가기</span>
+                </button>
+                <div class="wk-split" id="wk-split-2" role="group" aria-label="PAIRCHIVE 바로가기">
+                  <a class="wk-half wk-half--detail" href="./work/pairchive.html">
+                    <span class="wk-half-kicker">Case study</span>
+                    <span class="wk-half-title">프로젝트 상세 <span class="wk-arrow" aria-hidden="true">→</span></span>
+                  </a>
+                  <div class="wk-half wk-half--ext" style="--tint:#E6ECEF;--tint-ink:#1B1718">
+                    <a class="wk-ext-main" href="https://pairchive-landing.vercel.app" target="_blank" rel="noopener">
+                      <span class="wk-half-kicker">Live site</span>
+                      <span class="wk-half-title">사이트 <span class="wk-arrow" aria-hidden="true">↗</span></span>
+                    </a>
+                    <div class="wk-subs">
+                      <a class="wk-half-sub" href="https://pairchive.vercel.app/intro" target="_blank" rel="noopener">프로토타입 ↗</a>
+                      <a class="wk-half-sub" href="https://www.figma.com/design/UdUXCHJfVsZUV5Jp0xFK3o/PAIRCHIVE?node-id=284-3696" target="_blank" rel="noopener">Figma ↗</a>
+                    </div>
+                  </div>
+                  <button type="button" class="wk-split-close" aria-label="닫기"><span aria-hidden="true">×</span></button>
+                </div>
+              </div>
               <div class="wk-body">
                 <ul class="wk-tags"><li>Service Planning</li><li>Figma</li><li class="wk-year">2026</li></ul>
                 <h2 class="wk-name">PAIRCHIVE</h2>
@@ -154,12 +187,28 @@
               </div>
             </li>
             <li class="wk-card">
-              <button type="button" class="wk-thumb" aria-pressed="false" aria-label="BRADINGO 대표 화면 뒤집어 보기">
-                <span class="wk-flip">
+              <div class="wk-media">
+                <button type="button" class="wk-thumb" aria-expanded="false" aria-controls="wk-split-3" aria-label="BRADINGO — 프로젝트 상세 또는 사이트 바로가기 열기">
                   <span class="wk-face"><img src="./images/projects/bradingo/cover-wide.webp?v=20261218" alt="BRADINGO 인터랙티브 웹 대표 화면" loading="lazy"></span>
-                  <span class="wk-face wk-face--back" aria-hidden="true" style="--tint:#2B6EF2;--tint-ink:#FFFFFF"><span class="wk-back"><span class="wk-back-no">03 / 05</span><strong class="wk-back-name">BRADINGO</strong><span class="wk-back-note">인터랙티브 웹 · 5일</span></span></span>
-                </span>
-              </button>
+                  <span class="wk-cue" aria-hidden="true">상세 <i>/</i> 바로가기</span>
+                </button>
+                <div class="wk-split" id="wk-split-3" role="group" aria-label="BRADINGO 바로가기">
+                  <a class="wk-half wk-half--detail" href="./work/bradingo.html">
+                    <span class="wk-half-kicker">Case study</span>
+                    <span class="wk-half-title">프로젝트 상세 <span class="wk-arrow" aria-hidden="true">→</span></span>
+                  </a>
+                  <div class="wk-half wk-half--ext" style="--tint:#2B6EF2;--tint-ink:#FFFFFF">
+                    <a class="wk-ext-main" href="https://yazii4362.github.io/BRADINGO-2026/" target="_blank" rel="noopener">
+                      <span class="wk-half-kicker">Live site</span>
+                      <span class="wk-half-title">사이트 <span class="wk-arrow" aria-hidden="true">↗</span></span>
+                    </a>
+                    <div class="wk-subs">
+                      <a class="wk-half-sub" href="https://github.com/Yazii4362/BRADINGO-2026" target="_blank" rel="noopener">GitHub ↗</a>
+                    </div>
+                  </div>
+                  <button type="button" class="wk-split-close" aria-label="닫기"><span aria-hidden="true">×</span></button>
+                </div>
+              </div>
               <div class="wk-body">
                 <ul class="wk-tags"><li>Figma</li><li>GSAP</li><li class="wk-year">2026</li></ul>
                 <h2 class="wk-name">BRADINGO</h2>
@@ -176,12 +225,28 @@
               </div>
             </li>
             <li class="wk-card">
-              <button type="button" class="wk-thumb" aria-pressed="false" aria-label="MUDA 대표 화면 뒤집어 보기">
-                <span class="wk-flip">
+              <div class="wk-media">
+                <button type="button" class="wk-thumb" aria-expanded="false" aria-controls="wk-split-4" aria-label="MUDA — 프로젝트 상세 또는 Figma 바로가기 열기">
                   <span class="wk-face"><img src="./images/projects/muda/cover-wide.webp?v=20261218" alt="MUDA 앱 대표 화면" loading="lazy"></span>
-                  <span class="wk-face wk-face--back" aria-hidden="true" style="--tint:#7C5CFA;--tint-ink:#FFFFFF"><span class="wk-back"><span class="wk-back-no">04 / 05</span><strong class="wk-back-name">MUDA</strong><span class="wk-back-note">음악 일기 앱 · 펀딩 목표 대비 266%</span></span></span>
-                </span>
-              </button>
+                  <span class="wk-cue" aria-hidden="true">상세 <i>/</i> 바로가기</span>
+                </button>
+                <div class="wk-split" id="wk-split-4" role="group" aria-label="MUDA 바로가기">
+                  <a class="wk-half wk-half--detail" href="./work/muda.html">
+                    <span class="wk-half-kicker">Case study</span>
+                    <span class="wk-half-title">프로젝트 상세 <span class="wk-arrow" aria-hidden="true">→</span></span>
+                  </a>
+                  <div class="wk-half wk-half--ext" style="--tint:#7C5CFA;--tint-ink:#FFFFFF">
+                    <a class="wk-ext-main" href="https://www.figma.com/file/8MYw9Yco392gi9OmYad8E0?node-id=1026:2627&amp;locale=ko-kr&amp;type=design" target="_blank" rel="noopener">
+                      <span class="wk-half-kicker">Figma</span>
+                      <span class="wk-half-title">Figma <span class="wk-arrow" aria-hidden="true">↗</span></span>
+                    </a>
+                    <div class="wk-subs">
+                      <a class="wk-half-sub" href="https://www.instagram.com/muda_diary.official/" target="_blank" rel="noopener">Instagram ↗</a>
+                    </div>
+                  </div>
+                  <button type="button" class="wk-split-close" aria-label="닫기"><span aria-hidden="true">×</span></button>
+                </div>
+              </div>
               <div class="wk-body">
                 <ul class="wk-tags"><li>Product</li><li>Funding</li><li class="wk-year">2024</li></ul>
                 <h2 class="wk-name">MUDA</h2>
@@ -198,12 +263,25 @@
               </div>
             </li>
             <li class="wk-card">
-              <button type="button" class="wk-thumb" aria-pressed="false" aria-label="SWELL 대표 화면 뒤집어 보기">
-                <span class="wk-flip">
+              <div class="wk-media">
+                <button type="button" class="wk-thumb" aria-expanded="false" aria-controls="wk-split-5" aria-label="SWELL — 프로젝트 상세 또는 결과 섹션 열기">
                   <span class="wk-face"><img src="./images/projects/swell/cover-wide.webp?v=20261218" alt="SWELL 제품 이미지 대표 화면" loading="lazy"></span>
-                  <span class="wk-face wk-face--back" aria-hidden="true" style="--tint:#E4661F;--tint-ink:#FFFFFF"><span class="wk-back"><span class="wk-back-no">05 / 05</span><strong class="wk-back-name">SWELL</strong><span class="wk-back-note">제품 기획 · 시장분석</span></span></span>
-                </span>
-              </button>
+                  <span class="wk-cue" aria-hidden="true">상세 <i>/</i> 결과</span>
+                </button>
+                <div class="wk-split" id="wk-split-5" role="group" aria-label="SWELL 바로가기">
+                  <a class="wk-half wk-half--detail" href="./work/swell.html">
+                    <span class="wk-half-kicker">Case study</span>
+                    <span class="wk-half-title">프로젝트 상세 <span class="wk-arrow" aria-hidden="true">→</span></span>
+                  </a>
+                  <div class="wk-half wk-half--ext" style="--tint:#E4661F;--tint-ink:#FFFFFF">
+                    <a class="wk-ext-main" href="./work/swell.html#:~:text=%EA%B2%B0%EA%B3%BC">
+                      <span class="wk-half-kicker">Planning · Result</span>
+                      <span class="wk-half-title">결과 섹션 <span class="wk-arrow" aria-hidden="true">→</span></span>
+                    </a>
+                  </div>
+                  <button type="button" class="wk-split-close" aria-label="닫기"><span aria-hidden="true">×</span></button>
+                </div>
+              </div>
               <div class="wk-body">
                 <ul class="wk-tags"><li>Branding</li><li>Market Analysis</li><li class="wk-year">2026</li></ul>
                 <h2 class="wk-name">SWELL</h2>

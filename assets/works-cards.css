@@ -23,32 +23,126 @@
   overflow: hidden;
 }
 
-/* 썸네일 — 호버(마우스) 또는 탭으로 뒤집힌다 */
+/* 썸네일 — 누르면 좌·우 50:50 분할 오버레이가 펼쳐진다 (2026-12-29)
+   왼쪽 = 프로젝트 상세 · 오른쪽 = 외부 사이트/Figma 바로가기.
+   마우스가 올라간 절반이 flex-grow 로 넓어져 "둘 중 하나를 고르는" 느낌을 준다. */
+.wk-media { position: relative; display: block; }
 .wk-thumb {
-  display: block; width: 100%; aspect-ratio: 16 / 10;
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 10;
   margin: 0; padding: 0; border: 0; background: #f2efec;
   cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent;
-  perspective: 1000px;
 }
-.wk-flip { position: absolute; inset: 0; transform-style: preserve-3d;
-  transition: transform .62s cubic-bezier(.4, .05, .2, 1); }
-.wk-thumb { position: relative; }
-.wk-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.wk-face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.wk-face--back {
-  transform: rotateY(180deg);
-  display: grid; place-items: center;
-  background: var(--tint, #111); color: var(--tint-ink, #fff);
+.wk-face { position: absolute; inset: 0; overflow: hidden; }
+.wk-face img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top;
+  transition: transform .55s cubic-bezier(.2, .7, .2, 1);
 }
-.wk-back { display: grid; gap: 7px; justify-items: center; padding: 0 14px; text-align: center; }
-.wk-back-no { font: 600 clamp(7.5px, 1vh, 8.5px)/1 var(--mono); letter-spacing: .22em; opacity: .68; }
-.wk-back-name { font: 800 clamp(15px, 3.6cqi, 22px)/1.1 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; letter-spacing: -.03em; word-break: keep-all; }
-.wk-back-note { font: 500 clamp(8.5px, 1.4cqi, 10px)/1.4 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; opacity: .74; word-break: keep-all; }
-.wk-thumb[aria-pressed="true"] .wk-flip,
-.wk-thumb.is-flipped .wk-flip { transform: rotateY(180deg); }
+
+/* 썸네일 위 작은 안내 칩 — 호버·포커스 때, 손가락 화면에서는 늘 보인다 */
+.wk-cue {
+  position: absolute; right: 8px; bottom: 8px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 8px 3px; border-radius: 999px;
+  background: rgb(255 255 255 / .93); color: #1B1718;
+  font: 700 clamp(8px, .95vh, 9px)/1 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
+  letter-spacing: -.005em; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .18), 0 0 0 1px rgb(27 23 24 / .06);
+  opacity: 0; transform: translateY(4px);
+  transition: opacity .2s ease, transform .24s cubic-bezier(.2, .7, .2, 1);
+}
+.wk-cue i { font: 500 1em/1 var(--mono); font-style: normal; opacity: .34; }
+.wk-thumb:focus-visible .wk-cue,
+.wk-media.is-open .wk-cue { opacity: 0; transform: translateY(4px); }
+.wk-thumb:focus-visible .wk-cue { opacity: 1; transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .wk-thumb:hover .wk-flip,
-  .wk-thumb:focus-visible .wk-flip { transform: rotateY(180deg); }
+  .wk-thumb:hover .wk-cue { opacity: 1; transform: none; }
+  .wk-media.is-open .wk-thumb .wk-cue { opacity: 0; transform: translateY(4px); }
+  .wk-media:not(.is-open) .wk-thumb:hover .wk-face img { transform: scale(1.03); }
+}
+@media (hover: none) {
+  .wk-cue { opacity: .94; transform: none; }
+}
+
+/* ── 좌·우 분할 오버레이 ── */
+.wk-split {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; overflow: hidden;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .26s ease, visibility 0s linear .26s;
+}
+.wk-media.is-open .wk-split {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transition: opacity .26s ease, visibility 0s;
+}
+.wk-half {
+  position: relative; flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; padding: 9px 8px; text-align: center; text-decoration: none;
+  transition: flex-grow .34s cubic-bezier(.2, .7, .2, 1), background-color .22s ease,
+    transform .36s cubic-bezier(.2, .7, .2, 1);
+}
+.wk-half--detail { background: var(--ink); color: #FEFAF4; transform: translateX(-18%); }
+.wk-half--ext {
+  background: var(--tint, var(--ink)); color: var(--tint-ink, #FEFAF4);
+  transform: translateX(18%);
+}
+.wk-media.is-open .wk-half--detail,
+.wk-media.is-open .wk-half--ext { transform: translateX(0); }
+.wk-half-kicker {
+  font: 600 clamp(7px, .9vh, 8px)/1 var(--mono); letter-spacing: .16em;
+  text-transform: uppercase; opacity: .64; white-space: nowrap;
+}
+.wk-half-title {
+  display: inline-flex; align-items: center; gap: .28em;
+  font: 800 clamp(12px, 1.7cqi, 16px)/1.2 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  letter-spacing: -.02em; word-break: keep-all;
+}
+.wk-arrow {
+  font: 500 1em/1 var(--mono);
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+}
+/* 오른쪽 절반: 전체가 기본 링크, 아래 고정 줄에 서브 링크(프로토타입·Figma 등) */
+.wk-ext-main {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; padding: 9px 8px; text-decoration: none; color: inherit;
+}
+.wk-half-sub {
+  display: inline-flex; align-items: center; gap: .25em;
+  padding: 4px 8px 3px; border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+  border-radius: 999px; background: transparent; color: inherit;
+  font: 700 clamp(8px, .95vh, 9px)/1.1 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
+  letter-spacing: -.005em; text-decoration: none; white-space: nowrap;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.wk-subs {
+  position: absolute; left: 6px; right: 6px; bottom: 7px; z-index: 2;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+}
+/* 닫기 버튼 */
+.wk-split-close {
+  position: absolute; top: 8px; right: 8px; z-index: 4;
+  display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+  border: 1px solid rgb(27 23 24 / .14); border-radius: 50%;
+  background: rgb(255 255 255 / .92); color: #1B1718;
+  font: 600 15px/1 var(--mono); cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .18);
+  transition: background-color .18s ease, color .18s ease;
+}
+.wk-half:focus-visible,
+.wk-ext-main:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.wk-half-sub:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.wk-split-close:focus-visible { outline: 2px solid #1B1718; outline-offset: 2px; }
+
+/* 호버 있는 화면: 올린 절반이 넓어지고 대비가 살아난다 */
+@media (hover: hover) and (pointer: fine) {
+  .wk-media.is-open .wk-half:hover { flex-grow: 1.5; }
+  .wk-half--detail:hover { background-color: #2A1119; }
+  .wk-half--detail:hover .wk-arrow { transform: translateX(3px); }
+  .wk-half--ext:hover { background-color: color-mix(in srgb, var(--tint, var(--ink)) 80%, #000); }
+  .wk-half--ext:hover .wk-arrow { transform: translate(2px, -2px); }
+  .wk-half-sub:hover { background-color: var(--tint-ink, #FEFAF4); border-color: var(--tint-ink, #FEFAF4); color: var(--tint, var(--ink)); }
+  .wk-split-close:hover { background-color: #1B1718; color: #fff; }
 }
 
 /* 본문 */
@@ -125,7 +219,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wk-flip { transition: none; }
+  .wk-split, .wk-half, .wk-arrow, .wk-face img, .wk-cue, .wk-half-sub, .wk-split-close { transition: none; }
+  .wk-half--detail, .wk-half--ext { transform: none; }
 }
 
 /* ── 데스크톱 3열 (1200px~) ─────────────────────────────────────────────
@@ -140,7 +235,8 @@
     padding: 6px 4px 8px;
   }
   .wk-card { min-height: 0; }
-  .wk-thumb { aspect-ratio: auto; flex: 1 1 0; min-height: 108px; }
+  .wk-media { display: flex; flex: 1 1 0; min-height: 108px; }
+  .wk-thumb { aspect-ratio: auto; flex: 1 1 auto; min-height: 0; height: auto; }
   .wk-body { padding: 10px 12px 11px; gap: 6px; }
   .wk-tags { gap: 3px; }
   .wk-tags li { padding: 2px 7px 2px; letter-spacing: .06em; }
@@ -150,5 +246,8 @@
   .wk-meta div { grid-template-columns: 22px minmax(0, 1fr); column-gap: 6px; }
   .wk-acts { gap: 5px; padding-top: 2px; }
   .wk-btn { padding: 5px 9px 4px; font-size: clamp(8px, .82cqi, 9px); }
-  .wk-back-name { font-size: clamp(14px, 2cqi, 19px); }
+  .wk-half { padding: 7px 6px; gap: 4px; }
+  .wk-half-title { font-size: clamp(12px, 1.35cqi, 15px); }
+  .wk-subs { bottom: 5px; }
+  .wk-split-close { top: 6px; right: 6px; width: 22px; height: 22px; font-size: 14px; }
 }
