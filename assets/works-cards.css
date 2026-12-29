@@ -23,9 +23,11 @@
   overflow: hidden;
 }
 
-/* 썸네일 — 누르면 좌·우 50:50 분할 오버레이가 펼쳐진다 (2026-12-29)
+/* 썸네일 — 좌·우 50:50 분할 오버레이 (2026-12-29 2차: 클릭 → 호버, 컬러 → 투명 글래스)
    왼쪽 = 프로젝트 상세 · 오른쪽 = 외부 사이트/Figma 바로가기.
-   마우스가 올라간 절반이 flex-grow 로 넓어져 "둘 중 하나를 고르는" 느낌을 준다. */
+   · 마우스 화면: 썸네일에 올리면(:hover) 바로 펼쳐지고, 벗어나면 사라진다.
+   · 손가락 화면(hover: none): 탭하면 열리고 닫기 버튼·바깥 탭·Esc 로 닫힌다.
+   배경에는 컬러를 먹이지 않는다 — 뒤 썸네일이 그대로 비치는 얇은 글래스만 얹는다. */
 .wk-media { position: relative; display: block; }
 .wk-thumb {
   position: relative; display: block; width: 100%; aspect-ratio: 16 / 10;
@@ -38,7 +40,7 @@
   transition: transform .55s cubic-bezier(.2, .7, .2, 1);
 }
 
-/* 썸네일 위 작은 안내 칩 — 호버·포커스 때, 손가락 화면에서는 늘 보인다 */
+/* 썸네일 위 작은 안내 칩 — 호버가 없는 손가락 화면에서만 늘 보인다 (마우스 화면은 올리면 바로 분할이 열린다) */
 .wk-cue {
   position: absolute; right: 8px; bottom: 8px; z-index: 2;
   display: inline-flex; align-items: center; gap: 5px;
@@ -51,16 +53,14 @@
   transition: opacity .2s ease, transform .24s cubic-bezier(.2, .7, .2, 1);
 }
 .wk-cue i { font: 500 1em/1 var(--mono); font-style: normal; opacity: .34; }
-.wk-thumb:focus-visible .wk-cue,
-.wk-media.is-open .wk-cue { opacity: 0; transform: translateY(4px); }
-.wk-thumb:focus-visible .wk-cue { opacity: 1; transform: none; }
-@media (hover: hover) and (pointer: fine) {
-  .wk-thumb:hover .wk-cue { opacity: 1; transform: none; }
-  .wk-media.is-open .wk-thumb .wk-cue { opacity: 0; transform: translateY(4px); }
-  .wk-media:not(.is-open) .wk-thumb:hover .wk-face img { transform: scale(1.03); }
-}
 @media (hover: none) {
   .wk-cue { opacity: .94; transform: none; }
+  .wk-media.is-open .wk-cue { opacity: 0; transform: translateY(4px); }
+}
+
+/* 마우스 화면: 썸네일 위에 올리면 뒤 그림이 살짝 커진다 */
+@media (hover: hover) and (pointer: fine) {
+  .wk-media:hover .wk-face img { transform: scale(1.03); }
 }
 
 /* ── 좌·우 분할 오버레이 ── */
@@ -68,34 +68,64 @@
   position: absolute; inset: 0; z-index: 5;
   display: flex; overflow: hidden;
   opacity: 0; visibility: hidden; pointer-events: none;
-  transition: opacity .26s ease, visibility 0s linear .26s;
+  transition: opacity .2s ease, visibility 0s linear .2s;
 }
+/* 손가락 화면: 탭으로 열림 (JS 가 .is-open 토글) */
 .wk-media.is-open .wk-split {
   opacity: 1; visibility: visible; pointer-events: auto;
-  transition: opacity .26s ease, visibility 0s;
+  transition: opacity .2s ease, visibility 0s;
+}
+/* 마우스 화면: 올리면 즉시, 벗어나면 자연스럽게 사라진다. 키보드 포커스가 닿아도 열린다 */
+@media (hover: hover) and (pointer: fine) {
+  .wk-media:hover .wk-split,
+  .wk-media:has(:focus-visible) .wk-split {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity .16s ease, visibility 0s;
+  }
 }
 .wk-half {
   position: relative; flex: 1 1 0; min-width: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 5px; padding: 9px 8px; text-align: center; text-decoration: none;
+  gap: 6px; padding: 10px 8px; text-align: center; text-decoration: none;
+  color: #fff;
+  /* 컬러 없는 투명 글래스: 아주 얇은 시인성 막 + 2px 블러만 */
+  background-color: rgba(18, 18, 22, .14);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
   transition: flex-grow .34s cubic-bezier(.2, .7, .2, 1), background-color .22s ease,
     transform .36s cubic-bezier(.2, .7, .2, 1);
 }
-.wk-half--detail { background: var(--ink); color: #FEFAF4; transform: translateX(-18%); }
-.wk-half--ext {
-  background: var(--tint, var(--ink)); color: var(--tint-ink, #FEFAF4);
-  transform: translateX(18%);
+/* 왼쪽 절반의 오른쪽 모서리 = 좌·우를 가르는 1px 반투명 세로 구분선 (flex-grow 를 따라 움직인다) */
+.wk-half--detail {
+  transform: translateX(-14%);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .62), inset -2px 0 0 rgba(18, 18, 22, .16);
 }
+.wk-half--ext { transform: translateX(14%); }
 .wk-media.is-open .wk-half--detail,
 .wk-media.is-open .wk-half--ext { transform: translateX(0); }
+@media (hover: hover) and (pointer: fine) {
+  .wk-media:hover .wk-half--detail,
+  .wk-media:hover .wk-half--ext,
+  .wk-media:has(:focus-visible) .wk-half--detail,
+  .wk-media:has(:focus-visible) .wk-half--ext { transform: translateX(0); }
+}
 .wk-half-kicker {
   font: 600 clamp(7px, .9vh, 8px)/1 var(--mono); letter-spacing: .16em;
-  text-transform: uppercase; opacity: .64; white-space: nowrap;
+  text-transform: uppercase; white-space: nowrap;
+  color: rgba(255, 255, 255, .9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 10px rgba(0, 0, 0, .32);
 }
+/* 글씨 자리만 반투명 캡슐 필 — 썸네일이 밝아도 흰 글씨가 읽히게 (배경 전체에 컬러는 먹이지 않는다) */
 .wk-half-title {
   display: inline-flex; align-items: center; gap: .28em;
+  padding: .46em .92em .42em; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .34);
+  background-color: rgba(18, 18, 22, .32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 10px 22px -14px rgba(0, 0, 0, .65);
+  color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
   font: 800 clamp(12px, 1.7cqi, 16px)/1.2 -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
-  letter-spacing: -.02em; word-break: keep-all;
+  letter-spacing: -.02em; word-break: keep-all; white-space: nowrap;
+  transition: background-color .22s ease, border-color .22s ease;
 }
 .wk-arrow {
   font: 500 1em/1 var(--mono);
@@ -105,12 +135,13 @@
 .wk-ext-main {
   position: absolute; inset: 0; z-index: 1;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 5px; padding: 9px 8px; text-decoration: none; color: inherit;
+  gap: 6px; padding: 10px 8px; text-decoration: none; color: inherit;
 }
 .wk-half-sub {
   display: inline-flex; align-items: center; gap: .25em;
-  padding: 4px 8px 3px; border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
-  border-radius: 999px; background: transparent; color: inherit;
+  padding: 4px 8px 3px; border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 999px; background-color: rgba(18, 18, 22, .32); color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
   font: 700 clamp(8px, .95vh, 9px)/1.1 -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
   letter-spacing: -.005em; text-decoration: none; white-space: nowrap;
   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
@@ -119,30 +150,32 @@
   position: absolute; left: 6px; right: 6px; bottom: 7px; z-index: 2;
   display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
 }
-/* 닫기 버튼 */
+/* 닫기 버튼 — 마우스 화면은 벗어나면 그냥 닫히므로 손가락 화면에서만 보인다 */
 .wk-split-close {
   position: absolute; top: 8px; right: 8px; z-index: 4;
-  display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
-  border: 1px solid rgb(27 23 24 / .14); border-radius: 50%;
-  background: rgb(255 255 255 / .92); color: #1B1718;
+  display: none; place-items: center; width: 24px; height: 24px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .34); border-radius: 50%;
+  background: rgba(18, 18, 22, .32); color: #fff;
   font: 600 15px/1 var(--mono); cursor: pointer;
-  box-shadow: 0 2px 8px rgb(0 0 0 / .18);
-  transition: background-color .18s ease, color .18s ease;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+@media (hover: none) {
+  .wk-split-close { display: grid; }
 }
 .wk-half:focus-visible,
 .wk-ext-main:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 .wk-half-sub:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.wk-split-close:focus-visible { outline: 2px solid #1B1718; outline-offset: 2px; }
+.wk-split-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-/* 호버 있는 화면: 올린 절반이 넓어지고 대비가 살아난다 */
+/* 마우스 화면: 올린 절반이 살짝 넓어지고(flex-grow 1.35) 막이 아주 조금 진해진다 (0.14 → 0.28) */
 @media (hover: hover) and (pointer: fine) {
-  .wk-media.is-open .wk-half:hover { flex-grow: 1.5; }
-  .wk-half--detail:hover { background-color: #2A1119; }
+  .wk-media:hover .wk-half:hover { flex-grow: 1.35; background-color: rgba(18, 18, 22, .28); }
+  .wk-half:hover .wk-half-title { background-color: rgba(18, 18, 22, .42); border-color: rgba(255, 255, 255, .55); }
   .wk-half--detail:hover .wk-arrow { transform: translateX(3px); }
-  .wk-half--ext:hover { background-color: color-mix(in srgb, var(--tint, var(--ink)) 80%, #000); }
   .wk-half--ext:hover .wk-arrow { transform: translate(2px, -2px); }
-  .wk-half-sub:hover { background-color: var(--tint-ink, #FEFAF4); border-color: var(--tint-ink, #FEFAF4); color: var(--tint, var(--ink)); }
-  .wk-split-close:hover { background-color: #1B1718; color: #fff; }
+  .wk-half-sub:hover { background-color: rgba(255, 255, 255, .94); border-color: rgba(255, 255, 255, .94); color: #1B1718; text-shadow: none; }
+  .wk-split-close:hover { background-color: rgba(255, 255, 255, .94); color: #1B1718; border-color: rgba(255, 255, 255, .94); }
 }
 
 /* 본문 */
@@ -247,7 +280,8 @@
   .wk-acts { gap: 5px; padding-top: 2px; }
   .wk-btn { padding: 5px 9px 4px; font-size: clamp(8px, .82cqi, 9px); }
   .wk-half { padding: 7px 6px; gap: 4px; }
-  .wk-half-title { font-size: clamp(12px, 1.35cqi, 15px); }
+  .wk-ext-main { padding: 7px 6px; gap: 4px; }
+  .wk-half-title { font-size: clamp(12px, 1.35cqi, 15px); padding: .44em .74em .4em; }
   .wk-subs { bottom: 5px; }
   .wk-split-close { top: 6px; right: 6px; width: 22px; height: 22px; font-size: 14px; }
 }
