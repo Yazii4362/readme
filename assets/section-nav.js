@@ -147,7 +147,7 @@
       go(1, ribbon.getAttribute('href'));
       return;
     }
-    const a = event.target.closest('a.folder-tab, a.page-turn');
+    const a = event.target.closest('a.folder-tab, a.page-turn, a.home-cta-star');
     if (!a) return;
     const ch = chapterOfLink(a);
     if (!ch || ch === chapter) return;
